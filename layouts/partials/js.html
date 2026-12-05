@@ -128,14 +128,14 @@
 </script>
 
 
-{{ if ne .Site.Params.googleAnalytics "UA-00000000-1" }}
+{{ with .Site.Params.googleAnalytics }}{{ if ne . "UA-00000000-1" }}
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script type="text/javascript" defer src="https://www.googletagmanager.com/gtag/js?id={{ .Site.Params.googleAnalytics }}"></script>
+  <script type="text/javascript" defer src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
   <script type="text/javascript" defer>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    gtag('config', '{{ .Site.Params.googleAnalytics }}');
+    gtag('config', '{{ . }}');
   </script>
-{{ end }}
+{{ end }}{{ end }}
