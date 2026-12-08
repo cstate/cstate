@@ -2,9 +2,14 @@
   {{ partial "custom/above-footer" . }}
 {{ end }}
 
-<footer class="footer modern-footer">
-  {{ $recordSections := partial "records/sections.html" . }}
-  {{ $records := where .Site.RegularPages "Section" "in" $recordSections }}
+{{- /* Two footers. Compact: a small card with the site's own links. Wide: a dark band across the window with
+     link groups. A site with more than four footer links gets the wide one; params.footer ("compact" or "wide") forces one. */ -}}
+{{ $links := .Site.Params.footerLinks | default slice }}
+{{ $wide := gt (len $links) 4 }}
+{{ with .Site.Params.footer }}{{ $wide = eq . "wide" }}{{ end }}
+{{ $recordSections := partial "records/sections.html" . }}
+{{ $records := where .Site.RegularPages "Section" "in" $recordSections }}
+<footer class="footer modern-footer modern-footer--{{ cond $wide "wide" "compact" }}">
   <div class="contain contain--more modern-footer__inner">
     <div class="modern-footer__main">
       <div class="modern-footer__identity">
@@ -12,47 +17,54 @@
         {{ with .Site.Params.description }}<p class="modern-footer__description">{{ . | markdownify }}</p>{{ end }}
       </div>
 
-      <div class="modern-footer__groups">
-        {{ if not .Site.Params.disableIncidentHistory }}
-          <nav class="modern-footer__group" aria-label="{{ T "history" }}">
-            <p class="modern-footer__heading">{{ T "history" }}</p>
-            <a href="{{ "issues/" | relURL }}">{{ T "incidents" }}</a>
-            {{ if $records }}<a href="{{ "records/" | relURL }}">{{ T "records" }}</a>{{ end }}
-          </nav>
-          <nav class="modern-footer__group" aria-label="{{ T "subscribe" }}">
-            <p class="modern-footer__heading">{{ T "subscribe" }}</p>
-            {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
-            {{ with .Site.Home.OutputFormats.Get "atom" }}<a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
-            {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
-            {{ with .Site.Home.OutputFormats.Get "json" }}<a href="{{ .Permalink }}">{{ T "API" }}</a>{{ end }}
+      {{ if $wide }}
+        <div class="modern-footer__groups">
+          {{ if not .Site.Params.disableIncidentHistory }}
+            <nav class="modern-footer__group" aria-label="{{ T "history" }}">
+              <p class="modern-footer__heading">{{ T "history" }}</p>
+              <a href="{{ "issues/" | relURL }}">{{ T "incidents" }}</a>
+              {{ if $records }}<a href="{{ "records/" | relURL }}">{{ T "records" }}</a>{{ end }}
+            </nav>
+            <nav class="modern-footer__group" aria-label="{{ T "subscribe" }}">
+              <p class="modern-footer__heading">{{ T "subscribe" }}</p>
+              {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
+              {{ with .Site.Home.OutputFormats.Get "atom" }}<a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
+              {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
+              {{ with .Site.Home.OutputFormats.Get "json" }}<a href="{{ .Permalink }}">{{ T "API" }}</a>{{ end }}
+            </nav>
+          {{ end }}
+          {{ with $links }}
+            <nav class="modern-footer__group" aria-label="{{ T "footerResources" }}">
+              <p class="modern-footer__heading">{{ T "footerResources" }}</p>
+              {{ range . }}{{ if and .name .link }}<a href="{{ .link | safeURL }}">{{ .name }}</a>{{ end }}{{ end }}
+            </nav>
+          {{ end }}
+        </div>
+      {{ else }}
+        {{ with $links }}
+          <nav class="modern-footer__own" aria-label="{{ T "footerResources" }}">
+            {{ range . }}{{ if and .name .link }}<a href="{{ .link | safeURL }}">{{ .name }}</a>{{ end }}{{ end }}
           </nav>
         {{ end }}
-        {{ with .Site.Params.footerLinks }}
-          <nav class="modern-footer__group" aria-label="{{ T "footerResources" }}">
-            <p class="modern-footer__heading">{{ T "footerResources" }}</p>
-            {{ range . }}
-              {{ if and .name .link }}
-                <a href="{{ .link | safeURL }}">{{ .name }}</a>
-              {{ end }}
-            {{ end }}
-          </nav>
-        {{ end }}
-      </div>
+      {{ end }}
     </div>
 
     <div class="modern-footer__bar">
       <small class="modern-footer__meta">&copy; {{ .Site.Title }}, {{ now.Year }}</small>
 
       <nav class="modern-footer__utilities" aria-label="Footer utilities">
-        {{ if and (not .Site.Params.disableIncidentHistory) (not .IsHome) }}
-          {{ with .OutputFormats.Get "rss" }}
-            <a href="{{ .Permalink }}" title="{{ T "rss" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ $.Title }} {{ T "rss" }}</a>
-          {{ end }}
-          {{ with .OutputFormats.Get "atom" }}
-            <a href="{{ .Permalink }}" title="{{ T "atom" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "atom" "class" "modern-link-icon") }}{{ $.Title }} {{ T "atom" }}</a>
+        {{ if not .Site.Params.disableIncidentHistory }}
+          {{ if not .IsHome }}
+            {{ with .OutputFormats.Get "rss" }}
+              <a href="{{ .Permalink }}" title="{{ T "rss" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ $.Title }} {{ T "rss" }}</a>
+            {{ end }}
+          {{ else if not $wide }}
+            {{ with .Site.Home.OutputFormats.Get "rss" }}
+              <a href="{{ .Permalink }}">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ T "rss" }}</a>
+            {{ end }}
           {{ end }}
         {{ end }}
-        <a href="https://cstate.app/">{{ partial "skins/modern/icon" (dict "name" "external-link" "class" "modern-link-icon") }}{{ T "poweredBy" }} cState</a>
+        <a href="https://cstate.app/"><svg class="modern-cstate-glyph" viewBox="0 50 170 186" aria-hidden="true"><ellipse cx="95" cy="143" rx="35" ry="39" fill="#F36B32"/><path fill="currentColor" d="M93.312 231.212C45.036 231.212 6.48 191.684 6.48 142.76C6.48 93.836 44.064 54.632 95.58 54.308C126.36 53.984 151.308 65.972 165.564 85.736L131.868 113.276C124.092 101.612 111.132 94.16 96.228 94.16C68.364 94.16 50.22 116.516 50.22 142.76C50.22 169.004 69.336 191.36 97.2 191.36C114.048 191.36 125.064 182.936 133.812 171.272L165.564 198.812C149.688 219.224 126.36 231.212 93.312 231.212Z"/></svg>{{ T "poweredBy" }} cState</a>
         <a href="#">{{ partial "skins/modern/icon" (dict "name" "arrow-up" "class" "modern-link-icon") }}{{ T "backToTop" }}</a>
       </nav>
     </div>

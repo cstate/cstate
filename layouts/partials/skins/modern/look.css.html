@@ -302,9 +302,25 @@ body.skin-modern .subscribe-modal__actions p{flex-basis:100%;margin:0!important;
 /* History row: the state is the part to read, so it is ink and medium weight. */
 body.skin-modern .history-icon-tooltip__detail{color:var(--ink)!important;font-weight:500!important}
 body.skin-modern .history-icon-tooltip__detail::before{color:var(--muted);font-weight:400}
-/* Archive links under the history are controls, like the filters above it. */
-body.skin-modern .modern-history-more{display:flex!important;flex-wrap:wrap;gap:8px!important;margin:12px 0 0!important;padding:0!important;border:0!important;justify-content:flex-start!important}
-body.skin-modern .modern-history-more a.next-link{height:40px!important;padding:0 14px!important;border-radius:10px!important;background:var(--surface)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;transition:background var(--hover) ease}
+/* Archive links are the last row of the history card: one cell per archive, the arrow at the right edge. */
+body.skin-modern .modern-incident-list:has(+ .modern-history-more){border-radius:16px 16px 0 0!important}
+body.skin-modern .modern-history-more{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0!important;margin:0!important;padding:0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0 0 16px 16px!important;background:var(--surface)!important;overflow:hidden}
+body.skin-modern .modern-history-more a.next-link{display:flex!important;justify-content:space-between!important;align-items:center;height:52px!important;padding:0 24px!important;border-radius:0!important;background:none!important;color:var(--ink)!important;font-size:15px!important;font-weight:500!important;text-decoration:none!important;transition:background var(--hover) ease}
+body.skin-modern .modern-history-more a.next-link+a.next-link{border-left:1px solid var(--line)!important}
+/* Article text: tables, lists, quotes and code */
+body.skin-modern .markdown table{width:100%;margin:20px 0 24px!important;border-collapse:separate;border-spacing:0;border:0!important;border-radius:16px;background:var(--surface);overflow:hidden;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums}
+body.skin-modern .markdown :is(th,td){padding:14px 20px!important;border:0!important;text-align:left!important;vertical-align:top;color:var(--ink)}
+body.skin-modern .markdown th{padding-top:14px!important;padding-bottom:12px!important;font-size:14px;font-weight:500;color:var(--muted)}
+body.skin-modern .markdown tbody tr>*{border-top:1px solid var(--line)!important}
+body.skin-modern .markdown :is(ul,ol){margin:0 0 16px!important;padding-left:22px!important}
+body.skin-modern .markdown li{margin:4px 0!important;color:var(--ink)}
+body.skin-modern .markdown h3{margin:24px 0 8px!important;font-size:17px!important;font-weight:700!important;color:var(--ink)!important}
+body.skin-modern .markdown blockquote{margin:20px 0!important;padding:16px 20px!important;border:0!important;border-radius:16px;background:var(--surface);color:var(--ink)}
+body.skin-modern .markdown blockquote>:last-child{margin-bottom:0!important}
+body.skin-modern .markdown :not(pre)>code{padding:2px 6px;border-radius:6px;background:var(--surface);font:.9em ui-monospace,SFMono-Regular,Menlo,monospace}
+body.skin-modern .markdown pre{margin:20px 0!important;padding:16px 20px!important;border:0!important;border-radius:16px;background:var(--surface);overflow:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+body.skin-modern .markdown hr{margin:28px 0!important;border:0!important;border-top:1px solid var(--line)!important}
+body.skin-modern .markdown img{max-width:100%;height:auto;border-radius:16px}
 /* Header: the site name is centred. Inner pages add a round back button on the left. */
 body.skin-modern .header .contain{display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;min-height:40px;text-align:center!important}
 body.skin-modern .header .header__logo{grid-column:2;justify-self:center;display:inline-flex!important;align-items:center;gap:10px;margin:0!important}
@@ -330,32 +346,44 @@ body.skin-modern .modern-issue-detail__updated,body.skin-modern .modern-issue-de
 /* The footer sits at the bottom of the window on short pages. */
 body.skin-modern{min-height:100vh;min-height:100dvh}
 body.skin-modern .footer{position:sticky;top:100vh;margin-top:112px!important}
-/* Footer: a dark band across the window that closes the page, like the status block opens it. */
-body.skin-modern .footer{--f-muted:rgba(255,255,255,.62);--f-line:rgba(255,255,255,.14);background:var(--block)!important;padding:72px 0 32px!important;color:var(--on-block)!important}
-body.skin-modern .modern-footer__inner{background:none!important;border-radius:0!important}
-body.skin-modern .modern-footer__main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:48px!important;border-top:0!important;padding-top:0!important}
-body.skin-modern .modern-footer__identity{max-width:none}
-body.skin-modern .footer p.modern-footer__title{margin:0 0 10px!important;font-size:28px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.02em;color:var(--on-block)!important}
-body.skin-modern .footer p.modern-footer__description{max-width:46ch;font-size:17px!important;line-height:1.5!important;color:var(--f-muted)!important;text-wrap:pretty}
-body.skin-modern .modern-footer__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
-body.skin-modern .modern-footer__group{display:grid!important;gap:12px!important;align-content:start;justify-items:start;margin:0!important;padding:0!important}
-body.skin-modern .footer p.modern-footer__heading{margin:0 0 4px!important;font-size:14px!important;font-weight:500!important;color:var(--f-muted)!important}
-body.skin-modern .footer .modern-footer__group a{color:var(--on-block)!important;font-size:16px!important;font-weight:500!important;display:inline-flex!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important;line-height:1.4!important}
-body.skin-modern .modern-footer__bar{margin-top:64px!important;padding-top:24px!important;border-top:1px solid var(--f-line)!important;align-items:center}
-body.skin-modern .footer .modern-footer__bar :is(a,small){color:var(--f-muted)!important}
+/* Footer, two sizes. Both sit at the bottom of the window on short pages. */
+body.skin-modern .footer a svg.modern-cstate-glyph{width:auto;height:13px;flex:none}
+/* Compact: a small card with the site's own links. */
+body.skin-modern .modern-footer--compact .modern-footer__inner{background:var(--surface)!important;border-radius:24px!important;padding:28px 32px 18px!important;box-sizing:border-box!important;max-width:776px!important;width:calc(100% - 48px)!important}
+body.skin-modern .modern-footer--compact .modern-footer__main{display:flex!important;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px 40px!important;border-top:0!important;padding-top:0!important}
+body.skin-modern .modern-footer--compact .modern-footer__identity{flex:1 1 280px;max-width:44ch}
+body.skin-modern .modern-footer--compact p.modern-footer__title{margin:0 0 4px!important;font-size:15px!important;font-weight:500!important;color:var(--ink)!important}
+body.skin-modern .modern-footer--compact p.modern-footer__description{font-size:15px!important;line-height:1.5!important;text-wrap:pretty}
+body.skin-modern .modern-footer--compact .modern-footer__own{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0!important}
+body.skin-modern .modern-footer--compact .modern-footer__own a{color:var(--ink)!important;font-size:15px!important;font-weight:500!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;height:auto!important;line-height:1.5!important}
+body.skin-modern .modern-footer--compact .modern-footer__bar{margin-top:24px!important;padding-top:16px!important;border-top:1px solid var(--line)!important;align-items:center}
+/* Wide: a dark band across the window, for a site with many links. */
+body.skin-modern .modern-footer--wide{--f-muted:rgba(255,255,255,.62);--f-line:rgba(255,255,255,.14);background:var(--block)!important;padding:72px 0 32px!important;color:var(--on-block)!important}
+body.skin-modern .modern-footer--wide .modern-footer__main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:48px!important;border-top:0!important;padding-top:0!important}
+body.skin-modern .modern-footer--wide p.modern-footer__title{margin:0 0 10px!important;font-size:22px!important;font-weight:500!important;line-height:1.2!important;color:var(--on-block)!important}
+body.skin-modern .modern-footer--wide p.modern-footer__description{max-width:46ch;font-size:17px!important;line-height:1.5!important;color:var(--f-muted)!important;text-wrap:pretty}
+body.skin-modern .modern-footer--wide .modern-footer__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+body.skin-modern .modern-footer--wide .modern-footer__group{display:grid!important;gap:12px!important;align-content:start;justify-items:start;margin:0!important;padding:0!important}
+body.skin-modern .modern-footer--wide p.modern-footer__heading{margin:0 0 4px!important;font-size:14px!important;font-weight:500!important;color:var(--f-muted)!important}
+body.skin-modern .modern-footer--wide .modern-footer__group a{color:var(--on-block)!important;font-size:16px!important;font-weight:500!important;display:inline-flex!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important;line-height:1.4!important}
+body.skin-modern .modern-footer--wide .modern-footer__bar{margin-top:64px!important;padding-top:24px!important;border-top:1px solid var(--f-line)!important;align-items:center}
+body.skin-modern .modern-footer--wide .modern-footer__bar :is(a,small){color:var(--f-muted)!important}
 @media (hover:hover) and (pointer:fine){
   body.skin-modern .modern-subscribe__dropdown :is(a,button):hover{background:var(--surface)!important}
   body.skin-modern .modern-history-more a.next-link:hover{background:var(--surface-2)!important;text-decoration:none!important}
   body.skin-modern .header .contain>a.modern-page-header__back:hover{background:var(--surface-2)!important}
-  body.skin-modern .footer .modern-footer__bar a:hover{color:var(--on-block)!important}
-  body.skin-modern .footer .modern-footer__group a:hover{text-decoration:underline!important;text-decoration-color:var(--brand)!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
+  body.skin-modern .modern-footer--wide .modern-footer__bar a:hover{color:var(--on-block)!important}
+  body.skin-modern .modern-footer--compact .modern-footer__bar a:hover{color:var(--ink)!important}
+  body.skin-modern .footer :is(.modern-footer__group,.modern-footer__own) a:hover{text-decoration:underline!important;text-decoration-color:var(--brand)!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
 }
 @media (max-width:640px){
-  body.skin-modern .footer{padding:48px 0 24px!important}
-  body.skin-modern .footer p.modern-footer__title{font-size:24px!important}
-  body.skin-modern .modern-footer__main{gap:36px!important}
-  body.skin-modern .modern-footer__groups{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.skin-modern .modern-footer__bar{margin-top:40px!important}
+  body.skin-modern .modern-footer--wide{padding:48px 0 24px!important}
+  body.skin-modern .modern-footer--wide .modern-footer__main{gap:36px!important}
+  body.skin-modern .modern-footer--wide .modern-footer__groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.skin-modern .modern-footer--wide .modern-footer__bar{margin-top:40px!important}
+  body.skin-modern .modern-footer--compact .modern-footer__inner{border-radius:20px!important;padding:24px 20px 14px!important;width:calc(100% - 32px)!important}
+  body.skin-modern .modern-footer--compact .modern-footer__identity{flex:none}
+  body.skin-modern .modern-history-more a.next-link{padding:0 16px!important}
 }
 
 {{ if not .Site.Params.disableDarkMode }}

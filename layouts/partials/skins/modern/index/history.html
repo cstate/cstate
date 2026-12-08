@@ -34,9 +34,9 @@
 
   {{ if gt (len $history) $postsPerPage }}
     <div class="modern-history-more history-archive-links">
-      <a href="{{ "issues/" | relURL }}" class="next-link">{{ T "incidents" }} &rarr;</a>
+      <a href="{{ "issues/" | relURL }}" class="next-link"><span>{{ T "incidents" }}</span><span aria-hidden="true">&rarr;</span></a>
       {{ if $records }}
-        <a href="{{ "records/" | relURL }}" class="next-link">{{ T "records" }} &rarr;</a>
+        <a href="{{ "records/" | relURL }}" class="next-link"><span>{{ T "records" }}</span><span aria-hidden="true">&rarr;</span></a>
       {{ end }}
     </div>
   {{ end }}
