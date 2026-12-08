@@ -241,7 +241,7 @@ body.skin-modern :is(.modern-subscribe__button,.modern-issue-detail__calendar-bu
   body.skin-modern a.next-link:hover,body.skin-modern .announcement-item__title a:hover{text-decoration:underline!important;text-decoration-color:var(--brand)!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
   body.skin-modern .histogram:hover .histogram-bar:not(:hover){opacity:.4}
   body.skin-modern .histogram-bar:hover{transform:scaleY(1.12);z-index:5!important}
-  body.skin-modern .footer a:hover,body.skin-modern .contain>a:first-child:hover,body.skin-modern .modern-component-page__back:hover{color:var(--ink)!important}
+  body.skin-modern .contain>a:first-child:hover,body.skin-modern .modern-component-page__back:hover{color:var(--ink)!important}
   body.skin-modern .modern-issue-detail__calendar-button:hover{background:var(--float-hover)!important}
   body.skin-modern .modern-subscribe-modal__close:hover{background:var(--surface-2)!important}
 }
@@ -330,28 +330,32 @@ body.skin-modern .modern-issue-detail__updated,body.skin-modern .modern-issue-de
 /* The footer sits at the bottom of the window on short pages. */
 body.skin-modern{min-height:100vh;min-height:100dvh}
 body.skin-modern .footer{position:sticky;top:100vh;margin-top:112px!important}
-/* Footer card */
-body.skin-modern .modern-footer__inner{background:var(--surface)!important;border-radius:24px!important;padding:40px 40px 24px!important;box-sizing:border-box!important;max-width:776px!important;width:calc(100% - 48px)!important}
-body.skin-modern .modern-footer__main{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px!important;border-top:0!important;padding-top:0!important;align-items:start}
-body.skin-modern .modern-footer__identity{max-width:300px}
-body.skin-modern .footer p.modern-footer__title{margin:0 0 8px!important;font-size:18px!important;font-weight:700!important;line-height:1.2!important;color:var(--ink)!important}
-body.skin-modern .footer p.modern-footer__description{font-size:15px!important;line-height:1.55!important;text-wrap:pretty}
-body.skin-modern .modern-footer__groups{display:flex;gap:40px}
-body.skin-modern .modern-footer__group{display:grid!important;gap:10px!important;align-content:start;justify-items:start;min-width:96px;margin:0!important;padding:0!important}
-body.skin-modern .footer p.modern-footer__heading{margin:0 0 4px!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
-body.skin-modern .footer .modern-footer__group a{color:var(--ink)!important;font-size:15px!important;font-weight:500!important;display:inline-flex!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important;line-height:1.4!important}
-body.skin-modern .modern-footer__bar{margin-top:40px!important;padding-top:20px!important;border-top:1px solid var(--line)!important;align-items:center}
+/* Footer: a dark band across the window that closes the page, like the status block opens it. */
+body.skin-modern .footer{--f-muted:rgba(255,255,255,.62);--f-line:rgba(255,255,255,.14);background:var(--block)!important;padding:72px 0 32px!important;color:var(--on-block)!important}
+body.skin-modern .modern-footer__inner{background:none!important;border-radius:0!important}
+body.skin-modern .modern-footer__main{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:48px!important;border-top:0!important;padding-top:0!important}
+body.skin-modern .modern-footer__identity{max-width:none}
+body.skin-modern .footer p.modern-footer__title{margin:0 0 10px!important;font-size:28px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.02em;color:var(--on-block)!important}
+body.skin-modern .footer p.modern-footer__description{max-width:46ch;font-size:17px!important;line-height:1.5!important;color:var(--f-muted)!important;text-wrap:pretty}
+body.skin-modern .modern-footer__groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
+body.skin-modern .modern-footer__group{display:grid!important;gap:12px!important;align-content:start;justify-items:start;margin:0!important;padding:0!important}
+body.skin-modern .footer p.modern-footer__heading{margin:0 0 4px!important;font-size:14px!important;font-weight:500!important;color:var(--f-muted)!important}
+body.skin-modern .footer .modern-footer__group a{color:var(--on-block)!important;font-size:16px!important;font-weight:500!important;display:inline-flex!important;margin:0!important;padding:0!important;border:0!important;min-height:0!important;height:auto!important;line-height:1.4!important}
+body.skin-modern .modern-footer__bar{margin-top:64px!important;padding-top:24px!important;border-top:1px solid var(--f-line)!important;align-items:center}
+body.skin-modern .footer .modern-footer__bar :is(a,small){color:var(--f-muted)!important}
 @media (hover:hover) and (pointer:fine){
   body.skin-modern .modern-subscribe__dropdown :is(a,button):hover{background:var(--surface)!important}
   body.skin-modern .modern-history-more a.next-link:hover{background:var(--surface-2)!important;text-decoration:none!important}
   body.skin-modern .header .contain>a.modern-page-header__back:hover{background:var(--surface-2)!important}
+  body.skin-modern .footer .modern-footer__bar a:hover{color:var(--on-block)!important}
   body.skin-modern .footer .modern-footer__group a:hover{text-decoration:underline!important;text-decoration-color:var(--brand)!important;text-decoration-thickness:2px!important;text-underline-offset:4px}
 }
 @media (max-width:640px){
-  body.skin-modern .modern-footer__inner{border-radius:20px!important;padding:28px 20px 16px!important;width:calc(100% - 32px)!important}
-  body.skin-modern .modern-footer__main{grid-template-columns:minmax(0,1fr)!important}
-  body.skin-modern .modern-footer__groups{flex-wrap:wrap;gap:28px 32px}
-  body.skin-modern .modern-footer__bar{margin-top:28px!important}
+  body.skin-modern .footer{padding:48px 0 24px!important}
+  body.skin-modern .footer p.modern-footer__title{font-size:24px!important}
+  body.skin-modern .modern-footer__main{gap:36px!important}
+  body.skin-modern .modern-footer__groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.skin-modern .modern-footer__bar{margin-top:40px!important}
 }
 
 {{ if not .Site.Params.disableDarkMode }}
