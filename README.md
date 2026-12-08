@@ -3,7 +3,7 @@
 <p align="center"><img src="images/cstate-logo-bg.svg?sanitize=true" width="500" height="auto" alt="cState example illustration"></p>
 
 
-> Publish operational updates from Markdown, humans, or AI agents. cState turns simple `.md` files into static status pages, experiment reports, eval logs, release notes, decision records, research notes, and agent run reports. Git-native, portable, JSON/RSS-ready, and safe for agents to update.
+> cState makes status pages for your users and your team. This repository is **cState Pages**: a free, open-source generator that turns Markdown files into a static status page you host anywhere. [cState Monitor](https://github.com/cstate/monitorbot) runs the uptime checks and posts incidents to the page for you.
 
 
 <p>
@@ -11,7 +11,20 @@
 <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/cstate/cstate?label=Star%20Repo&style=social">
 <a href="https://github.com/ivbeg/awesome-status-pages"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome status page" /></a></p>
 
-**[VISIT THE CSTATE WEBSITE HERE](https://cstate.uncascade.com)**
+**[cstate.app](https://cstate.app)** · [Set up a status page](https://cstate.app/pages/setup/) · [Docs](https://cstate.app/docs/) · [What people use cState for](https://cstate.app/use/)
+
+## What cState is
+
+| Part | What it does | Where |
+| --- | --- | --- |
+| **cState Pages** | Public and private status pages from Markdown: incidents, maintenance, history, 19 languages, RSS, Atom and a read-only JSON API. Free, MIT, no database. | This repository · [cstate.app/pages](https://cstate.app/pages/) |
+| **cState Monitor** | HTTP, API, TCP, ping and heartbeat checks. Opens an incident when a check fails, closes it on recovery, and posts to Slack. Open source, self-hosted on Linux or Docker. | [cstate/monitorbot](https://github.com/cstate/monitorbot) · [cstate.app/monitor](https://cstate.app/monitor/) |
+| **cState Widgets** | A status badge, a notice and a floating card for your own site. | [cstate.app/widgets](https://cstate.app/widgets/) |
+| **Apps** | iPhone, iPad and Mac apps for alerts, incident updates and Mac monitoring. In preview. | [cstate.app/app](https://cstate.app/app/) |
+
+v7 adds operational records next to incidents: changelog, release notes, roadmap, experiments, decisions, evaluations and AI agent run reports.
+
+The current v7 development source includes optional subscriptions, static metrics/upstream data, all-kind offline authoring and companion operator workflows. [Local setup and verification](documentation.md) separates current source from published v7-r1/stable artifacts. The public site still needs only Hugo; no MonitorBot account or credentials are required.
 
 You can support the creator of this project by starring, sharing, using cState and/or [financially supporting the author](https://github.com/sponsors/mistermantas). Thank you!
 
@@ -24,7 +37,7 @@ You can support the creator of this project by starring, sharing, using cState a
 
 ### Official
 
-* [**Example site — cstate.mnts.lt**](https://cstate.mnts.lt)
+* [**Example site**](https://cstate.app/examples/)
 * [Source code of the example cState site](https://github.com/cstate/example)
 
 ### More examples from the internet
@@ -76,11 +89,9 @@ Free.
 * Free your data. Use RSS or the read-only API to create custom HTML/JS integrations or simply embed the built-in badges/shields.
 * Free for developers to expand upon. Integrate monitoring, link to other systems, change any text or style, create custom pages, and more.
 
-**Please note that with all that cState _can_ do, it cannot do automatic monitoring out of the box. [See this thread](https://github.com/cstate/cstate/issues/124)** You can think of the cState status page as an informational hub. Because the software is static, it cannot directly monitor any services in real time.
+**Monitoring.** The page is static, so it does not check your services by itself. [cState Monitor](https://github.com/cstate/monitorbot) does: it runs the checks, opens and resolves incidents on the page, and sends Slack alerts. You can also post incidents by hand, from the command line, from a CMS or from any monitor that can commit to Git.
 
-However, cState is a perfect option for recording operational updates because most of the time your services are functioning, so the page does not need to be updated. By default, the little bit of JavaScript on the page improves the user experience but is not required to see the most vital information.
-
-There are other commercial options that may update faster because of their architecture, have built-in real-time uptime monitoring, send notifications by email or other means, but cState is not supposed to be better than paid solutions.
+The page stays up when your servers are down, because it is static files on another host. The small amount of JavaScript improves the page and is not needed to read it.
 
 
 

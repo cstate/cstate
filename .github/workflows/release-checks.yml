@@ -48,6 +48,8 @@ jobs:
       - name: Verify generated records and URLs
         run: CSTATE_BUILD_DIR=/tmp/cstate-v7-build node scripts/verify-record-sections.mjs
 
+      - run: node scripts/verify-static-output.mjs /tmp/cstate-v7-build
+
       - name: Verify v7 API contract
         run: CSTATE_BUILD_DIR=/tmp/cstate-v7-build node scripts/verify-v7-contract.mjs
 
@@ -57,6 +59,29 @@ jobs:
           node scripts/verify-status-tool.mjs
           node scripts/verify-v7-features.mjs
           node scripts/verify-release-policy.mjs
+
+      - name: Verify optional static v7 capabilities
+        run: |
+          node scripts/verify-compatibility.mjs
+          node scripts/verify-subscriptions.mjs
+          node scripts/verify-public-metrics.mjs
+          node scripts/verify-maintenance.mjs
+          node scripts/verify-upstreams.mjs
+          node scripts/verify-widget-updates.mjs
+          node --test test/subscription-lifecycle.test.mjs
+
+      - uses: actions/checkout@v4
+        with:
+          repository: cstate/cstate-cli
+          ref: v7
+          path: cstate-cli-test
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+        working-directory: cstate-cli-test
+      - name: Verify all offline authoring kinds
+        run: node scripts/verify-authoring.mjs
+        env:
+          CSTATE_CLI_PATH: ${{ github.workspace }}/cstate-cli-test/bin/cstate.js
 
       - name: Verify inferred Decap record metadata
         run: |

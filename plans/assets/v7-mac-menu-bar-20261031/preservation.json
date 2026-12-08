@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-10-31T16:48:37.150072+00:00",
+  "scope": "Local Mac menu refinement; no commits or publication",
+  "repositories": {
+    "cstate": {
+      "headBefore": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headAfter": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "changelog.md"
+      ],
+      "addedFiles": [
+        "plans/013-v7-mac-menu-bar.md"
+      ]
+    },
+    "cstate-macos": {
+      "headBefore": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "headAfter": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        ".impeccable/design.json",
+        "CHANGELOG.md",
+        "DESIGN.md",
+        "README.md",
+        "Sources/CState/ApplicationMenu.swift",
+        "Sources/CState/MonitorBotView.swift",
+        "Sources/CState/MonitorBotWindowController.swift",
+        "Sources/CState/StatusBarAppearance.swift",
+        "Sources/CState/main.swift",
+        "Tests/MonitorBot/run.sh",
+        "cState.xcodeproj/project.pbxproj"
+      ],
+      "addedFiles": [
+        ".impeccable/review/menu-bar-ai-light.png",
+        ".impeccable/review/menu-bar-attention-dark.png",
+        ".impeccable/review/menu-bar-before.png",
+        ".impeccable/review/menu-bar-dark.png",
+        ".impeccable/review/menu-bar-light.png",
+        ".impeccable/review/menu-bar-my-status-light.png",
+        ".impeccable/review/menu-bar-network-light.png",
+        ".impeccable/review/menu-bar-quiet-dark.png",
+        ".impeccable/review/menu-bar-this-mac-light.png",
+        ".impeccable/surfaces/sources-cstate-main-swift.md",
+        "Sources/CState/CStateMenuSummary.swift",
+        "Tests/MonitorBot/MenuSummaryAcceptance.swift"
+      ]
+    },
+    "cstate-ios": {
+      "headBefore": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "headAfter": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "Sources/CState/MonitorBotView.swift"
+      ],
+      "addedFiles": []
+    }
+  },
+  "sharedViewMirrored": true
+}

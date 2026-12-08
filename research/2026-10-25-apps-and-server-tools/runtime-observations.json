@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-10-25T15:15:56.699Z",
+  "node": "v26.8.1",
+  "os": "darwin arm64",
+  "cpu": "Apple M4 Pro",
+  "monitorbot": {
+    "startup_ms": 211.81,
+    "rss_mib": 88.2,
+    "status": {
+      "samples": 40,
+      "p50_ms": 2.02,
+      "p95_ms": 3.01
+    },
+    "local_record_creates": {
+      "samples": 10,
+      "p50_ms": 3.71,
+      "p95_ms": 5.12
+    }
+  },
+  "cli_help": {
+    "samples": 7,
+    "p50_ms": 128.61,
+    "p95_ms": 366.53
+  },
+  "limits": "Single developer Mac; warm filesystem and localhost; no external probes, upstream Git, large state, concurrent load or Go comparison. Not a capacity or production latency benchmark."
+}

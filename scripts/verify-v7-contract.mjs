@@ -34,6 +34,7 @@ function assertIndexContract(payload, label) {
   );
   for (const record of payload.records) {
     assert.equal(record.is, record.recordType, `${label} ${record.title} should keep is and recordType aligned`);
+    assert.equal(typeof record.label, 'string', `${label} ${record.title} should preserve its normalized display label`);
     assert.equal(typeof record.kind, 'string', `${label} ${record.title} should expose kind`);
     assert.match(record.state, /^(active|completed|archived)$/, `${label} ${record.title} has invalid state`);
     assert.match(record.severity, /^(none|notice|ongoing|disrupted|down)$/, `${label} ${record.title} has invalid severity`);

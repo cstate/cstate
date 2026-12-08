@@ -1,0 +1,56 @@
+{
+  "cstate": {
+    "head": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+    "head_unchanged": true,
+    "baseline_files": 372,
+    "missing": [],
+    "changed": [
+      "changelog.md",
+      "plans/README.md"
+    ],
+    "added": [
+      "plans/016-v7-sidebar-accessibility.md",
+      "plans/assets/v7-sidebar-a11y-20261031/accessibility-final.txt",
+      "plans/assets/v7-sidebar-a11y-20261031/checks.json",
+      "plans/assets/v7-sidebar-a11y-20261031/contrast.json",
+      "plans/assets/v7-sidebar-a11y-20261031/contrast.py",
+      "plans/assets/v7-sidebar-a11y-20261031/finish-review.md",
+      "plans/assets/v7-sidebar-a11y-20261031/keyboard-devices-to-this-mac.txt",
+      "plans/assets/v7-sidebar-a11y-20261031/keyboard-oncall-to-ai.txt"
+    ]
+  },
+  "cstate-macos": {
+    "head": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+    "head_unchanged": true,
+    "baseline_files": 260,
+    "missing": [],
+    "changed": [
+      ".impeccable/design.json",
+      ".impeccable/surfaces/sources-cstate-monitorbotview-swift.md",
+      "CHANGELOG.md",
+      "DESIGN.md",
+      "Sources/CState/MonitorBotView.swift",
+      "Sources/CState/MonitorBotWindowController.swift",
+      "Sources/CState/main.swift",
+      "Tests/MonitorBot/build-preview.sh"
+    ],
+    "added": [
+      ".impeccable/review/sidebar-contrast-dark.png",
+      ".impeccable/review/sidebar-contrast-light.png",
+      ".impeccable/review/sidebar-dark.png",
+      ".impeccable/review/sidebar-largest-light.png",
+      ".impeccable/review/sidebar-light.png",
+      ".impeccable/review/sidebar-nonkey-light.png"
+    ]
+  },
+  "cstate-ios": {
+    "head": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+    "head_unchanged": true,
+    "baseline_files": 77,
+    "missing": [],
+    "changed": [
+      "Sources/CState/MonitorBotView.swift"
+    ],
+    "added": []
+  }
+}

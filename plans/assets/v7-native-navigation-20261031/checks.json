@@ -1,0 +1,13 @@
+{
+  "macos_build": true,
+  "ios_simulator_sdk_build": true,
+  "navigation_policy_and_feedback_roundtrips": true,
+  "ios_host_refresh_failure_model": true,
+  "core_native_tests": true,
+  "physical_trackpad": "not verified",
+  "macos_13_rendered_chrome": "not verified",
+  "ios_rendered_ui": "not verified",
+  "publication": "none",
+  "keychain_test_access": "none",
+  "finish_review": "ship for scoped Mac visual finish"
+}

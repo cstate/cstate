@@ -29,5 +29,5 @@ sections:
     pluralLabel: Decision Records
   - section: research
     recordType: research-note
-    label: Research Note
-    pluralLabel: Research Notes
+    label: Research note
+    pluralLabel: Research notes

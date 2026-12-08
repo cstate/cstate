@@ -1,14 +1,18 @@
+{{ $componentMetadata := partial "components/metadata.html" . }}
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}{{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}{{ $isNotice := where $active "Params.severity" "=" "notice" }}{{ $isDisrupted := where $active "Params.severity" "=" "disrupted" }}{{ $isDown := where $active "Params.severity" "=" "down" }}{{ $recordSections := partial "records/sections.html" . }}{{ $records := sort (where .Site.RegularPages "Section" "in" $recordSections) "Date" "desc" }}{{ $activeRecords := partial "records/active.html" . }}{{ $activeRecords = where $activeRecords "Section" "!=" "experiments" }}{
   "is": "index",
   "cStateVersion": "7.0.0-r1",
   "apiVersion": "2.1",
+  "metrics": {{ partial "metrics/data.html" . | jsonify }},
+  "upstreams": {{ partial "upstreams/data.html" . | jsonify }},
+  "maintenance": {{ partial "maintenance/data.html" . | jsonify }},
   "title": {{ .Site.Title | default "" | jsonify }},
   "languageCodeHTML": {{ .Site.Language.Locale | default "" | jsonify }},
   "languageCode": {{ T "languageCode" | default "" | jsonify }},
   "baseURL": {{ .Site.BaseURL | default "" | jsonify }},
   "description": {{ .Site.Params.Description | default "" | jsonify }},
   "summaryStatus": {{ if $isDown }}"down",{{ else }}{{ if $isDisrupted }}"disrupted",{{ else }}{{ if $isNotice }}"notice",{{ else }}"ok",{{ end }}{{ end }}{{ end }}
-  "categories": [{{ range $i, $e := .Site.Params.categories }}{{ if $i }},{{ end }}{{ $categorySystems := where $.Site.Params.systems "category" "=" .name }}{{ $categoryAffected := slice .name }}{{ range $categorySystems }}{{ $categoryAffected = $categoryAffected | append .name }}{{ end }}{{ $categoryExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" $categoryAffected) }}
+  "categories": [{{ range $i, $e := $componentMetadata.categories }}{{ if $i }},{{ end }}{{ $categorySystems := where $componentMetadata.systems "category" "=" .name }}{{ $categoryAffected := slice .name }}{{ range $categorySystems }}{{ $categoryAffected = $categoryAffected | append .name }}{{ end }}{{ $categoryExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" $categoryAffected) }}
       {
         "name": {{ .name | default "" | jsonify }},{{ if .description }}
         "description": {{ .description | default "" | jsonify }},{{ end }}
@@ -31,6 +35,7 @@
         "title": {{ .Title | default "" | jsonify }},
         "createdAt": {{ .Date | jsonify }},
         "lastMod": {{ .Lastmod | jsonify }},
+        "contentRevision": {{ .RawContent | crypto.SHA256 | jsonify }},
         "permalink": {{ .Permalink | default "" | jsonify }},
         "severity": {{ .Params.severity | default "" | jsonify }},
         "statusImpact": {{ .Params.severity | default "none" | default "" | jsonify }},
@@ -42,7 +47,7 @@
 	  ]{{ end }},
 	  "records": [{{ range $i, $e := $records }}{{ if $i }},{{ end }}{{ partial "records/json.html" (dict "page" . "includeBody" false) }}{{ end }}],
 	  "systems": [
-    {{ range $i, $e := .Site.Params.systems }}{{ if $i }},{{ end }}
+    {{ range $i, $e := $componentMetadata.systems }}{{ if $i }},{{ end }}
       {
         "name": {{ .name | default "" | jsonify }},{{ if .description }}
         "description": {{ .description | default "" | jsonify }},{{ end }}
@@ -59,6 +64,7 @@
               "title": {{ .Title | default "" | jsonify }},
               "createdAt": {{ .Date | jsonify }},
               "lastMod": {{ .Lastmod | jsonify }},
+              "contentRevision": {{ .RawContent | crypto.SHA256 | jsonify }},
               "permalink": {{ .Permalink | default "" | jsonify }},
               "severity": {{ .Params.severity | default "" | jsonify }},
               "statusImpact": {{ .Params.severity | default "none" | default "" | jsonify }},

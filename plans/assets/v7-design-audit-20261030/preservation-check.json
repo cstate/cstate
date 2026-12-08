@@ -1,0 +1,42 @@
+{
+  "cstate": {
+    "existingFilesChecked": 300,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-extra/monitorbot": {
+    "existingFilesChecked": 165,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-extra/html-embed": {
+    "existingFilesChecked": 21,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-extra/cstate-cli": {
+    "existingFilesChecked": 35,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-extra/support-integrations": {
+    "existingFilesChecked": 20,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-ios": {
+    "existingFilesChecked": 57,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-macos": {
+    "existingFilesChecked": 155,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  },
+  "cstate-web": {
+    "existingFilesChecked": 207,
+    "changedExistingFiles": [],
+    "headUnchanged": true
+  }
+}

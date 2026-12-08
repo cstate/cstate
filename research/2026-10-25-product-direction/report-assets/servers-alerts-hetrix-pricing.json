@@ -1,0 +1,14 @@
+{
+  "url": "https://hetrixtools.com/pricing/uptime-monitor/",
+  "observed_date": "2026-10-25",
+  "method": "Public primary page, refreshed with web retrieval. Direct unauthenticated Python HTML retrieval returned HTTP 403; this is a bounded excerpt from the successful web retrieval, not a raw HTML archive.",
+  "verbatim_excerpt": "$9.95/month or $99.95/year",
+  "structured_observations": {
+    "plan": "Professional",
+    "uptime_monitor_limit": 30,
+    "server_monitor_limit": 30,
+    "monthly_sms_credits": 25,
+    "free_monitor_limits": {"uptime": 15, "server": 15},
+    "free_login_activity_requirement_days": 90
+  }
+}

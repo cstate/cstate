@@ -9,7 +9,7 @@
   {{- if eq $record.type "agent-run" -}}{{- $icon = "bot" -}}{{- end -}}
   {{- if eq $record.type "decision" -}}{{- $icon = "scale" -}}{{- end -}}
   {{- if eq $record.type "research-note" -}}{{- $icon = "book-open" -}}{{- end -}}
-  <span class="record-card__icon" aria-label="{{ $record.label }}">
+  <span class="record-card__icon" aria-hidden="true">
     {{ partial "skins/modern/icon" (dict "name" $icon "class" "record-card__icon-svg") }}
     {{ partial "history/icon-tooltip.html" (dict "title" $record.label "detail" $record.stateLabel) }}
   </span>

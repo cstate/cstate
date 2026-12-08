@@ -1,0 +1,13 @@
+{
+  "tabsClosed": 7,
+  "deviceOverridesCleared": true,
+  "mediaOverridesCleared": true,
+  "liveServer": {
+    "port": 8411,
+    "pid": 97032,
+    "stopResult": "Stopped live server on port 8411."
+  },
+  "sourceEdits": false,
+  "localDataWrites": false,
+  "sessionNote": "Read-only owner login used the supplied loopback demo account. Session cookie may persist until the disposable service stops; sign-out was avoided because sibling assessments share the same loopback origin."
+}

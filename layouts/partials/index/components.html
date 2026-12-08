@@ -13,8 +13,9 @@
 
 <!-- The main categories layout -->
 <div class="categories">
-	{{ $systems := .Site.Params.systems }}
-	{{ $categories := .Site.Params.categories }}
+	{{ $componentMetadata := partial "components/metadata.html" . }}
+	{{ $systems := $componentMetadata.systems }}
+	{{ $categories := $componentMetadata.categories }}
 
 	{{ range $categories }}
 	<div class="category {{ if .closed }}category--closed{{ else }}category--open{{ end }}{{ if not .untitled }} category--titled{{ end }}"
@@ -27,7 +28,7 @@
 		{{ $categoryExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" $categoryAffected) }}
 		{{ $skin := $.Site.Params.skin | default "modern" | urlize }}
 		{{ if not .untitled }}
-		<div class="bold padding clicky category__head" onclick="toggleCategoryHead(this)">
+		<div class="bold padding category__head"><button type="button" class="category__toggle" aria-expanded="{{ if .closed }}false{{ else }}true{{ end }}" aria-controls="category-{{ .name | urlize }}-components" onclick="toggleCategoryHead(this)">
 			<span class="hide-without-js">
 				<span class="category__closed-marker">
 					<span class="sr-only">{{ T "openDropdown" }}</span>
@@ -61,6 +62,7 @@
 				{{ end }}
 			{{ end }}
 			<span class="category-status"></span>
+			</button>
 			{{ if ne $categoryExperiments.status "none" }}
 				<a href="{{ $categoryExperiments.href }}" class="category-experiment category-experiment--{{ $categoryExperiments.status }} no-underline" title="{{ $categoryExperiments.label }}" aria-label="{{ $categoryExperiments.label }}" onclick="event.stopPropagation()">
 					{{ if eq $skin "modern" }}
@@ -75,7 +77,7 @@
 		<div class="padding"></div>
 		{{ end }}
 
-			<div class="components">
+			<div class="components" id="category-{{ .name | urlize }}-components">
 				{{ range $system := $categorySystems }}
 				{{ $activeComponentIssues := where $active "Params.affected" "intersect" (slice $system.name) }}
 				{{ $thisIsNotice := where $activeComponentIssues "Params.severity" "=" "notice" }}
@@ -85,7 +87,8 @@
 				{{ $activeComponentRecords = where $activeComponentRecords "Section" "!=" "experiments" }}
 				{{ $componentPages := where $.Site.RegularPages "Params.affected" "intersect" (slice $system.name) }}
 				{{ $componentExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" (slice $system.name)) }}
-				{{ $hasHistogram := and $uptimeHistogramEnabled (ne $system.histogram false) }}
+				{{ $componentPage := $.Site.GetPage (printf "affected/%s" ($system.name | urlize)) }}
+				{{ $hasHistogram := and $uptimeHistogramEnabled (ne $system.histogram false) $componentPage }}
 
 				<div class="component {{ if $hasHistogram }}component--with-histogram{{ else }}component--without-histogram{{ end }}" id="system-{{ .name | urlize }}"
 					data-status="{{ if $thisIsDown }}down{{ else if $thisIsDisrupted }}disrupted{{ else if $thisIsNotice }}notice{{ else }}ok{{ end }}"
@@ -95,15 +98,15 @@
 					<span class="component-title-row">
 						{{ if and (eq $skin "modern") $system.description }}
 							<span class="component-title-tooltip">
-								<a href="{{ printf "affected/%s/" ($system.name | urlize) | relURL }}" class="no-underline component-name">
+								{{ if $componentPage }}<a href="{{ $componentPage.RelPermalink }}" class="no-underline component-name">{{ else }}<span class="component-name">{{ end }}
 									{{ default $system.name $system.displayName }}
-								</a>
+								{{ if $componentPage }}</a>{{ else }}</span>{{ end }}
 								<span class="component-title-tooltip__text">{{ $system.description | markdownify }}</span>
 							</span>
 						{{ else }}
-							<a href="{{ printf "affected/%s/" ($system.name | urlize) | relURL }}" class="no-underline component-name">
+							{{ if $componentPage }}<a href="{{ $componentPage.RelPermalink }}" class="no-underline component-name">{{ else }}<span class="component-name">{{ end }}
 								{{ default $system.name $system.displayName }}
-							</a>
+							{{ if $componentPage }}</a>{{ else }}</span>{{ end }}
 						{{ end }}
 
 						{{ if ne $skin "modern" }}
@@ -312,8 +315,8 @@
 		.histogram-bar:hover,
 		.histogram-bar:focus-visible {
 			filter: brightness(0.96);
-			outline: none;
 		}
+    .categories .histogram-bar:focus-visible{outline:2px solid currentColor;outline-offset:3px;z-index:2}
 
 		.histogram-tooltip {
 			position: absolute;
@@ -590,12 +593,22 @@
 			var bar = document.createElement('a');
 			bar.href = componentPath;
 			bar.className = 'histogram-bar';
+      bar.tabIndex = -1;
 			setHistogramTooltip(bar, dateStr, 'ok', '{{ T "thisIsOk" }}', []);
 			bar.style.backgroundColor = themeOkColor;
 			histogramDiv.appendChild(bar);
+      if(histogramDiv.children.length===1)bar.tabIndex=0;
 		}
 	}
 
+  document.addEventListener('keydown', function(event){
+    var bar=event.target.closest('.histogram-bar');if(!bar)return;
+    var bars=Array.from(bar.parentNode.querySelectorAll('.histogram-bar')),index=bars.indexOf(bar),next=index;
+    if(event.key==='ArrowRight')next=Math.min(bars.length-1,index+1);
+    else if(event.key==='ArrowLeft')next=Math.max(0,index-1);
+    else if(event.key==='Home')next=0;else if(event.key==='End')next=bars.length-1;else return;
+    event.preventDefault();bar.tabIndex=-1;bars[next].tabIndex=0;bars[next].focus();
+  });
 	(function () {
 		var components = document.querySelectorAll('.component');
 		components.forEach(function (component) {
@@ -688,6 +701,7 @@
 						let bar = document.createElement('a');
 						bar.href = componentPath;
 						bar.className = 'histogram-bar';
+      bar.tabIndex = -1;
 
 						// Determine localized label from severity
 						let labelText;
@@ -711,6 +725,7 @@
 						}
 
 						histogramDiv.appendChild(bar);
+      if(histogramDiv.children.length===1)bar.tabIndex=0;
 					}
 				})
 				.catch(err => {

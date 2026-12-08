@@ -1,0 +1,12 @@
+{{- $lines := slice "BEGIN:VCALENDAR" "VERSION:2.0" "PRODID:-//cState//Maintenance v7//EN" "CALSCALE:GREGORIAN" -}}
+{{- $lines = $lines | append (printf "X-WR-CALNAME:%s" (partial "calendar/escape.html" (printf "%s — %s" .Site.Title (T "maintenanceCalendar")))) -}}
+{{- range where .Site.RegularPages "Params.recordKind" "maintenance" -}}
+  {{- $start := .Date -}}{{- with .Params.scheduledStart -}}{{- $start = time.AsTime . -}}{{- end -}}
+  {{- $end := $start.Add (time.ParseDuration "1h") -}}
+  {{- if .Params.scheduledEnd -}}{{- $end = time.AsTime .Params.scheduledEnd -}}{{- else if .Params.resolvedWhen -}}{{- $end = time.AsTime .Params.resolvedWhen -}}{{- end -}}
+  {{- if $end.After $start -}}
+    {{- $lines = $lines | append "BEGIN:VEVENT" (printf "UID:%s@cstate" (md5 .Permalink)) (printf "DTSTAMP:%s" (.Lastmod.UTC.Format "20060102T150405Z")) (printf "DTSTART:%s" ($start.UTC.Format "20060102T150405Z")) (printf "DTEND:%s" ($end.UTC.Format "20060102T150405Z")) (printf "SUMMARY:%s" (partial "calendar/escape.html" .Title)) (printf "URL:%s" .Permalink) "END:VEVENT" -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append "END:VCALENDAR" -}}
+{{- range $lines -}}{{- partial "calendar/line.html" . -}}{{- end -}}

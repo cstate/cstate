@@ -1,8 +1,9 @@
 {{ partial "meta" . }}
   <body class="default list records-list {{ partial "body-class" . }}">
+{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
     <header>
       <div class="contain center">
-        <a href="{{ .Site.BaseURL }}"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+        <a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
         <div class="padding"></div><div class="padding"></div>
 
         <h1 class="clean">{{ .Title | default (T "records") }}</h1>

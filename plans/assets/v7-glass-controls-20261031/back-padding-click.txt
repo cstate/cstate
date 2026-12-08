@@ -1,0 +1,22 @@
+The following is a diff from the previous accessibility tree for Window: "Incidents" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 43-47
+~0 standard window Incidents, Secondary Actions: Raise
+~			41 text field (settable) Search incidents
+~			42 menu button Incident filters
++			43 Incident state
++				44 radio button Description: All, Value: 1
++				45 radio button Description: Active, Value: 0
++				46 radio button Description: Resolved, Value: 0
++				47 radio button Description: Archived, Value: 0
++			48 text 2 incidents
++			49 button API requests are delayed, Pinned, 31 Oct 2026 at 16:46, Resolved
++			50 button API requests are failing, 31 Oct 2026 at 13:04, Resolved
++			51 image Description: Refresh, ID: arrow.clockwise
++			52 text Updated 15 sec ago
++		53 button Description: Refresh, ID: arrow.clockwise, Secondary Actions: Increment, Decrement, Delete, Cancel, Move previous, Move next, Remove from toolbar
++		54 button Description: Post incident, Secondary Actions: Increment, Decrement, Delete, Cancel, Move previous, Remove from toolbar
+~	33 text Incidents
+Selected:
+	8 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

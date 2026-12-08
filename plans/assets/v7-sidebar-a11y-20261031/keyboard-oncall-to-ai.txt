@@ -1,0 +1,22 @@
+The following is a diff from the previous accessibility tree for Window: "AI" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 17-22, 49-52
+~			46 Description: AI view, Secondary Actions: Cancel
+~				47 radio button Description: Agents, Value: 1
+~				48 radio button Description: Sessions, Value: 0
++				49 radio button Description: Board, Value: 0
++				50 radio button Description: Skills, Value: 0
++				51 radio button Description: Automation, Value: 0
++			52 scroll area Secondary Actions: Cancel
++				53 text Running
++				54 image Description: Terminal Command Prompt, ID: terminal
++				55 text Codex Running Sources
++				56 image Description: Move, ID: folder
++				57 text Codex Ready
++				58 image Description: Move, ID: folder
++				59 text Hermes Unavailable
++				60 image Description: Refresh, ID: arrow.clockwise
++				61 text Updated 0 sec ago
+Selected:
+	11 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

@@ -1,4 +1,78 @@
+## Current execution — v7 design repairs, 2026-10-30
+
+The user authorized fixing all findings in plans/007-v7-design-audit.md. Execute plans/008-v7-design-repairs.md without milestone approval stops. Preserve existing source, research, release boundaries and the static-first contract. The dated completed implementation below is historical; no previous feature is removed by this repair pass.
+
+- [x] R1: widget/chart/freshness/install/configurator/support (F05–06, F12–16).
+- [x] R2: theme freshness, keyboard, contrast, metrics and hierarchy (F01–04, F22–26, F33).
+- [x] R3: MonitorBot operator priorities, errors, mobile navigation/forms/freshness (F07–08, F17–21).
+- [x] R4: website actions, demo routes, mobile pricing and current navigation (F09–10, F27, F34).
+- [x] R5: native error/loading/history/Markdown/time/draft behavior (F11, F28–32).
+- [x] R6: regression suites, desktop/mobile proof, changelogs/runbooks, preservation review and results.
+
+## Local completion — implemented 2026-10-30
+
+Implemented `plans/006-v7-local-completion.md` (P0–P11) locally. [Results and remaining external validation](plans/006-v7-local-results.md). This is the current authorized scope; earlier dated expansion/publication sections are historical. Preserve the starting dirty v7 source, user-owned research, native app features and the static-only Hugo mode. No external account API calls, customer notifications, pushes, tickets, release/tag/default-ref changes, Apple registration or persistent service installation. Use real local services and documented provider fixtures; keep actual provider/signing/distribution proof separate. Continue without milestone approval prompts.
+
+Execution checklist:
+
+- [x] P0: baseline, compatibility/capabilities, reproducible local demo and setup truth.
+- [x] P1: customer subscriptions, preferences/import/export, local delivery and both-skin UI.
+- [x] P2: public static metrics, publication and fixture-tested collectors.
+- [x] P3: monitor lifecycle/diagnostics and record/operator controls.
+- [x] P4: on-call restrictions/calendar/repeats, coordination and maintenance.
+- [x] P5: researched integration adapters, Slack/mail source and workflow bundles.
+- [x] P6: history/subscriber migration and isolated upstream dependencies.
+- [x] P7: local roles/sign-in, protected-serving recipes and audience builds.
+- [x] P8: optional remote workers and local multi-process proof.
+- [x] P9: native MonitorBot clients and mobile operator workflows.
+- [x] P10: agents/CLI/report/embed/support and accurate product pages.
+- [x] P11: local packages, final acceptance, documentation and preservation.
+
+Evidence: `/tmp/cstate-completion-20261029/`; baseline captures eight repository heads/statuses, source hashes, patches and existing-edit snapshots. Existing branch work remains in place; clean main checkouts use a separate `v7-local-completion` development branch.
+
+Verification: meaningful package tests, Node/Hugo compatibility matrices, actual loopback HTTP/SMTP/protocol flows, generated JSON/XML/ICS, desktop/mobile browser screenshots, native builds when tooling permits, and final source-preservation comparison. Reuse the current store/publisher/outboxes; no speculative distributed/security machinery. The detailed phase acceptance criteria in plan 006 are authoritative.
+
 # cState v7 ecosystem reliability implementation plan
+
+Checkpoint 2026-10-30: P0/P1 source is implemented. MonitorBot 53/53, both-skin configured/static subscription builds, compatibility manifest and actual browser signup/confirm/preferences/unsubscribe pass. See MonitorBot `docs/subscriptions-v7.md` and `/tmp/cstate-completion-20261029/`. P2 is now implemented with static SVG/tables/JSON, selected probe aggregation, four local-contract collectors and opt-in polling. Five metric suites, both-skin CSV/JSON builds and actual local probe-to-Hugo publication pass. P3 is verified: 62/62 MonitorBot tests, actual dashboard authoring/lifecycle and desktop/mobile failure-history proof. P4 is verified: 68/68 tests, timezone calendars/repeats, private coordination, maintenance and probe-to-subscriber publication. P5 integration source is verified (86/86, support selection/theme remains paired with P10). P6 migration/upstreams is verified (91/91 before the final restart regression, plus targeted restart proof, both skins and actual dashboard/publication). P7 is verified (roles/sessions/proxy fixture, separate Hugo audience builds and actual Caddy protection). P8 is verified (two real local workers, recovery/restart/unknown, worker isolation and dashboard proof). P9 source and both native builds/client acceptance are verified; native screen interaction is unavailable through computer use and is recorded separately. P10 is verified: shared all-kind authoring, agent publication example, selected public widgets/support, accurate source website and desktop/mobile proof. P11 is verified: actual daemon/subscriber/on-call/restart/agent drill, supported Node/Hugo matrices, clean npm/runtime and source archives/checksums, API/config docs, native build/client proof and preservation review. Actual container runtime, native screen interaction and external provider/distribution results remain unverified.
+
+## Active expansion — 2026-10-29
+
+Scope: the full current user request, not a limited compatibility patch. Existing research/ is user work. Theme and the three companion repositories start on v7; companion trees are clean. Do not remove previous work, mutate stable releases/master/example, or publish v7. The private support integration repository is explicitly authorized.
+
+Architecture: keep the public Hugo site static. MonitorBot owns probes, imported monitor definitions, private time-series samples, heartbeats, on-call state and notification credentials. Reuse the existing write API, state store and publication path. Import preview never enables checks or copies provider account API tokens; target request authentication in private exports is retained; applying an import writes explicit config for review. No SaaS account, paid plan gate, or forced hosted backend is required. Provider-specific voice/email/push delivery needs operator credentials. The node runtime is retained pending measurements; cross-platform setup and bounded probe concurrency address actual setup/performance needs.
+
+- [x] M1 Research: inspect current code/reference UI, preserve baseline hashes, document Instatus contracts plus all seven importer formats and integration feasibility for every named service.
+- [x] M2 Probes: HTTP/API methods, auth/headers/body/query and status/body/JSON/header/time assertions; real UDP request/reply; Cron/Heartbeat start/success/fail/deadline/grace; retain Ping/TCP/DNS/SSL compatibility. Private results/uptime and per-monitor intervals; tests with real loopback HTTP/TCP/UDP/DNS and deterministic heartbeats.
+- [x] M3 Imports: seven provider adapters with paginated API/export parsing, previews, warnings for unsupported types, stable ids, no silent lossy activation, CLI and an import screen, Suggest a service link to cstate/monitorbot. Fixture and integration tests.
+- [x] M4 Response: schedules/rotations/overrides/cover requests, routing and escalations, page acknowledge/resolve, required email/push paging, optional phone, shift changes/reminders, cover/rotation events, gap alerts and long-running incident thresholds. Persistent notification retry and usable operator API/UI/CLI; deterministic tests.
+- [x] M5 API/curl: incident create/update/resolve plus component synchronization and uptime/metrics reads, OpenAPI and executable curl recipes. Preserve revision/idempotency semantics; test HTTP server behavior and actual static output.
+- [x] M6 Delivery/integrations: working email/push/chat/webhook delivery adapters, inbound monitoring event mapping and research into the four external metrics contracts; full feasibility matrix for Checkly, Datadog, New Relic, PagerDuty, Pingdom, Prometheus, Freshping, Grafana, Better Stack, HetrixTools, Runscope, Site24x7, StatusCake, UptimeRobot, Updown, Email/Webhook/API, Google Cloud, Dynatrace, X, Slack, Intercom, Teams, Discord, Google Chat, Zendesk, Zapier, Jira and four metrics sources. Explicitly distinguish implemented adapters from recipes/research.
+- [x] M7 Setup: cross-platform CLI init/start/service commands, Homebrew installation path, Windows/macOS/Linux instructions and performance evidence/native-runtime decision. Do not install a persistent service on this user's machine during tests.
+- [x] M8 Embed: new floating card/compact widget, footer badge/custom integration, positions/light-dark-system, hide healthy by default, incident severity priority, opt-in v7 records, polling/dismissal and host-friendly accessible rendering. Local preview/configurator, desktop/mobile screenshots, browser and fixture checks.
+- [x] M9 Support bridge: research Crisp/Intercom/Zendesk alternatives; build and test the chosen bridge, create a private GitHub repo and verify visibility/content. No marketplace publication or real customer notifications.
+- [x] M10 Final: all repo checks, API/monitor/import/on-call/browser acceptance flows, preserve work, update changelog/runbooks and audit every explicit requirement. Keep tests vs live delivery vs published availability separate.
+
+Verification commands: existing theme Hugo/verifiers, MonitorBot npm test plus new real-service and HTTP API suites, CLI npm test, embed npm test and browser checks. Record exact commands and evidence as milestones land. Use local fixture provider servers rather than real customer accounts. Screenshots before/after visual edits at desktop/mobile. No speculative robustness additions beyond existing architecture.
+
+Acceptance flow: initialize MonitorBot in a temporary directory, preview/apply each provider export, run HTTP/API/TCP/UDP/DNS probes, send curl heartbeat start/success/fail, observe missed job recovery and published incident; create a rotation and page, acknowledge/escalate/cover with delivered test notifications; call curl record/component/uptime routes; embed a simulated outage and operational record in a host page at both widths; verify private bridge repo.
+
+Decisions/evidence:
+- 2026-10-29: MonitorBot full suite 41/41 passes after new probes/imports/on-call/dashboard/setup/component tests; later integration changes require another full run. Real loopback protocols and initialized daemon run locally. Notification providers use injected contracts, never real recipients.
+- Floating widget passed 13 in-browser lifecycle/rendering assertions plus Node fixture tests. Desktop/mobile widget, import and on-call screenshots are under /tmp/cstate-expansion-20261029/.
+- Private cstate/support-integrations repository created with Private badge verified. Bridge HTTP/signature tests pass; support panel desktop/mobile screenshots inspected. Provider app installation remains operator setup.
+- Integration research is in monitorbot/docs/integrations-v7.md, covering every requested name. Native Alertmanager/Grafana/PagerDuty/Google Cloud/templated Datadog/generic receivers are tested; other vendors are recipes or explicit gaps. External metrics collectors and inbound mail were investigated, not implemented, matching the user's investigation request.
+- Setup CLI was exercised through a real initialized daemon; a 1-second check runs despite a 30-second default. Windows task XML validates against Microsoft's official XSD. Homebrew formula syntax passes; platform service registration and a remote brew install are unverified. Node 20/22 full suites passed before final scheduling/notification refinements and are repeated below.
+- Private support bridge main ac0243b is pushed; GitHub Node 20/22 checks both passed, Private badge and source read back through the in-app browser. No marketplace app was created.
+- Network benchmark: 20 loopback HTTP checks with 25 ms delay each took 582 ms wall / 60 ms CPU / 86 MiB RSS on Node 26/macOS ARM64. Retain Node. No compiler/native rewrite or background service installation was attempted.
+- Docker daemon is unavailable. Its purpose-built start command did not bring it up and was stopped. The Docker COPY graph was reproduced locally and reached the API-disabled guard, proving module inclusion; no new image/runtime proof is claimed. Existing container CI now includes imports and copies all new modules.
+- Final verification: MonitorBot Markdown verifier + 47/47 tests pass on the host and Node 20/22, no skips. CLI 15/15 and embed contract/selection checks pass. Real curl create/resolve/components/heartbeat/uptime writes into a temporary Hugo site pass. Generic control CLI pages/resolve pass. Theme record/JSON/bugfix/reporting/Atom verifiers pass; generated output has 37 valid JSON, 32 valid XML/Atom and 90 parseable inline scripts.
+- In-app browser: actual import/apply, heartbeat creation and page acknowledgement verified. Widget acceptance fixture 13/13 passes; 390px widget/dashboard and 300px support sidebar screenshots inspected with tab-specific emulation. Overrides cleared. Impeccable detector reports no mechanical findings on new UI targets.
+- Preservation: v7 branches retained, no tracked source deletions, whitespace checks pass, CLI source unchanged, pre-existing untracked research/ preserved. Theme/MonitorBot/embed changes remain local and uncommitted. Only the explicitly requested private support repository was pushed; stable/default/example/releases/tickets untouched.
+- Evidence index: /tmp/cstate-expansion-20261029/acceptance.md. Remaining external verification (real provider accounts/delivery, Homebrew/native Windows/Linux registration and Docker runtime) is recorded as unverified, without blocking the implemented local development deliverable.
+- Baseline: theme has untracked research/ only; monitorbot HEAD 41586ff, embed 39cd7cf; no existing companion changes. Old apiMonitor.js is disconnected and imports a missing config.js; replace it with the real HTTP assertion probe.
+- Reference docs: https://instatus.com/help/monitoring/types, /monitoring/api, /monitoring/tcp-udp, /api, /incident-response/on-call, /integrations. Attached widget image is the visual reference; do not reproduce its verbose explanatory cards.
+
 
 ## Completed v7-r1 publication — 2026-10-17
 
@@ -276,3 +350,8 @@ Acceptance criteria:
 - Theme Hugo build, records/contract verifiers, issue regressions, reporting round trips, 15 Atom feeds, and Chromium history/default/label checks pass. Both Compose profiles parse. OpenAPI JSON and local references validate.
 - Existing MonitorBot diff matched the saved baseline before applying changes. Overlapping files were backed up; untouched baseline files match byte-for-byte. Both worktrees remain on v7 with local uncommitted changes; no pushes, releases, or issue mutations occurred.
 - Remote master, tag 6.0.2, and example theme pointer were verified at `1f53d60257d32f9ec981846eb55e55de3051de71`; GitHub latest release was 6.0.2, published and stable. These were left unchanged.
+
+
+## Native/design follow-up — 2026-10-31
+
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.

@@ -1,0 +1,204 @@
+{
+  "date": "2026-10-30",
+  "report": "/Users/mantas/Git/uncwo/cstate/plans/007-v7-design-audit.md",
+  "counts": {
+    "P1": 11,
+    "P2": 21,
+    "P3": 2
+  },
+  "total": 34,
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "P1",
+      "title": "\u201cLast checked just now\u201d never ages"
+    },
+    {
+      "id": "F02",
+      "severity": "P1",
+      "title": "Component disclosures and classic API access exclude keyboard users"
+    },
+    {
+      "id": "F03",
+      "severity": "P1",
+      "title": "Dark mode makes incident titles and history navigation nearly disappear"
+    },
+    {
+      "id": "F04",
+      "severity": "P1",
+      "title": "Small status text and utilities fail contrast in light mode too"
+    },
+    {
+      "id": "F05",
+      "severity": "P1",
+      "title": "Widget feed failure leaves a previous status looking authoritative"
+    },
+    {
+      "id": "F06",
+      "severity": "P1",
+      "title": "Widget installation stops before supplying its required files"
+    },
+    {
+      "id": "F07",
+      "severity": "P1",
+      "title": "Completed records bury the active incident in MonitorBot"
+    },
+    {
+      "id": "F08",
+      "severity": "P1",
+      "title": "Validation errors appear far away from the form action"
+    },
+    {
+      "id": "F09",
+      "severity": "P1",
+      "title": "Product actions imply availability beyond their destinations"
+    },
+    {
+      "id": "F10",
+      "severity": "P1",
+      "title": "Homepage product proof renders a nested 404 in local preview"
+    },
+    {
+      "id": "F11",
+      "severity": "P1",
+      "title": "Native detail actions hide failure feedback on the previous screen"
+    },
+    {
+      "id": "F12",
+      "severity": "P2",
+      "title": "Widget metric geometry does not communicate a useful trend"
+    },
+    {
+      "id": "F13",
+      "severity": "P2",
+      "title": "An unchanged widget refresh removes keyboard focus"
+    },
+    {
+      "id": "F14",
+      "severity": "P2",
+      "title": "The configurator's successful preview does not validate the entered source"
+    },
+    {
+      "id": "F15",
+      "severity": "P2",
+      "title": "Mobile configuration separates controls from their result"
+    },
+    {
+      "id": "F16",
+      "severity": "P2",
+      "title": "Small embed controls are uncomfortable touch targets"
+    },
+    {
+      "id": "F17",
+      "severity": "P2",
+      "title": "Mobile operator tables preserve desktop geometry at the expense of meaning"
+    },
+    {
+      "id": "F18",
+      "severity": "P2",
+      "title": "Mobile operator navigation hides the selected destination"
+    },
+    {
+      "id": "F19",
+      "severity": "P2",
+      "title": "Common setup paths still require schema recall and raw JSON"
+    },
+    {
+      "id": "F20",
+      "severity": "P2",
+      "title": "The operator dashboard gives no age for its loaded state"
+    },
+    {
+      "id": "F21",
+      "severity": "P2",
+      "title": "Mobile shifts remove schedule context and spend space on seconds"
+    },
+    {
+      "id": "F22",
+      "severity": "P2",
+      "title": "Histograms insert 120 equivalent keyboard stops"
+    },
+    {
+      "id": "F23",
+      "severity": "P2",
+      "title": "New public modules bypass the site's forced-light setting"
+    },
+    {
+      "id": "F24",
+      "severity": "P2",
+      "title": "Historical metrics lose their visible unit and get confusing freshness copy"
+    },
+    {
+      "id": "F25",
+      "severity": "P2",
+      "title": "Public metric axis labels become approximately 10px on mobile"
+    },
+    {
+      "id": "F26",
+      "severity": "P2",
+      "title": "Pinned operational context appears before the immediate service scan"
+    },
+    {
+      "id": "F27",
+      "severity": "P2",
+      "title": "Mobile pricing makes comparison a memory exercise"
+    },
+    {
+      "id": "F28",
+      "severity": "P2",
+      "title": "Native periodic refresh removes already loaded content"
+    },
+    {
+      "id": "F29",
+      "severity": "P2",
+      "title": "Native Run check does not refresh the displayed check history"
+    },
+    {
+      "id": "F30",
+      "severity": "P2",
+      "title": "Native incident details display Markdown as plain text"
+    },
+    {
+      "id": "F31",
+      "severity": "P2",
+      "title": "Native on-call time ranges expose transport strings"
+    },
+    {
+      "id": "F32",
+      "severity": "P2",
+      "title": "Native incident drafts have no recovery when dismissed"
+    },
+    {
+      "id": "F33",
+      "severity": "P3",
+      "title": "Record accessibility names repeat the same type/state"
+    },
+    {
+      "id": "F34",
+      "severity": "P3",
+      "title": "Marketing navigation has no current-page state"
+    }
+  ],
+  "evidenceFiles": [
+    "widget.png",
+    "dark-theme.png",
+    "operator-mobile.png",
+    "homepage-mobile.png",
+    "pricing-mobile.png",
+    "widget-mobile.png",
+    "public-theme-mobile.png",
+    "record-error.json",
+    "widget-focus-loss.json",
+    "independent-visual-assessment.md",
+    "independent-technical-assessment.md",
+    "independent-technical-assessment.json",
+    "detector-summary.json",
+    "detector-run.json",
+    "preservation-check.json",
+    "root-cleanup.json",
+    "technical-cleanup.json"
+  ],
+  "nativeEvidence": "source-only",
+  "webScore": "11/20",
+  "visualScore": "25/40"
+}

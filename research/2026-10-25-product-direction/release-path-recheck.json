@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-10-25T13:30:49.081496+00:00",
+  "advertised_mac_download": {
+    "status": 404,
+    "url": "https://github.com/mistermantas/macos-sleep-switch/releases/download/v2.3.4/Sleep-Switch.zip"
+  },
+  "ios_listing": {
+    "trackName": "Sleep Switch: Remote Control",
+    "version": "2.4.0",
+    "price": 2.99,
+    "currency": "USD",
+    "minimumOsVersion": "17.0",
+    "currentVersionReleaseDate": "2026-09-10T17:45:09Z",
+    "trackViewUrl": "https://apps.apple.com/us/app/sleep-switch-remote-control/id6800694858?uo=4"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "accessed_utc_date": "2026-10-25",
+  "method": "Selected observations from successful web-tool page retrievals; not full HTML archives, installed-software tests, or purchases.",
+  "observations": [
+    {
+      "url": "https://getpublii.com/docs/server-configuration.html",
+      "exact_excerpt": "Publii generates your website files",
+      "facts": [
+        "Full static output, then remote sync; FTP, FTPS and SFTP supported.",
+        "User supplies host details and destination folder."
+      ]
+    },
+    {
+      "url": "https://pagescms.org/docs/",
+      "exact_excerpt": "Pages CMS does not replace your site generator, deployment platform, or repository workflow.",
+      "facts": [
+        "Edits GitHub content; separate build/deploy remains."
+      ]
+    },
+    {
+      "url": "https://simplystatic.com/pricing/",
+      "facts": [
+        "Pro displayed $99/year for one site.",
+        "Studio displayed $12/month; billing-toggle selection unresolved; indexed version differed."
+      ],
+      "price_confidence": "Pro consistent; Studio excluded as a precise monthly benchmark."
+    },
+    {
+      "url": "https://docs.simplystatic.com/article/100-deploy-to-sftp",
+      "updated": "2026-06-17",
+      "facts": [
+        "Pro required; generated static site uploaded to remote SFTP target.",
+        "Host, port, authentication and target folder precede Save and Push."
+      ]
+    },
+    {
+      "url": "https://cloudcannon.com/pricing/",
+      "facts": [
+        "Standard US$55 monthly or US$49/month equivalent billed annually.",
+        "Three users, unlimited sites. US$10 Lite restricted to partners."
+      ]
+    }
+  ]
+}

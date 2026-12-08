@@ -1,0 +1,18 @@
+The following is a diff from the previous accessibility tree for Window: "" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 70-72
+~				58 radio button Description: Write, Value: 0
+~				59 radio button Description: Preview, Value: 1
+~				61 button (disabled) Description: Bold, ID: bold
+~				62 button (disabled) Description: Italic, ID: italic
+~				63 button (disabled) Description: Heading, ID: textformat.size
+~				64 button (disabled) Description: Bulleted list, ID: list.bullet
+~				65 button (disabled) Description: Numbered list, ID: list.number
+~				66 button (disabled) Description: Quote, ID: text.quote
+~				67 button (disabled) Description: Link, ID: link
+~				68 button (disabled) Description: Inline code, ID: chevron.left.forwardslash.chevron.right
+~				69 button (disabled) Description: Code block, ID: curlybraces
++			82 scroll area
++				83 text text
++					84 text text
++			85 text Add a title.
+The focused UI element is 44 text field (settable) Title

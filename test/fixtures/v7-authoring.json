@@ -1,0 +1,19 @@
+{
+ "valid": [
+  {"recordType":"incident","title":"API incident","date":"2026-01-01T12:00:00Z","body":"Investigating the API.","affected":["API"],"severity":"disrupted","pin":false},
+  {"recordType":"experiment","title":"Product trial","date":"2026-01-01T12:00:00Z","body":"Trial started.","affected":["API"],"state":"active","severity":"notice"},
+  {"recordType":"release-note","title":"Release prepared","date":"2026-01-01T12:00:00Z","body":"Reviewed changes.","affected":[]},
+  {"recordType":"changelog","title":"Cache tuning","date":"2026-01-01T12:00:00Z","body":"Lower cache TTL.","affected":[]},
+  {"recordType":"roadmap","title":"API v2","date":"2026-01-01T12:00:00Z","body":"API work started.","affected":[],"state":"active"},
+  {"recordType":"eval-report","title":"Support eval","date":"2026-01-01T12:00:00Z","body":"42 of 50 checks passed.","affected":[]},
+  {"recordType":"agent-run","title":"Docs agent run","date":"2026-01-01T12:00:00Z","body":"Documentation draft prepared for human review.","affected":[]},
+  {"recordType":"decision","title":"Static publication","date":"2026-01-01T12:00:00Z","body":"Keep public output static.","affected":[]},
+  {"recordType":"research-note","title":"Collector research","date":"2026-01-01T12:00:00Z","body":"Local provider fixtures compared.","affected":[]}
+ ],
+ "invalid": [
+  {"recordType":"invented","title":"No","date":"2026-01-01T12:00:00Z"},
+  {"recordType":"agent-run","title":"No","date":"2026-01-01T12:00:00Z","state":"running"},
+  {"recordType":"incident","title":"No","date":"2026-01-01T12:00:00Z","severity":"none"},
+  {"recordType":"eval-report","title":"No","date":"invalid"}
+ ]
+}

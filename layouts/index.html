@@ -23,8 +23,7 @@
         <!-- Announcement box (title and short summary) -->
         {{ partial "skin-partial" (dict "page" . "name" "index/announcements") }}
 
-        <!-- Pinned operational records stay visible independently of history mode. -->
-        {{ partial "skin-partial" (dict "page" . "name" "index/records") }}
+
       </div>
 
       <!-- Auto refresh -->
@@ -32,6 +31,10 @@
 
       <!-- Individual component info -->
       {{ partial "skin-partial" (dict "page" . "name" "index/components") }}
+      <!-- Pinned operational context follows the immediate service scan. -->
+      {{ partial "skin-partial" (dict "page" . "name" "index/records") }}
+      {{ partial "upstreams/list.html" . }}
+      {{ partial "metrics/list.html" . }}
 
       {{ if .Site.Params.enableCustomHTML }}
         {{ partial "custom/homepage-summary" . }}
@@ -55,6 +58,7 @@
     </div>
   {{ end }}
 
+  {{ partial "subscriptions/panel.html" . }}
   {{ partial "js" . }}
   {{ partial "footer" . }}
   </body>

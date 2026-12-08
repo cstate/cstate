@@ -1,0 +1,84 @@
+[
+  {
+    "mode": "light",
+    "samples": [
+      {
+        "background": "rgb(253, 253, 253)",
+        "color": "rgb(19, 26, 41)",
+        "ratio": 17.1,
+        "selector": ".modern-incident__title"
+      },
+      {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(23, 30, 45)",
+        "ratio": 16.67,
+        "selector": ".modern-history-more .next-link"
+      },
+      {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(71, 84, 103)",
+        "ratio": 7.69,
+        "selector": ".component-uptime"
+      },
+      {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(83, 97, 120)",
+        "ratio": 6.27,
+        "selector": ".modern-footer__utilities a"
+      },
+      {
+        "background": "rgb(232, 238, 245)",
+        "color": "rgb(82, 96, 119)",
+        "ratio": 5.45,
+        "selector": ".modern-history-filter__count"
+      },
+      {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(180, 35, 57)",
+        "ratio": 6.48,
+        "selector": ".component[data-status=\"down\"] .component-status"
+      }
+    ]
+  },
+  {
+    "mode": "dark",
+    "samples": [
+      {
+        "background": "rgb(33, 43, 57)",
+        "color": "rgb(246, 248, 250)",
+        "ratio": 13.43,
+        "selector": ".modern-incident__title"
+      },
+      {
+        "background": "rgb(31, 41, 55)",
+        "color": "rgb(243, 245, 247)",
+        "ratio": 13.43,
+        "selector": ".modern-history-more .next-link"
+      },
+      {
+        "background": "rgb(31, 41, 55)",
+        "color": "rgb(180, 192, 208)",
+        "ratio": 7.96,
+        "selector": ".component-uptime"
+      },
+      {
+        "background": "rgb(15, 23, 42)",
+        "color": "rgb(147, 162, 183)",
+        "ratio": 6.88,
+        "selector": ".modern-footer__utilities a"
+      },
+      {
+        "background": "rgb(37, 50, 68)",
+        "color": "rgb(203, 213, 225)",
+        "ratio": 8.74,
+        "selector": ".modern-history-filter__count"
+      },
+      {
+        "background": "rgb(31, 41, 55)",
+        "color": "rgb(255, 155, 173)",
+        "ratio": 7.37,
+        "selector": ".component[data-status=\"down\"] .component-status"
+      }
+    ]
+  }
+]

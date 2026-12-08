@@ -173,8 +173,8 @@ assert.equal(
   'the pinned notice should show its summary once without expanding the compact history card'
 );
 assert.ok(
-  indexHtml.indexOf('<section class="modern-operational-records"') < indexHtml.indexOf(' id="system-'),
-  'pinned records should appear before components independently of history mode'
+  indexHtml.indexOf('<section class="modern-operational-records"') > indexHtml.indexOf(' id="system-'),
+  'pinned records should stay visible after the immediate component-health scan independently of history mode'
 );
 
 const combinedHistoryStart = indexHtml.indexOf('modern-incident-list--combined');

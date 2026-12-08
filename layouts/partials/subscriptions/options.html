@@ -1,0 +1,9 @@
+{{ if where .Site.RegularPages "Params.recordKind" "maintenance" }}
+{{ with .Site.Home.OutputFormats.Get "calendar" }}<li><a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a></li>{{ end }}
+{{ end }}
+{{ with .Site.Params.subscriptions.backend }}
+<li data-option="subscriptions"><button type="button" data-option="subscriptions">{{ T "getStatusUpdates" }}</button></li>
+{{ end }}
+{{ range .Site.Params.subscriptions.links }}
+<li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }}</a></li>
+{{ end }}

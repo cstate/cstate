@@ -1,0 +1,6 @@
+{{- $line := "" -}}{{- $output := "" -}}
+{{- range split (string .) "" -}}
+  {{- if gt (len (printf "%s%s" $line .)) 75 -}}{{- $output = printf "%s%s\r\n" $output $line -}}{{- $line = " " -}}{{- end -}}
+  {{- $line = printf "%s%s" $line . -}}
+{{- end -}}
+{{- return (printf "%s%s\r\n" $output $line) -}}

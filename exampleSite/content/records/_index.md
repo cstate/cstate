@@ -1,5 +1,5 @@
 ---
-title: Operational Records
+title: Operational records
 description: Status-adjacent updates published from Markdown.
 ---
 

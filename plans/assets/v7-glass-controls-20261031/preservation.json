@@ -1,0 +1,72 @@
+{
+  "cstate": {
+    "head": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+    "head_unchanged": true,
+    "baseline_files": 381,
+    "missing": [],
+    "changed": [
+      "changelog.md",
+      "plans/README.md"
+    ],
+    "added": [
+      "plans/017-v7-glass-controls.md",
+      "plans/assets/v7-glass-controls-20261031/back-padding-click.txt",
+      "plans/assets/v7-glass-controls-20261031/checks.json",
+      "plans/assets/v7-glass-controls-20261031/contrast.json",
+      "plans/assets/v7-glass-controls-20261031/contrast.py",
+      "plans/assets/v7-glass-controls-20261031/finish-review.md",
+      "plans/assets/v7-glass-controls-20261031/finish-verdict.md",
+      "plans/assets/v7-glass-controls-20261031/markdown-preview-ui.txt",
+      "plans/assets/v7-glass-controls-20261031/pause-ui.txt",
+      "plans/assets/v7-glass-controls-20261031/style-inventory.json"
+    ]
+  },
+  "cstate-macos": {
+    "head": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+    "head_unchanged": true,
+    "baseline_files": 268,
+    "missing": [],
+    "changed": [
+      ".impeccable/design.json",
+      ".impeccable/surfaces/sources-cstate-monitorbotview-swift.md",
+      "CHANGELOG.md",
+      "DESIGN.md",
+      "Sources/CState/CStateNavigationSupport.swift",
+      "Sources/CState/CompanionDeviceManagerWindowController.swift",
+      "Sources/CState/InsightsWindowController.swift",
+      "Sources/CState/MonitorBotIncidentEditor.swift",
+      "Sources/CState/MonitorBotIncidents.swift",
+      "Sources/CState/MonitorBotView.swift",
+      "Sources/CState/MonitorBotWindowController.swift",
+      "Sources/CState/OperatorWindowController.swift",
+      "Sources/CState/PreferencesWindowController.swift",
+      "Sources/CState/RemoteInboxWindowController.swift",
+      "Tests/MonitorBot/build-preview.sh"
+    ],
+    "added": [
+      ".impeccable/review/glass-ai-light.png",
+      ".impeccable/review/glass-composer-light.png",
+      ".impeccable/review/glass-incident-dark.png",
+      ".impeccable/review/glass-incident-light.png",
+      ".impeccable/review/glass-largest-dark.png",
+      ".impeccable/review/glass-monitor-dark.png",
+      ".impeccable/review/glass-monitor-light.png",
+      ".impeccable/review/glass-opaque-fallback.png",
+      ".impeccable/review/glass-settings-dark.png",
+      ".impeccable/review/glass-settings-light.png"
+    ]
+  },
+  "cstate-ios": {
+    "head": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+    "head_unchanged": true,
+    "baseline_files": 77,
+    "missing": [],
+    "changed": [
+      "Sources/CState/CStateNavigationSupport.swift",
+      "Sources/CState/MonitorBotIncidentEditor.swift",
+      "Sources/CState/MonitorBotIncidents.swift",
+      "Sources/CState/MonitorBotView.swift"
+    ],
+    "added": []
+  }
+}

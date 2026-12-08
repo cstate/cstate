@@ -1,0 +1,79 @@
+{
+  "MonitorBotIncidents.swift": [
+    "CStateActionButtonStyle(",
+    "MonitorBotRowStyle(",
+    "CStateActionButtonStyle("
+  ],
+  "InsightsWindowController.swift": [
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle("
+  ],
+  "MonitorBotView.swift": [
+    "CStateActionButtonStyle(iconOnly:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(iconOnly:true",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "MonitorBotRowStyle(",
+    "MonitorBotRowStyle(",
+    "MonitorBotRowStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle("
+  ],
+  "MonitorBotIncidentEditor.swift": [
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(iconOnly:true"
+  ],
+  "CStateLocalWorkspace.swift": [
+    "MonitorBotRowStyle("
+  ],
+  "PreferencesWindowController.swift": [
+    "CStateActionButtonStyle(prominent:isSelected"
+  ],
+  "CStateNavigationSupport.swift": [
+    "CStateActionButtonStyle(iconOnly:true",
+    "CStateActionButtonStyle("
+  ],
+  "RemoteInboxWindowController.swift": [
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle("
+  ],
+  "OperatorWindowController.swift": [
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(iconOnly:true",
+    ".plain",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(iconOnly:true",
+    ".plain",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(prominent:true",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle("
+  ],
+  "CompanionDeviceManagerWindowController.swift": [
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle(",
+    "CStateActionButtonStyle("
+  ]
+}

@@ -112,7 +112,7 @@
   translation: Powered by
 
 - id: notFound
-  translation: There is nothing here.
+  translation: There is nothing here
 - id: notFoundText
   translation: This could be a problem on our part. Perhaps we moved a certain resource and now it is gone. It is also possible that the resource you are trying to view is empty. But do you also mind to double check the link?
 
@@ -259,7 +259,7 @@
 - id: lastYear
   translation: "1 year"
 - id: noMatchingHistory
-  translation: "No matching history."
+  translation: "No matching history"
 - id: operationalRecords
   translation: "Operational records"
 - id: viewAllRecords
@@ -342,3 +342,106 @@
   translation: "Research note"
 - id: recordType_research-note_plural
   translation: "Research notes"
+
+- id: getStatusUpdates
+  translation: "Get updates"
+
+- id: allComponents
+  translation: "All components"
+
+- id: subscriptionComponents
+  translation: "Components"
+
+- id: maintenanceUpdates
+  translation: "Maintenance"
+
+- id: subscriptionRecords
+  translation: "Operational records"
+
+- id: confirmSubscription
+  translation: "Confirm subscription"
+
+- id: savePreferences
+  translation: "Save preferences"
+
+- id: unsubscribeUpdates
+  translation: "Unsubscribe"
+
+- id: checkSubscriptionInbox
+  translation: "Check your inbox to confirm."
+
+- id: subscriptionSaved
+  translation: "Preferences saved."
+
+- id: subscriptionRemoved
+  translation: "You have unsubscribed."
+
+- id: subscriptionLoading
+  translation: "Loading…"
+
+- id: subscriptionRetry
+  translation: "Try again."
+
+- id: selectSubscriptionComponent
+  translation: "Choose at least one component."
+
+- id: subscriptionPushUnavailable
+  translation: "Browser notifications are unavailable here."
+
+- id: subscriptionsUnavailable
+  translation: "Subscriptions are unavailable."
+
+- id: subscriptionPreview
+  translation: "Preview saved. No email was sent."
+
+- id: publicMetrics
+  translation: "Metrics"
+
+- id: metricUnknown
+  translation: "No observation"
+
+- id: metricNoData
+  translation: "No observations recorded."
+
+- id: metricStale
+  translation: "Last observation"
+
+- id: metricData
+  translation: "View data"
+
+- id: metricTime
+  translation: "Time"
+
+- id: maintenanceCalendar
+  translation: Maintenance calendar
+
+- id: upstreamServices
+  translation: Upstream services
+- id: upstreamService
+  translation: Service
+- id: upstreamStatus
+  translation: Status
+- id: upstreamObserved
+  translation: Observed
+- id: upstreamUnknown
+  translation: Unknown
+
+- id: pageGenerated
+  translation: "Page generated"
+- id: metricNoFreshValue
+  translation: "No fresh value"
+
+- id: metricScale
+  translation: "scale"
+
+## v7 default look
+- id: noMatchingHistoryHint
+  translation: "Change the filter or the time range."
+- id: histogramDaysAgo
+  translation: "days ago"
+- id: histogramToday
+  translation: "Today"
+- id: histogramUptime
+  translation: "uptime"
+- id: footerResources
+  translation: "Resources"

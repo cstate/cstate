@@ -484,6 +484,7 @@ outputs:
     - rss
     - atom
   home:
+    - calendar
     - html
     - json
     - rss
@@ -502,9 +503,28 @@ mediaTypes:
       - atom
 
 outputFormats:
+  calendar:
+    baseName: maintenance
+    protocol: https://
+    mediaType: text/calendar
+    isPlainText: true
   atom:
     mediaType: application/atom+xml
     noUgly: true
   svg:
     isPlainText: true
     mediaType: image/svg+xml
+
+# Optional customer updates. Leave unset for a fully static page.
+# params.subscriptions:
+#   backend: https://monitor.example.com/
+#   links:
+#     - label: Community
+#       url: https://example.com/community
+
+# Optional static metrics: set inside params, then add data/metrics.json
+# or assets/metrics.csv. Individual series must also have public: true.
+# params.publicMetrics: true
+
+# Optional upstream snapshots: set params.upstreamComponents: true and add
+# explicitly public entries to data/upstreams.json. Independent of own-system status.

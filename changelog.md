@@ -1,5 +1,83 @@
 # Changelog
 
+## v7 — Mac device icons and resource warnings, unreleased (2026-11-01)
+
+- Added Phosphor Regular icons to Mac navigation, workspace toolbar and device readouts. Added local disk capacity/available-space sampling alongside CPU, memory and battery.
+- Resource percentages/meters show amber at 80% used and red at 95%, with warning text; battery uses 20% and 10% remaining. Adaptive colors, larger text and unavailable readings are covered by offscreen component fixtures and local model tests. See plans/022-mac-device-icons-and-resource-warnings.md.
+
+## v7 — MonitorBot icons and disclosure polish, unreleased (2026-11-01)
+
+- Applied the Astro brand's Phosphor Regular icon language to the MonitorBot web console, with navigation/action icons, monitor-detail chevrons and keyboard-operable disclosure chevrons.
+- Standardized action pills and 44px targets, improved narrow layouts and made refresh/check ages readable and continuously updated. Added icon-size and interaction guidance to the Astro brand page. Local browser/test evidence is in plans/021-monitorbot-icons-and-disclosures.md.
+
+## v7 — native cState Pro preparation, unreleased (2026-10-31)
+
+- Added monthly StoreKit subscription flows to the separate iOS and Mac App Store clients, with localized pricing, verified status, restore and subscription management. Local configurations cover €9.99 and US$9.99 per month.
+- Existing features, static cState and MonitorBot remain available. Paid benefits, cross-app entitlement sharing, live App Store Connect activation and signed sandbox acceptance remain pending. See plans/020-native-cstate-pro.md.
+
+## v7 — workflow correctness, unreleased (2026-10-31)
+
+- Preserve native incident drafts after dry runs, keep mutation controls busy through background refreshes, restore the selected connection and consume iOS notification destinations once.
+- Keep subscription management available after reopening the modal, with management tokens retained only in page memory and scoped to their backend.
+- Add stable content revisions to public incident/record JSON so body-only updates restore dismissed widgets; incompatible feeds now report errors while retaining last-known context.
+- Keep missing remote observations unknown in public uptime. Block worker/local switches while an incident cycle is open, and reject superseded worker assignments without disrupting prepared publication replay.
+- Added regression coverage and normal CI gates for these state transitions. See plans/019-v7-progress-fixes.md for verification and remaining native/provider proof limits.
+
+## v7 — native and chart follow-up, unreleased (2026-10-31)
+
+- Unified Mac action buttons as capsules/circles with 44pt targets and native interactive Liquid Glass on macOS 26. Enlarged Back, standardized Settings/local-tool actions, and retained opaque accessibility/older-system fallbacks. See plans/017-v7-glass-controls.md.
+
+- Repaired Mac sidebar contrast for enabled/unselected destinations and context-sensitive selected icons/text. Preserved native keyboard/selection semantics, removed blank divider stops, and checked app text scaling plus native contrast appearances. See plans/016-v7-sidebar-accessibility.md.
+
+- Fixed Mac sidebar recovery after resize/collapse with a persistent toolbar control and View-menu/Ctrl-Cmd-S command. Added labelled native Back controls, Cmd-[ and AppKit swipe tracking, plus contextual dismissible action confirmations. Light/dark and Largest-text Mac checks, builds and local tests are recorded in plans/015-v7-native-navigation.md; physical trackpad validation remains separate.
+
+- Reworked the MonitorBot web console with the canonical cState logo, ember actions, light/dark styling and desktop sidebar. Connection entry is separate from operational controls, with token-error recovery and mobile navigation retained. See plans/014-v7-monitorbot-web-console.md.
+
+- Reorganized the Mac menu bar around attention and actions for This Mac, Network, My status and AI. Menu routes share the main window's connection state; on-call status comes from the linked member's shifts, with unknown/stale states kept explicit. Existing power/agent controls remain grouped and available. See plans/013-v7-mac-menu-bar.md.
+
+- Added native incident search, state tabs, severity/type/component/pinned filters and date sorting. Expanded the shared Mac/iOS composer with component selection, Markdown formatting and preview, summary/pinning/maintenance options and history-preserving updates. Mac captures cover light/dark and Largest text; iOS simulator-SDK build passed. See plans/012-v7-native-incidents.md.
+
+- Added AI and Devices to the Mac sidebar. This Mac reuses the local Sleep Switch-derived CPU/memory, battery/power and cooling readers; local AI and machine tools work without MonitorBot. Missing helper/hardware values remain unavailable.
+
+- Replaced disconnected public metric strokes with zero-inclusive observation bars, visible scale/time context and explicit missing samples.
+- Reworked the native cState monitoring workspace with exact branding, compact Mac chrome, orange selection, shared row alignment, readable semantic colors and app text-size settings. Monitoring remains inside the full menu-bar app; MonitorBot remains the separate CLI/service.
+- Rechecked widget feed switching, dashboard density and native client behavior. Results and native/provider limitations are recorded in plans/010-v7-native-and-design-results.md.
+
+## v7 — design and interaction repairs, unreleased (2026-10-30)
+
+- Page-generation timestamps age honestly; keyboard-accessible component disclosures and classic API controls replace click-only paths. Histograms retain every date with one keyboard entry and arrow/Home/End navigation.
+- Repaired incident/history/status contrast in light and dark appearances, and aligned metric/upstream modules with forced-light settings. Public metric units, observation age and readable time/scale labels remain visible.
+- Service health precedes pinned operational context; record accessibility names state type/state once. Existing records, severity, history, subscriptions and static-only behavior are preserved.
+- Completed the accompanying widget/operator/website/native design repair pass. Local proof and all 34 audit dispositions are in plans/008-v7-design-results.md; no release or stable branch was changed.
+
+
+## v7 — local completion, unreleased source (2026-10-30)
+
+This section supersedes the implementation gaps in the older expansion notes below. No stable release, v7 tag or companion package was published by this work.
+
+- Added optional confirmed customer subscriptions with preferences, private consent/suppression/import/export, durable delivery and working forms in both skins. Provider SMS/push delivery remains contract-tested.
+- Added static accessible metrics from JSON/CSV, curated MonitorBot aggregates and four metric collector contracts; missing samples, zeros and stale values retain their meaning. Added maintenance calendar/data and separately displayed upstream dependencies.
+- Completed monitor editing/archive/diagnostics, incident/record authoring, timezone-aware on-call/repeats/covers, private response tasks/timeline and scheduled maintenance.
+- Added additional alert lifecycles, signed Slack commands, trusted MIME intake, migration/backup, explicit-role local sign-in/audit, trusted proxy recipes, separate audience builds and dedicated remote workers.
+- Added independent Keychain-backed MonitorBot clients to the existing iOS/macOS apps and an installable operator web shell. Native builds and local typed-client flows pass; native UI/push/signing remains unverified.
+- Extended offline report/CLI authoring to all nine kinds, checked agent preview/publication examples and Git-editor review. Public JSON now includes the normalized record label; modern dark-mode record/report surfaces remain readable.
+- Extended floating widgets and private support panels with public component/record/maintenance/upstream/metric selection; shared stale/unknown semantics and configurable themes. Updated the source website and actual widget configurator while preserving published links and pricing.
+- Prepared reviewed npm/source archives, checksums, complete container file paths, cross-platform service definitions/Homebrew source recipe and CI/local acceptance checks. Real provider setup, container runtime, native distribution and public installs remain separate proof.
+
+## v7 — unreleased expansion (2026-10-29)
+
+These changes are newer than v7-r1. They are local development work; stable v6.0.2 and the published prerelease are unchanged.
+
+- Added an opt-in MonitorBot dashboard, reviewed monitor imports from Pingdom, UptimeRobot, Better Stack, Uptime Kuma, HetrixTools, Sentry Cron and Oh Dear, and a Suggest a service link. Imported checks stay paused; unsupported types and manual adjustments are reported. Importing definitions does not migrate provider history or notifications.
+- Expanded HTTP/API checks with methods, request authentication, headers/body/query and JSON/header/body/status/response-time assertions. Added UDP request/reply and Cron/Heartbeat start/success/fail, grace/deadline/runtime checks, while retaining Ping/TCP/DNS/SSL. Per-monitor intervals and private duration-based uptime/latency history are available through the API.
+- Added on-call rotations, overrides and cover requests, monitor routing, escalation, acknowledge/resolve controls, shift/reminder/change/gap notices and long-running incident notifications. Paging always queues email and push; operators may enable phone calls using their own provider. Delivery retries persist across restarts.
+- Added SMTP, ntfy and Twilio request adapters plus Slack, Discord, Teams Workflows and Google Chat outbound notifications. Added authenticated Alertmanager, Grafana, PagerDuty, Google Cloud, templated Datadog and generic alert/recovery receivers with distinct outage-cycle records.
+- Documented curl incident publication/resolution, uptime, on-call controls and component synchronization. Optional generated component inventory is consumed by the static theme only when enabled. Components without an archive no longer link to a missing history page or show a synthetic histogram.
+- Added MonitorBot init/start/doctor/import/service commands, macOS/Linux/Windows service definitions and a Homebrew development formula. Node remains the runtime; native service registration and a published Homebrew tap still need platform verification/distribution.
+- Added a floating card/compact widget, footer badge, light/dark/system themes, six positions, polling, update-aware dismissal, a live snippet configurator and opt-in v7 operational records. Healthy pages are quiet by default.
+- Created the private cstate/support-integrations bridge for read-only Crisp/Chatwoot panels, signed Intercom Canvas responses and a Zendesk remote-app recipe. It reads public status JSON without MonitorBot credentials; provider workspace installation is separate.
+- Added a source-backed integration matrix covering every requested service. External metrics collectors, inbound mail, Slack incident-editing commands, X posting and some native vendor connectors remain unimplemented and are identified explicitly.
+
 ## v7-r1 — prerelease (2026-10-17)
 
 First v7 preview for testing. Includes the modern/classic skins, operational records and feeds, reporting component, container artifacts, optional MonitorBot API/integrations, and the reliability fixes below. Source/API version: `7.0.0-r1`. v6.0.2 remains the stable release.

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-10-31T17:10:33.754487+00:00",
+  "scope": "Local MonitorBot web console refinement; no commits or publication",
+  "repositories": {
+    "monitorbot": {
+      "headBefore": "41586ff7627afb17671f3f134636dabcd50d8dfb",
+      "headAfter": "41586ff7627afb17671f3f134636dabcd50d8dfb",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "CHANGELOG.md",
+        "README.md",
+        "dashboard/app.mjs",
+        "dashboard/icon.svg",
+        "dashboard/index.html",
+        "dashboard/manifest.webmanifest",
+        "dashboard/style.css",
+        "dashboard/sw.js"
+      ],
+      "addedFiles": [
+        ".impeccable/design.json",
+        ".impeccable/review/connection-error.png",
+        ".impeccable/review/connection-mobile.png",
+        ".impeccable/review/dashboard-before.png",
+        ".impeccable/review/desktop-dark.png",
+        ".impeccable/review/desktop.png",
+        ".impeccable/review/mobile-dark.png",
+        ".impeccable/review/mobile.png",
+        ".impeccable/review/records-desktop.png",
+        ".impeccable/review/signin-mobile.png",
+        ".impeccable/review/user-1617.png",
+        ".impeccable/surfaces-dashboard.md",
+        "DESIGN.md"
+      ]
+    },
+    "cstate": {
+      "headBefore": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headAfter": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "changelog.md"
+      ],
+      "addedFiles": [
+        "plans/014-v7-monitorbot-web-console.md"
+      ]
+    }
+  }
+}

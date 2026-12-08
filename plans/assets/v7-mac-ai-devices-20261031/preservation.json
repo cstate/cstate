@@ -1,0 +1,53 @@
+{
+  "cstate-macos": {
+    "head_unchanged": true,
+    "missing": [],
+    "changed": [
+      ".impeccable/design.json",
+      ".impeccable/surfaces/sources-cstate-monitorbotview-swift.md",
+      "CHANGELOG.md",
+      "DESIGN.md",
+      "README.md",
+      "Sources/CState/MonitorBotView.swift",
+      "Sources/CState/MonitorBotWindowController.swift",
+      "Sources/CState/OperatorWindowController.swift",
+      "Sources/CState/main.swift",
+      "cState.xcodeproj/project.pbxproj",
+      "test.sh"
+    ],
+    "added": [
+      ".impeccable/review/ai-devices-ai-largest-dark-final.png",
+      ".impeccable/review/ai-devices-ai-light-final.png",
+      ".impeccable/review/ai-devices-automation-largest-dark-corrected.png",
+      ".impeccable/review/ai-devices-automation-largest-dark-final.png",
+      ".impeccable/review/ai-devices-automation-largest-dark-verified.png",
+      ".impeccable/review/ai-devices-automation-largest-light-verified.png",
+      ".impeccable/review/ai-devices-automation-standard-light-verified.png",
+      ".impeccable/review/ai-devices-list-light-final.png",
+      ".impeccable/review/ai-devices-review.md",
+      ".impeccable/review/ai-devices-this-mac-dark-final.png",
+      ".impeccable/review/ai-devices-this-mac-largest-dark-final.png",
+      ".impeccable/review/ai-devices-this-mac-light-final.png",
+      ".impeccable/review/ai-devices-this-mac-light-verified.png",
+      "Sources/CState/CStateLocalWorkspace.swift"
+    ]
+  },
+  "cstate-ios": {
+    "head_unchanged": true,
+    "missing": [],
+    "changed": [
+      "Sources/CState/MonitorBotView.swift"
+    ],
+    "added": []
+  },
+  "cstate": {
+    "head_unchanged": true,
+    "missing": [],
+    "changed": [
+      "changelog.md"
+    ],
+    "added": [
+      "plans/011-v7-mac-ai-devices.md"
+    ]
+  }
+}

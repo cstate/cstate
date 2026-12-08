@@ -1,0 +1,15 @@
+{
+  "exit_code": 2,
+  "argv": [
+    "/Users/mantas/.agents/skills/impeccable/scripts/impeccable",
+    "detect",
+    "--json",
+    "/Users/mantas/Git/uncwo/cstate/layouts",
+    "/Users/mantas/Git/uncwo/cstate/static",
+    "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard",
+    "/Users/mantas/Git/uncwo/cstate-extra/html-embed",
+    "/Users/mantas/Git/uncwo/cstate-extra/support-integrations/public",
+    "/Users/mantas/Git/uncwo/cstate-web/src"
+  ],
+  "markup_module_file_count": 133
+}

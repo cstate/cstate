@@ -3,41 +3,53 @@
 {{ end }}
 
 <footer class="footer modern-footer">
+  {{ $recordSections := partial "records/sections.html" . }}
+  {{ $records := where .Site.RegularPages "Section" "in" $recordSections }}
   <div class="contain contain--more modern-footer__inner">
     <div class="modern-footer__main">
       <div class="modern-footer__identity">
-        <p class="modern-footer__description">{{ .Site.Params.description | markdownify }}</p>
+        <p class="modern-footer__title">{{ .Site.Title }}</p>
+        {{ with .Site.Params.description }}<p class="modern-footer__description">{{ . | markdownify }}</p>{{ end }}
       </div>
 
-      {{ with .Site.Params.footerLinks }}
-        <nav class="modern-footer__links" aria-label="Footer links">
-          {{ range . }}
-            {{ if and .name .link }}
-              <a href="{{ .link | safeURL }}">{{ .name }}</a>
+      <div class="modern-footer__groups">
+        {{ if not .Site.Params.disableIncidentHistory }}
+          <nav class="modern-footer__group" aria-label="{{ T "history" }}">
+            <p class="modern-footer__heading">{{ T "history" }}</p>
+            <a href="{{ "issues/" | relURL }}">{{ T "incidents" }}</a>
+            {{ if $records }}<a href="{{ "records/" | relURL }}">{{ T "records" }}</a>{{ end }}
+          </nav>
+          <nav class="modern-footer__group" aria-label="{{ T "subscribe" }}">
+            <p class="modern-footer__heading">{{ T "subscribe" }}</p>
+            {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
+            {{ with .Site.Home.OutputFormats.Get "atom" }}<a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
+            {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
+            {{ with .Site.Home.OutputFormats.Get "json" }}<a href="{{ .Permalink }}">{{ T "API" }}</a>{{ end }}
+          </nav>
+        {{ end }}
+        {{ with .Site.Params.footerLinks }}
+          <nav class="modern-footer__group" aria-label="{{ T "footerResources" }}">
+            <p class="modern-footer__heading">{{ T "footerResources" }}</p>
+            {{ range . }}
+              {{ if and .name .link }}
+                <a href="{{ .link | safeURL }}">{{ .name }}</a>
+              {{ end }}
             {{ end }}
-          {{ end }}
-        </nav>
-      {{ end }}
+          </nav>
+        {{ end }}
+      </div>
     </div>
 
     <div class="modern-footer__bar">
       <small class="modern-footer__meta">&copy; {{ .Site.Title }}, {{ now.Year }}</small>
 
       <nav class="modern-footer__utilities" aria-label="Footer utilities">
-        {{ if not .Site.Params.disableIncidentHistory }}
-          {{ with $.Site.Home.OutputFormats.Get "rss" }}
-            <a href="{{ .Permalink }}">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ T "rss" }}</a>
+        {{ if and (not .Site.Params.disableIncidentHistory) (not .IsHome) }}
+          {{ with .OutputFormats.Get "rss" }}
+            <a href="{{ .Permalink }}" title="{{ T "rss" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ $.Title }} {{ T "rss" }}</a>
           {{ end }}
-          {{ with $.Site.Home.OutputFormats.Get "atom" }}
-            <a href="{{ .Permalink }}">{{ partial "skins/modern/icon" (dict "name" "atom" "class" "modern-link-icon") }}{{ T "atom" }}</a>
-          {{ end }}
-          {{ if not .IsHome }}
-            {{ with .OutputFormats.Get "rss" }}
-              <a href="{{ .Permalink }}" title="{{ T "rss" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "rss" "class" "modern-link-icon") }}{{ $.Title }} {{ T "rss" }}</a>
-            {{ end }}
-            {{ with .OutputFormats.Get "atom" }}
-              <a href="{{ .Permalink }}" title="{{ T "atom" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "atom" "class" "modern-link-icon") }}{{ $.Title }} {{ T "atom" }}</a>
-            {{ end }}
+          {{ with .OutputFormats.Get "atom" }}
+            <a href="{{ .Permalink }}" title="{{ T "atom" }} {{ T "onlyThisFeed" }} ({{ $.Title }})">{{ partial "skins/modern/icon" (dict "name" "atom" "class" "modern-link-icon") }}{{ $.Title }} {{ T "atom" }}</a>
           {{ end }}
         {{ end }}
         <a href="https://cstate.app/">{{ partial "skins/modern/icon" (dict "name" "external-link" "class" "modern-link-icon") }}{{ T "poweredBy" }} cState</a>

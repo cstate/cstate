@@ -1,0 +1,26 @@
+[
+  {
+    "hugo": "158",
+    "skin": "modern",
+    "buildExit": 0,
+    "outputExit": 0
+  },
+  {
+    "hugo": "158",
+    "skin": "classic",
+    "buildExit": 0,
+    "outputExit": 0
+  },
+  {
+    "hugo": "167",
+    "skin": "modern",
+    "buildExit": 0,
+    "outputExit": 0
+  },
+  {
+    "hugo": "167",
+    "skin": "classic",
+    "buildExit": 0,
+    "outputExit": 0
+  }
+]

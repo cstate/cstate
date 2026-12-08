@@ -1,3 +1,4 @@
+{{ $componentMetadata := partial "components/metadata.html" . }}
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
 {{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
 
@@ -22,18 +23,18 @@
 					{{ T "isOk" }}
 					{{ end }}
 				</strong>
-				<div class="summary__date clicky relative-time" onclick="location.reload()" data-time-prefix="{{ T "lastChecked" }} "
+				<div class="summary__date clicky relative-time" onclick="location.reload()" data-date="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}" data-time-prefix="{{ T "pageGenerated" }} "
 	      ></div>
 			</div>
     </div>
 		<div class="modern-status-meta" aria-hidden="true">
 			<span>{{ len $active }} {{ T "incidents" }}</span>
-			<span>{{ len .Site.Params.systems }} monitored components</span>
+			<span>{{ len $componentMetadata.systems }} monitored components</span>
 		</div>
 
     <!-- Subscribe button (no icon) -->
     <div class=" subscribe-wrapper">
-				<button class="subscribe-button" aria-haspopup="true" aria-expanded="false" aria-label="{{ T "openDropdown" }}">
+				<button class="subscribe-button" aria-haspopup="true" aria-expanded="false" aria-label="{{ T "subscribe" }}">
 					{{ T "subscribe" }}
 				</button>
 				<div class="subscribe-dropdown hidden" aria-label="{{ T "closeDropdown" }}">
@@ -68,56 +69,15 @@
 							{{ T "atom" }}
 						</li></a>
 						{{ end }}
-						{{ if .Site.Params.monitorBot }}
-						<li data-option="email">
-							<svg viewBox="0 0 512 512" class="subscribe-dropdown__icon">
-								<path
-									d="M424 80H88a56 56 0 0 0-56 56v240a56 56 0 0 0 56 56h336a56 56 0 0 0 56-56V136a56 56 0 0 0-56-56zm-14.18 92.63-144 112a16 16 0 0 1-19.64 0l-144-112a16 16 0 1 1 19.64-25.26L256 251.73l134.18-104.36a16 16 0 1 1 19.64 25.26z">
-								</path>
-							</svg>
-							{{ T "email" }}
-						</li>
-						<li data-option="discord">
-							<svg viewBox="0 0 128 97" class="subscribe-dropdown__icon">
-								<path
-									d="M107.7 8.07A105.152 105.152 0 0 0 81.47 0a72.073 72.073 0 0 0-3.36 6.83 97.68 97.68 0 0 0-29.11 0A72.375 72.375 0 0 0 45.64 0a105.89 105.89 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.73 105.73 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.418 68.418 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.68 68.68 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.255 105.255 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15ZM42.45 65.69C36.18 65.69 31 60 31 53c0-7 5-12.74 11.43-12.74S54 46 53.89 53c-.11 7-5.05 12.69-11.44 12.69Zm42.24 0C78.41 65.69 73.25 60 73.25 53c0-7 5-12.74 11.44-12.74 6.44 0 11.54 5.74 11.43 12.74-.11 7-5.04 12.69-11.43 12.69Z">
-								</path>
-							</svg>
-							{{ T "discord" }}
-						</li>
-						<li data-option="slack">
-							<svg viewBox="0 0 512 512" class="subscribe-dropdown__icon">
-								<path
-									d="M126.12 315.1A47.06 47.06 0 1 1 79.06 268h47.06zm23.72 0a47.06 47.06 0 0 1 94.12 0v117.84a47.06 47.06 0 1 1-94.12 0zm47.06-188.98A47.06 47.06 0 1 1 244 79.06v47.06zm0 23.72a47.06 47.06 0 0 1 0 94.12H79.06a47.06 47.06 0 0 1 0-94.12zm188.98 47.06a47.06 47.06 0 1 1 47.06 47.1h-47.06zm-23.72 0a47.06 47.06 0 0 1-94.12 0V79.06a47.06 47.06 0 0 1 94.12 0zM315.1 385.88a47.06 47.06 0 1 1-47.1 47.06v-47.06zm0-23.72a47.06 47.06 0 0 1 0-94.12h117.84a47.06 47.06 0 1 1 0 94.12z">
-								</path>
-							</svg>
-							{{ T "slack" }}
-						</li>
-						<li data-option="webhook">
-							<svg viewBox="0 0 58 52" class="subscribe-dropdown__icon">
-								<path fill-rule="evenodd" clip-rule="evenodd"
-									d="M37.474 18.014A10.955 10.955 0 0 0 40 11c0-6.075-4.925-11-11-11S18 4.925 18 11c0 2.918 1.136 5.57 2.99 7.538l-6.876 11.909A11.003 11.003 0 0 0 11 30C4.925 30 0 34.925 0 41s4.925 11 11 11c4.851 0 8.97-3.14 10.431-7.5H36.57C38.03 48.86 42.149 52 47 52c6.075 0 11-4.925 11-11s-4.925-11-11-11c-.842 0-1.661.095-2.449.273l-7.077-12.259ZM25.16 21.312l-6.7 11.605a10.976 10.976 0 0 1 3.438 6.583H36.1a10.986 10.986 0 0 1 3.948-7.026l-6.59-11.415A10.96 10.96 0 0 1 29 22c-1.35 0-2.644-.243-3.839-.688Z">
-								</path>
-							</svg>
-							{{ T "webhook" }}
-						</li>
-						<li data-option="push">
-							<svg viewBox="0 0 512 512" class="subscribe-dropdown__icon">
-								<path
-									d="M256 0c-42.1 0-76.2 34.1-76.2 76.2v29.3c-64.5 17.2-112.1 75.3-112.1 145v70.7L32.1 384v28.6h447.8V384l-35.6-62.8v-70.7c0-69.7-47.6-127.8-112.1-145V76.2C332.2 34.1 298.1 0 256 0zm-23.4 444.2h46.8c0 12.9-10.5 23.4-23.4 23.4-12.9 0-23.4-10.5-23.4-23.4z">
-								</path>
-							</svg>
-							{{ T "pushNotifications" }}
-						</li>
-						{{ end }}
-						<li data-option="api">
+						{{ partial "subscriptions/options.html" . }}
+						<li><button type="button" data-option="api">
 							<svg viewBox="0 0 512 512" class="subscribe-dropdown__icon">
 								<path
 									d="M160 389a20.91 20.91 0 0 1-13.82-5.2l-128-112a21 21 0 0 1 0-31.6l128-112a21 21 0 0 1 27.66 31.61L63.89 256l109.94 96.19A21 21 0 0 1 160 389zm192 0a21 21 0 0 1-13.84-36.81L448.11 256l-109.94-96.19a21 21 0 0 1 27.66-31.61l128 112a21 21 0 0 1 0 31.6l-128 112A20.89 20.89 0 0 1 352 389zm-144 48a21 21 0 0 1-20.12-27l96-320a21 21 0 1 1 40.23 12l-96 320A21 21 0 0 1 208 437z">
 								</path>
 							</svg>
 							{{ T "API" }}
-						</li>
+						</button></li>
 					</ul>
 				</div>
 			</div>
@@ -283,7 +243,11 @@
 			transform: translate(-50%, -50%);
 			/* Center the modal */
 			margin: auto;
+			width: calc(100% - 32px);
 			max-width: 600px;
+			max-height: calc(100dvh - 32px);
+			overflow-y: auto;
+			box-sizing: border-box;
 			background: #fff;
 			border-radius: 8px;
 			box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
@@ -413,10 +377,12 @@
 				}
 			});
 
+      subscribeButton.addEventListener('keydown',function(event){if(event.key==='ArrowDown'){event.preventDefault();subscribeDropdown.classList.remove('hidden');subscribeButton.setAttribute('aria-expanded','true');subscribeDropdown.querySelector('a,button')?.focus();}});
+      subscribeDropdown.addEventListener('keydown',function(event){if(event.key==='Escape'){event.preventDefault();subscribeDropdown.classList.add('hidden');subscribeButton.setAttribute('aria-expanded','false');subscribeButton.focus();}});
 			// Dropdown option click
 			subscribeDropdown.addEventListener('click', function (e) {
-				if (e.target && e.target.matches('li[data-option], li[data-option] *')) {
-					let li = e.target.closest('li[data-option]');
+				if (e.target && e.target.matches('[data-option], [data-option] *')) {
+					let li = e.target.closest('[data-option]');
 					let chosen = li.getAttribute('data-option');
 
 					subscribeDropdown.classList.add('hidden');
@@ -437,56 +403,12 @@
 	          `;
 								break;
 
-						case 'email':
-							modalTitle.textContent = '{{ T "email" }}';
-							modalContent.innerHTML = `<p>{{ T "subscribeDescription" }}</p>
-            <input type="email" placeholder="Email address..." />`;
-							modalActions.innerHTML = `
-            <button class="btn btn--primary">{{ T "subscribe" }}</button>
-            <p class="small-text">{{ T "pushNotificationsDisclaimer" }}</p>
-          `;
-							break;
-
-						case 'discord':
-							modalTitle.textContent = '{{ T "discord" }}';
-							modalContent.innerHTML = `<p>{{ T "subscribeDescription" }} (Discord server invitation)</p>`;
-							copyText = 'YOUR_DISCORD_INVITE_LINK'; // Replace with your Discord invite link
-							modalActions.innerHTML = `
-            <button class="btn btn--primary" data-copy="${copyText}">{{ T "copy" }}</button>
-            <p class="small-text">{{ T "embedDisclaimer" }}</p>
-          `;
-							break;
-
-						case 'slack':
-							modalTitle.textContent = '{{ T "slack" }}';
-							modalContent.innerHTML = `<p>{{ T "subscribeDescription" }} (Slack workspace link)</p>`;
-							copyText = 'YOUR_SLACK_WORKSPACE_LINK'; // Replace with your Slack workspace link
-							modalActions.innerHTML = `
-            <button class="btn btn--primary" data-copy="${copyText}">{{ T "copy" }}</button>
-            <p class="small-text">{{ T "embedDisclaimer" }}</p>
-          `;
-							break;
-
-						case 'webhook':
-							modalTitle.textContent = '{{ T "webhook" }}';
-							modalContent.innerHTML = `<p>{{ T "subscribeDescription" }}</p>
-            <input type="text" placeholder="{{ T "webhookUrl" }}" />`;
-							modalActions.innerHTML = `
-            <button class="btn btn--primary">{{ T "subscribe" }}</button>
-            <p class="small-text">{{ T "APIdisclaimer" }}</p>
-          `;
-							break;
-
-						case 'push':
-							modalTitle.textContent = '{{ T "pushNotifications" }}';
-							modalContent.innerHTML = `<p>{{ T "pushNotificationsDescription" }}</p>`;
-							modalActions.innerHTML = `
-            <button class="btn btn--primary">{{ T "subscribe" }}</button>
-            <p class="small-text">{{ T "pushNotificationsDisclaimer" }}</p>
-          `;
-							break;
-
-						case 'api':
+						case 'subscriptions':
+              modalTitle.textContent = '{{ T "subscribe" }}';
+              modalContent.replaceChildren(document.getElementById('cstate-subscription-template').content.cloneNode(true));
+              modalActions.replaceChildren();
+              break;
+            case 'api':
 							modalTitle.textContent = '{{ T "API" }}';
 							modalContent.innerHTML = `<p>{{ T "APIdescription" }} <br /> <code>{{ .Site.BaseURL }}index.json</code></p>`;
 							modalActions.innerHTML = `

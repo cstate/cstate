@@ -1,0 +1,89 @@
+{
+  "method": "Representative glyph-core clusters and adjacent button backgrounds sampled in unedited CUA images. Not a full-app WCAG certification.",
+  "samples": {
+    "back-light": {
+      "foreground": [
+        1,
+        1,
+        1
+      ],
+      "background": [
+        253,
+        253,
+        253
+      ],
+      "ratio": 20.52,
+      "core_pixels": 40
+    },
+    "secondary-light": {
+      "foreground": [
+        1,
+        1,
+        1
+      ],
+      "background": [
+        251,
+        251,
+        251
+      ],
+      "ratio": 20.17,
+      "core_pixels": 101
+    },
+    "primary-light": {
+      "foreground": [
+        255,
+        236,
+        218
+      ],
+      "background": [
+        189,
+        61,
+        24
+      ],
+      "ratio": 4.75,
+      "core_pixels": 46
+    },
+    "back-dark": {
+      "foreground": [
+        254,
+        255,
+        253
+      ],
+      "background": [
+        48,
+        48,
+        46
+      ],
+      "ratio": 13.18,
+      "core_pixels": 65
+    },
+    "secondary-dark": {
+      "foreground": [
+        254,
+        254,
+        253
+      ],
+      "background": [
+        47,
+        49,
+        44
+      ],
+      "ratio": 13.03,
+      "core_pixels": 150
+    },
+    "primary-dark": {
+      "foreground": [
+        255,
+        236,
+        218
+      ],
+      "background": [
+        189,
+        61,
+        24
+      ],
+      "ratio": 4.75,
+      "core_pixels": 46
+    }
+  }
+}

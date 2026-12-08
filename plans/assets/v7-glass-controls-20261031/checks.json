@@ -1,0 +1,16 @@
+{
+  "macos_universal": true,
+  "ios_simulator_sdk": true,
+  "core_native_suite": true,
+  "live_local_actions": "pause/enable; keyboard Back; lower-padding Back click; Bold/Preview/Escape/discard",
+  "publication": "none",
+  "source_parity": true,
+  "baseline_files_missing": 0,
+  "proof_limits": [
+    "VoiceOver speech",
+    "OS preference transitions",
+    "old macOS runtime",
+    "iOS rendering",
+    "physical trackpad gestures"
+  ]
+}

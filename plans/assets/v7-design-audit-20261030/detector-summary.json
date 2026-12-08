@@ -1,0 +1,179 @@
+{
+  "total": 318,
+  "primary": 17,
+  "advisory": 301,
+  "rules": {
+    "low-contrast": {
+      "count": 16,
+      "locations": [
+        "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:0",
+        "/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html:0",
+        "/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html:0"
+      ],
+      "examples": [
+        "1.0:1 (need 4.5:1) \u2014 text #ffffff on #ffffff",
+        "1.1:1 (need 4.5:1) \u2014 text #eef3fa on #ffffff",
+        "1.1:1 (need 4.5:1) \u2014 text #eef3fa on #ffffff"
+      ]
+    },
+    "design-system-font-size": {
+      "count": 189,
+      "locations": [
+        "/Users/mantas/Git/uncwo/cstate-web/src/pages/monitor.astro:14",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:2",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:1",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:10",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:11",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:13",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:14",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:15",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:16",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:18",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:6",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:9",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:12",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:19",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:20",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:1",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:10",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:11",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:12",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:2",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:6",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:7",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:8",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:9",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:10",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:101",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:102",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:106",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:107",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:11",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:110",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:111",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:112",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:114",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:13",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:24",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:25",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:26",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:38",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:40",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:44",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:46",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:48",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:50",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:51",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:54",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:57",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:58",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:67",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:69",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:7",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:71",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:73",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:74",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:75",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:78",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:82",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:9",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:90",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:94",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:95",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:98",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:99",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:14",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:2",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:26",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:28",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:7",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:8",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+      ],
+      "examples": [
+        "font-size: 28px is off the DESIGN.md type ramp",
+        "font-size: 14px is off the DESIGN.md type ramp",
+        "font-size: 25px is off the DESIGN.md type ramp"
+      ]
+    },
+    "design-system-radius": {
+      "count": 33,
+      "locations": [
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:2",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+      ],
+      "examples": [
+        "border-radius: 6px is outside the DESIGN.md rounded scale",
+        "border-radius: 12px is outside the DESIGN.md rounded scale",
+        "border-radius: 12px is outside the DESIGN.md rounded scale"
+      ]
+    },
+    "design-system-color": {
+      "count": 79,
+      "locations": [
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:2",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:5",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:35",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:24",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5"
+      ],
+      "examples": [
+        "Undocumented color #343a35 is outside DESIGN.md colors",
+        "Undocumented color #963113 is outside DESIGN.md colors",
+        "Undocumented color #9b310e is outside DESIGN.md colors"
+      ]
+    },
+    "design-system-font": {
+      "count": 1,
+      "locations": [
+        "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4"
+      ],
+      "examples": [
+        "font-family: Georgia is not declared in DESIGN.md typography"
+      ]
+    }
+  }
+}

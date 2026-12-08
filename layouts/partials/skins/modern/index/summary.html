@@ -41,13 +41,7 @@
           {{ with .Site.Home.OutputFormats.Get "atom" }}
             <li><a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer">{{ T "atom" }}</a></li>
           {{ end }}
-          {{ if .Site.Params.monitorBot }}
-            <li><button type="button" data-option="email">{{ T "email" }}</button></li>
-            <li><button type="button" data-option="discord">{{ T "discord" }}</button></li>
-            <li><button type="button" data-option="slack">{{ T "slack" }}</button></li>
-            <li><button type="button" data-option="webhook">{{ T "webhook" }}</button></li>
-            <li><button type="button" data-option="push">{{ T "pushNotifications" }}</button></li>
-          {{ end }}
+          {{ partial "subscriptions/options.html" . }}
           <li><button type="button" data-option="api">{{ T "API" }}</button></li>
         </ul>
       </div>
@@ -137,14 +131,9 @@
       setSubscribeOpen(false);
 
       switch (item.getAttribute('data-option')) {
-        case 'email':
-          setModal('{{ T "email" }}', '<p>{{ T "subscribeDescription" }}</p><label class="sr-only" for="modern-subscribe-email">{{ T "email" }}</label><input id="modern-subscribe-email" type="email" autocomplete="email" placeholder="Email address..." />', '<button type="button" class="btn btn--primary">{{ T "subscribe" }}</button><p class="small-text">{{ T "pushNotificationsDisclaimer" }}</p>');
-          break;
-        case 'webhook':
-          setModal('{{ T "webhook" }}', '<p>{{ T "subscribeDescription" }}</p><label class="sr-only" for="modern-subscribe-webhook">{{ T "webhook" }}</label><input id="modern-subscribe-webhook" type="url" inputmode="url" placeholder="{{ T "webhookUrl" }}" />', '<button type="button" class="btn btn--primary">{{ T "subscribe" }}</button><p class="small-text">{{ T "APIdisclaimer" }}</p>');
-          break;
-        case 'push':
-          setModal('{{ T "pushNotifications" }}', '<p>{{ T "pushNotificationsDescription" }}</p>', '<button type="button" class="btn btn--primary">{{ T "subscribe" }}</button><p class="small-text">{{ T "pushNotificationsDisclaimer" }}</p>');
+        case 'subscriptions':
+          setModal('{{ T "subscribe" }}', '', '');
+          modalContent.append(document.getElementById('cstate-subscription-template').content.cloneNode(true));
           break;
         case 'api':
           setModal('{{ T "API" }}', '<p>{{ T "APIdescription" }}<br><code>{{ .Site.BaseURL }}index.json</code></p>', '<a href="https://github.com/cstate/cstate/wiki/API" target="_blank" rel="noopener noreferrer" class="btn btn--primary">{{ T "readDocumentation" }}</a><p>{{ T "APIdisclaimer" }}</p>');
@@ -209,7 +198,14 @@
       }
 
       if (event.key !== 'Tab') return;
-      const focusable = Array.prototype.slice.call(subscribeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      const focusable = [];
+      function collect(root) {
+        Array.prototype.forEach.call(root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), function (element) {
+          if (element.getClientRects().length) focusable.push(element);
+        });
+        Array.prototype.forEach.call(root.querySelectorAll('*'), function (element) { if (element.shadowRoot) collect(element.shadowRoot); });
+      }
+      collect(subscribeModal);
       if (!focusable.length) {
         event.preventDefault();
         subscribeModal.focus();
@@ -218,10 +214,12 @@
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+      let active = document.activeElement;
+      while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
+      if (event.shiftKey && active === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
       }

@@ -1,0 +1,38 @@
+{{ $document := partial "metrics/data.html" . }}
+{{ with $document.series }}
+<section class="public-metrics" aria-labelledby="public-metrics-heading">
+  <h2 id="public-metrics-heading">{{ T "publicMetrics" }}</h2>
+  {{ range . }}
+    {{ $metric := . }}{{ $values := slice }}{{ range .points }}{{ if and (isset . "value") (ne .value nil) }}{{ $values = $values | append .value }}{{ end }}{{ end }}
+    {{ $last := dict }}{{ with last 1 .points }}{{ $last = index . 0 }}{{ end }}
+    {{ $stale := true }}{{ with .updatedAt }}{{ $stale = gt (sub now.Unix (time.AsTime .).Unix) (int $metric.staleAfterSeconds) }}{{ end }}
+    <figure class="public-metric" id="metric-{{ .id }}">
+      <figcaption><h3>{{ .title }} <span class="public-metric__unit">{{ .unit }}</span></h3><span class="public-metric__value">{{ if and (not $stale) (isset $last "value") (ne $last.value nil) }}{{ printf "%.2f" $last.value }}{{ else }}{{ T "metricNoFreshValue" }}{{ end }}</span></figcaption>
+      {{ if $values }}
+        {{ $low := math.Min 0 (index (sort $values) 0) }}{{ $high := math.Max 0 (index (sort $values) (sub (len $values) 1)) }}{{ if eq $low $high }}{{ $high = add $low 1 }}{{ end }}
+        {{ $firstTime := (time.AsTime (index .points 0).at).UnixMilli }}{{ $lastTime := (time.AsTime $last.at).UnixMilli }}{{ $span := math.Max 1 (sub $lastTime $firstTime) }}
+        {{ $zero := sub 155 (mul 135 (div (sub 0.0 $low) (sub $high $low))) }}
+        {{ $barWidth := math.Max 2 (math.Min 26 (mul 0.65 (mul 680 (div (float (mul .intervalSeconds 1000)) $span)))) }}
+        <div class="public-metric__plot"><div class="public-metric__ruler" aria-hidden="true"><span>{{ printf "%g" $high }}</span><span>{{ printf "%g" $low }}</span></div>
+        <svg viewBox="0 0 720 175" preserveAspectRatio="none" role="img" aria-labelledby="metric-chart-{{ .id }}"><title id="metric-chart-{{ .id }}">{{ .title }} ({{ .unit }}), {{ T "metricScale" }} {{ printf "%g" $low }}–{{ printf "%g" $high }}</title>
+          <path d="M0 20H720M0 {{ $zero }}H720" class="public-metric__grid"/>
+          {{ range .points }}
+            {{ $stamp := (time.AsTime .at).UnixMilli }}{{ $x := 360.0 }}{{ if ne $firstTime $lastTime }}{{ $x = add 20 (mul 680 (div (float (sub $stamp $firstTime)) $span)) }}{{ end }}
+            {{ if and (isset . "value") (ne .value nil) }}
+              {{ $y := sub 155 (mul 135 (div (sub (float .value) $low) (sub $high $low))) }}
+              <rect x="{{ sub $x (div $barWidth 2) }}" y="{{ if eq .value 0 }}{{ sub $zero 1 }}{{ else }}{{ math.Min $y $zero }}{{ end }}" width="{{ $barWidth }}" height="{{ math.Max 2 (math.Abs (sub $y $zero)) }}" rx="1" class="public-metric__bar"/>
+            {{ else }}<path d="M{{ sub $x 3 }} {{ sub $zero 3 }}l6 6m-6 0l6 -6" class="public-metric__missing"/>{{ end }}
+          {{ end }}
+        </svg></div><div class="public-metric__axis"><span>{{ (time.AsTime (index .points 0).at).UTC.Format "Jan 2, 15:04" }}</span><span>{{ (time.AsTime $last.at).UTC.Format "Jan 2, 15:04" }} UTC</span></div>
+      {{ else }}<p>{{ T "metricNoData" }}</p>{{ end }}
+      <div class="public-metric__footer">{{ if $stale }}<span>{{ T "metricStale" }}{{ with .updatedAt }} · <time datetime="{{ . }}">{{ (time.AsTime .).UTC.Format "Jan 2, 15:04" }} UTC</time>{{ end }}</span>{{ else }}<time datetime="{{ .updatedAt }}">{{ (time.AsTime .updatedAt).Format "Jan 2, 15:04 MST" }}</time>{{ end }}
+        <details><summary>{{ T "metricData" }}</summary><div class="public-metric__table"><table><thead><tr><th>{{ T "metricTime" }}</th><th>{{ .unit }}</th></tr></thead><tbody>{{ range last 30 .points }}<tr><td><time datetime="{{ .at }}">{{ (time.AsTime .at).Format "Jan 2 15:04 MST" }}</time></td><td>{{ if and (isset . "value") (ne .value nil) }}{{ .value }}{{ else }}{{ T "metricUnknown" }}{{ end }}</td></tr>{{ end }}</tbody></table></div></details>
+      </div>
+    </figure>
+  {{ end }}
+</section>
+<style>
+.public-metrics{margin:48px 0}.public-metrics>h2{margin-bottom:24px}.public-metric{margin:0;padding:24px 0;border-top:1px solid #c5ceda;color:#182237}.public-metric figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:20px}.public-metric h3{font-size:18px;margin:0;color:inherit}.public-metric__value{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}.public-metric__value>span{font-size:14px;font-weight:400}.public-metric__unit{font-size:14px;font-weight:400;margin-inline-start:8px}.public-metric__axis{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-variant-numeric:tabular-nums;margin:8px 0 16px}.public-metric__plot{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;margin-top:16px}.public-metric__ruler{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 8px;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}.public-metric svg{display:block;width:100%;height:160px;margin:0px 0 8px;overflow:visible}.public-metric svg text{fill:currentColor;font:11px system-ui}.public-metric__grid{fill:none;stroke:#d9dfE8;stroke-width:1}.public-metric__point{fill:#315dcc}.public-metric__line{fill:none;stroke:#315dcc;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.public-metric__footer{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;font-size:13px}.public-metric details{min-width:0;text-align:right}.public-metric summary{cursor:pointer;min-height:28px;text-underline-offset:3px}.public-metric__table{overflow-x:auto;max-height:220px}.public-metric table{border-collapse:collapse;font-variant-numeric:tabular-nums}.public-metric td,.public-metric th{padding:8px;text-align:left}.public-metric td{border-top:1px solid #c5ceda}.public-metric summary:focus-visible{outline:3px solid #658be8;outline-offset:3px}{{ if not $.Site.Params.disableDarkMode }}@media(prefers-color-scheme:dark){.public-metric{color:#eef3fa;border-color:#506077}.public-metric__grid{stroke:#465268}.public-metric__line{stroke:#8cacff}.public-metric__point{fill:#8cacff}.public-metric td{border-color:#506077}}{{ end }}@media(max-width:480px){.public-metric figcaption{gap:12px}.public-metric h3{font-size:16px}.public-metric__value{font-size:18px}.public-metric__footer{flex-wrap:wrap}.public-metric details{text-align:left}.public-metric__unit{font-size:14px;font-weight:400;margin-inline-start:8px}.public-metric__axis{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-variant-numeric:tabular-nums;margin:8px 0 16px}.public-metric__plot{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;margin-top:16px}.public-metric__ruler{display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 8px;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}.public-metric svg{height:120px}.public-metric svg text{font-size:20px}}
+.public-metric__bar{fill:currentColor;opacity:.7}.public-metric__missing{stroke:currentColor;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}</style>
+{{ end }}
+

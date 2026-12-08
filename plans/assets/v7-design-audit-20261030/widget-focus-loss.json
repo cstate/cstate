@@ -1,0 +1,15 @@
+{
+  "result": {
+    "type": "object",
+    "value": {
+      "after": {
+        "host": "BODY",
+        "shadow": null
+      },
+      "before": {
+        "host": "CSTATE-WIDGET",
+        "shadow": "<a href=\"https://status.example.com/issues/api-outage/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"link\">View updates<span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"></path></svg></span></a>"
+      }
+    }
+  }
+}

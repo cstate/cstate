@@ -1,0 +1,17 @@
+[
+  {
+    "pid": 95443,
+    "command": "node bin/monitorbot.mjs demo",
+    "signal": "SIGTERM"
+  },
+  {
+    "pid": 95629,
+    "command": "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -m http.server 8209 --bind 127.0.0.1 --directory /tmp/cstate-design-audit-20261030/public",
+    "signal": "SIGTERM"
+  },
+  {
+    "pid": 95543,
+    "command": "node server.mjs",
+    "signal": "SIGTERM"
+  }
+]

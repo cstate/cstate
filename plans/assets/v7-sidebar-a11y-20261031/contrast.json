@@ -1,0 +1,269 @@
+{
+  "method": "Representative solid-stroke pixel clusters in unedited CUA captures; adjacent background sampled per state. This is not a whole-app WCAG certification.",
+  "samples": {
+    "sidebar-light.png": {
+      "enabled_text": {
+        "foreground": [
+          84,
+          84,
+          77
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 6.48,
+        "core_pixels": 23
+      },
+      "enabled_icon": {
+        "foreground": [
+          75,
+          75,
+          67
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 7.48,
+        "core_pixels": 9
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          244,
+          235
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.05,
+        "core_pixels": 10
+      }
+    },
+    "sidebar-dark.png": {
+      "enabled_text": {
+        "foreground": [
+          234,
+          236,
+          233
+        ],
+        "background": [
+          34,
+          36,
+          31
+        ],
+        "ratio": 13.19,
+        "core_pixels": 28
+      },
+      "enabled_icon": {
+        "foreground": [
+          228,
+          230,
+          226
+        ],
+        "background": [
+          34,
+          36,
+          31
+        ],
+        "ratio": 12.47,
+        "core_pixels": 6
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          244,
+          236
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.05,
+        "core_pixels": 10
+      }
+    },
+    "sidebar-contrast-light.png": {
+      "enabled_text": {
+        "foreground": [
+          84,
+          84,
+          77
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 6.48,
+        "core_pixels": 23
+      },
+      "enabled_icon": {
+        "foreground": [
+          75,
+          75,
+          67
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 7.48,
+        "core_pixels": 9
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          244,
+          235
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.05,
+        "core_pixels": 10
+      }
+    },
+    "sidebar-contrast-dark.png": {
+      "enabled_text": {
+        "foreground": [
+          234,
+          236,
+          233
+        ],
+        "background": [
+          34,
+          36,
+          31
+        ],
+        "ratio": 13.19,
+        "core_pixels": 28
+      },
+      "enabled_icon": {
+        "foreground": [
+          228,
+          230,
+          226
+        ],
+        "background": [
+          34,
+          36,
+          31
+        ],
+        "ratio": 12.47,
+        "core_pixels": 6
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          244,
+          236
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.05,
+        "core_pixels": 10
+      }
+    },
+    "sidebar-nonkey-light.png": {
+      "enabled_text": {
+        "foreground": [
+          90,
+          89,
+          84
+        ],
+        "background": [
+          243,
+          243,
+          235
+        ],
+        "ratio": 6.29,
+        "core_pixels": 23
+      },
+      "enabled_icon": {
+        "foreground": [
+          139,
+          138,
+          133
+        ],
+        "background": [
+          243,
+          243,
+          235
+        ],
+        "ratio": 3.1,
+        "core_pixels": 9
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          245,
+          235
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.08,
+        "core_pixels": 13
+      }
+    },
+    "sidebar-largest-light.png": {
+      "enabled_text": {
+        "foreground": [
+          74,
+          73,
+          68
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 7.67,
+        "core_pixels": 60
+      },
+      "enabled_icon": {
+        "foreground": [
+          75,
+          74,
+          68
+        ],
+        "background": [
+          237,
+          237,
+          229
+        ],
+        "ratio": 7.55,
+        "core_pixels": 16
+      },
+      "selected_text": {
+        "foreground": [
+          255,
+          243,
+          228
+        ],
+        "background": [
+          188,
+          62,
+          22
+        ],
+        "ratio": 5.0,
+        "core_pixels": 13
+      }
+    }
+  }
+}

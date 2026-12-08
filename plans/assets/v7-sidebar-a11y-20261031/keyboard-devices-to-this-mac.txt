@@ -1,0 +1,15 @@
+The following is a diff from the previous accessibility tree for Window: "This Mac" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 16, 46-61
+~0 standard window This Mac, Secondary Actions: Raise
+~					11 row (selectable) AI
+~					13 row (selected) This Mac
++		46 scroll area Secondary Actions: Cancel
++			47 text Manto MBP Activity CPU — Memory 29,05 GB / 48 GB Power Battery 100% Power source AC power Estimated power Unavailable Cooling Temperature Unavailable Fan speed Unavailable Cooling Signed Build Required
++			48 disclosure triangle Description: About this Mac, Value: off
++			49 image Description: Refresh, ID: arrow.clockwise
++			50 text Updated 0 sec ago
+~	39 text This Mac
+Selected:
+	13 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

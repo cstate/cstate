@@ -1,0 +1,5 @@
+{{- $value := string (. | default "") -}}
+{{- $value = replace $value `\` `\\` -}}
+{{- $value = replaceRE `\r\n|\r|\n` `\n` $value -}}
+{{- $value = replace (replace $value ";" `\;`) "," `\,` -}}
+{{- return $value -}}

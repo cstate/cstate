@@ -1,7 +1,9 @@
+{{ $componentMetadata := partial "components/metadata.html" . }}
 {{ partial "meta" . }}
 {{ $title := .Title }}
 
 <body class="default list affected-list {{ partial "body-class" . }}">
+{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
 		{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}
 			{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
 			{{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
@@ -29,7 +31,7 @@
 		{{ $incidents := .Pages }}
 		<header class="modern-component-page modern-component-page--{{ $status }}">
 			<div class="contain contain--more">
-				<a href="{{ .Site.BaseURL }}" class="modern-component-page__back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+				<a href="{{ .Site.BaseURL }}" class="modern-component-page__back page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
 
 					<section class="modern-component-page__hero">
 						<div class="modern-component-page__status modern-component-page__status--{{ $status }}">
@@ -43,7 +45,7 @@
 						</div>
 					<h1 class="modern-component-page__title">{{ $title }}</h1>
 
-					{{ range .Site.Params.systems }}
+					{{ range $componentMetadata.systems }}
 						{{ if eq .name $title }}
 							{{ with .description }}
 								<div class="modern-component-page__description">{{ . | markdownify }}</div>
@@ -107,7 +109,7 @@
 	{{ else }}
 	<header>
 		<div class="contain">
-			<a href="{{ .Site.BaseURL }}"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+			<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
 			<div class="padding"></div>
 			<div class="padding"></div>
 
@@ -140,7 +142,7 @@
 				<div class="padding-s"></div>
 			<!-- Status Marker End -->
 
-			{{ range .Site.Params.systems }}
+			{{ range $componentMetadata.systems }}
 			{{ if eq .name $title }}
 			{{ with .description }}
 			{{ . | markdownify }}

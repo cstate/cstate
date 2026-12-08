@@ -2039,7 +2039,7 @@
       align-items: center;
       gap: 6px;
       border-bottom: 0;
-      color: #7b8798;
+      color: #526077;
       font-size: 12px;
       font-weight: 560;
       line-height: 1.35;
@@ -2552,7 +2552,7 @@
       padding: 0 8px;
       border-radius: 999px;
       background: #e8eef5;
-      color: #64748b;
+      color: #526077;
       font-size: 12px;
       font-weight: 700;
     }
@@ -2645,7 +2645,7 @@
     .skin-modern .modern-history-heading__icon {
       width: 30px;
       height: 30px;
-      color: #64748b;
+      color: #526077;
     }
 
     .skin-modern .modern-history-heading__kicker {
@@ -3326,13 +3326,13 @@
     .skin-modern.records-list #records > .faded {
       display: block;
       margin-bottom: 12px;
-      color: #64748b;
+      color: #526077;
       font-size: 14px;
       font-weight: 650;
     }
 
     .skin-modern .record-card {
-      --record-color: #64748b;
+      --record-color: #526077;
       --record-rgb: 100, 116, 139;
       align-items: center;
       grid-template-columns: auto minmax(0, 1fr) auto;
@@ -3464,7 +3464,7 @@
     }
 
     .skin-modern .record-card__related {
-      color: #64748b;
+      color: #526077;
       font-size: 13px;
     }
 
@@ -3626,7 +3626,7 @@
 
     .skin-modern .modern-component-page__meta {
       margin: 0;
-      color: #64748b;
+      color: #526077;
       font-size: 14px;
       font-weight: 650;
     }
@@ -3709,7 +3709,7 @@
       border: 1px solid #dbe3ec;
       border-radius: 999px;
       background: #fbfdff;
-      color: #64748b;
+      color: #526077;
       font-size: 13px;
       font-weight: 650;
     }
@@ -3788,7 +3788,7 @@
       width: 30px;
       height: 30px;
       flex: 0 0 auto;
-      color: #64748b;
+      color: #526077;
     }
 
     .skin-modern .modern-issue-detail__calendar h2 {
@@ -3800,7 +3800,7 @@
 
     .skin-modern .modern-issue-detail__calendar p {
       margin: 4px 0 0;
-      color: #64748b;
+      color: #526077;
       font-size: 14px;
     }
 
@@ -3911,7 +3911,7 @@
       border: 1px solid #dbe3ec;
       border-radius: 999px;
       background: #fbfdff;
-      color: #64748b;
+      color: #526077;
       font-size: 13px;
       font-weight: 650;
       font-variant: normal;
@@ -4096,6 +4096,16 @@
         display: inline;
       }
     }
+
+
+    .category__toggle{display:inline-flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;text-align:start;cursor:pointer}
+    .category__toggle:focus-visible,.histogram-bar:focus-visible{outline:2px solid #315dcc;outline-offset:3px}
+    .category__head{display:flex;align-items:center;gap:12px}
+    .subscribe-dropdown button[data-option]{display:flex;align-items:center;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;padding:12px 16px}
+    .subscribe-dropdown button[data-option]:focus-visible{outline:2px solid #315dcc;outline-offset:-2px}
+    .skin-modern .component[data-status="down"] .component-status,.skin-modern .category__head[data-status="down"] .category-status,.skin-modern .modern-incident__status--down,.skin-modern .announcement-box--down .announcement-severity{color:#b42339}
+    .skin-modern .modern-incident__status--disrupted,.skin-modern .announcement-box--disrupted .announcement-severity{color:#9a4400}
+    body:not(.skin-modern) .subscribe-button{background:#b42339;color:#fff}
 
     {{ if not .Site.Params.disableDarkMode }}
       /**
@@ -4295,6 +4305,7 @@
         .skin-modern .archive__head {
           background: #253244;
         }
+        {{ partial "skins/modern/dark.css.html" . | safeCSS }}
       }
     {{ end }}
 
@@ -4305,6 +4316,7 @@
     body .announcement-box[data-announcement-severity] { border: 1px solid var(--announcement-color); margin-bottom: 12px; }
     .skin-modern .announcement-box[data-announcement-severity] .announcement-item { border-left-color: var(--announcement-color); }
     .announcement-severity { color: var(--announcement-color); font-weight: 700; }
+    {{ if eq $skin "modern" }}{{ partial "skins/modern/look.css.html" . | safeCSS }}{{ end }}
     </style>
     {{ if .Site.Params.enableCustomHTML }}
       {{ partial "custom/meta" . }}

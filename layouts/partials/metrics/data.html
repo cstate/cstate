@@ -1,0 +1,35 @@
+{{- $series := slice -}}
+{{- if .Site.Params.publicMetrics -}}
+  {{- $byID := dict -}}
+  {{- with .Site.Data.monitorbot.metrics.series -}}{{- range . -}}{{- $byID = merge $byID (dict .id .) -}}{{- end -}}{{- end -}}
+  {{- with .Site.Data.metrics.series -}}{{- range . -}}{{- $byID = merge $byID (dict .id .) -}}{{- end -}}{{- end -}}
+  {{- with resources.Get "metrics.csv" -}}
+    {{- $rows := . | transform.Unmarshal (dict "format" "csv" "targetType" "map") -}}
+    {{- $csv := dict -}}
+    {{- range $rows -}}
+      {{- if not (findRE `^[a-z0-9][a-z0-9-]{0,79}$` .id) -}}{{- errorf "metrics.csv: metric id must be a slug" -}}{{- end -}}
+      {{- $entry := index $csv .id | default (dict "id" .id "title" .title "unit" .unit "public" (eq .public "true") "intervalSeconds" 60 "staleAfterSeconds" 180 "source" "manual" "points" (slice)) -}}
+      {{- $value := false -}}{{- if ne .value "" -}}{{- $value = float .value -}}{{- end -}}
+      {{- $point := dict "at" .at "value" nil -}}{{- if ne .value "" -}}{{- $point = merge $point (dict "value" $value) -}}{{- end -}}
+      {{- $entry = merge $entry (dict "points" ($entry.points | append $point)) -}}
+      {{- $csv = merge $csv (dict .id $entry) -}}
+    {{- end -}}
+    {{- $byID = merge $byID $csv -}}
+  {{- end -}}
+  {{- range $byID -}}
+    {{- if eq .public true -}}
+      {{- if not (findRE `^[a-z0-9][a-z0-9-]{0,79}$` .id) -}}{{- errorf "Metric id must be a slug" -}}{{- end -}}
+      {{- $points := slice -}}
+      {{- range .points -}}
+        {{- $point := dict "at" (((time.AsTime .at).UTC).Format "2006-01-02T15:04:05.999999999Z07:00") "value" nil -}}
+        {{- if and (isset . "value") (ne .value nil) -}}{{- $point = merge $point (dict "value" (float .value)) -}}{{- end -}}
+        {{- $points = $points | append $point -}}
+      {{- end -}}
+      {{- $points = sort $points "at" -}}
+      {{- $updated := dict "at" nil -}}{{- with last 1 $points -}}{{- $updated = index . 0 -}}{{- end -}}
+      {{- $entry := dict "id" .id "title" .title "unit" (.unit | default "") "public" true "points" $points "intervalSeconds" (.intervalSeconds | default 60) "staleAfterSeconds" (.staleAfterSeconds | default 180) "source" (.source | default "manual") "updatedAt" $updated.at -}}
+      {{- $series = $series | append $entry -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "schemaVersion" 1 "series" (sort $series "id")) -}}

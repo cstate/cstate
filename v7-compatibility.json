@@ -1,0 +1,13 @@
+{
+  "channel": "development",
+  "publicAPI": "2.1",
+  "minimumHugo": "0.158.0",
+  "minimumNode": 20,
+  "projects": {
+    "theme": { "sourceVersion": "7.0.0-r1", "directory": "." },
+    "monitorbot": { "sourceVersion": "1.1.0-dev.0", "directory": "../cstate-extra/monitorbot" },
+    "cli": { "sourceVersion": "1.0.0", "directory": "../cstate-extra/cstate-cli" },
+    "embed": { "sourceVersion": "2.2.0-dev.0", "directory": "../cstate-extra/html-embed" }
+  },
+  "defaults": { "subscriptions": false, "publicMetrics": false, "privateOperator": false, "remoteWorkers": false }
+}

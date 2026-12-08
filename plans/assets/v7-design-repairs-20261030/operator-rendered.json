@@ -1,0 +1,50 @@
+[
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "Public APIhttpPaused—EnableRun",
+    "heading": "Monitors",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  },
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "Users cannot sign inIncidentactive10/30/2026, 6:05:16 PMEditResolveResponse",
+    "heading": "Incidents & records",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  },
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "Public APISystems",
+    "heading": "Components",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  },
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "API response timems1SelectedMake private",
+    "heading": "Metrics",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  },
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "audit-reader@example.testemailactiveUnsubscribe",
+    "heading": "Subscribers",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  },
+  {
+    "age": "Updated 0s ago",
+    "firstRow": "Oct 30, 6:06 PM GMT+2Oct 31, 10:00 AM GMT+2Primary responseAlex River",
+    "heading": "On-call",
+    "scroll": 390,
+    "view": "<redacted>",
+    "width": 390
+  }
+]

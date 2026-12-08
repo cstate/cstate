@@ -1,4 +1,46 @@
+# Design repair pass — 2026-10-30
+
+F01–F34 have local source fixes. [Results and proof limits](plans/008-v7-design-results.md) include desktop/mobile web captures, compatibility checks and native builds/model/client tests. Execution is tracked in plans/008-v7-design-repairs.md; prior completion evidence below describes the preceding source snapshot. Local demo: `MONITORBOT_DEMO_PORT=8205 MONITORBOT_DEMO_SIGNIN=true npm run demo` from MonitorBot. Website: `npm run dev` from the sibling cstate-web repository. No release or remote publication is part of this pass.
+
+# Local completion runbook — verified 2026-10-30
+
+P0/P1 are implemented locally. From MonitorBot, `npm run demo` starts a copied Hugo site, the real API and a loopback SMTP viewer without provider credentials. [Customer subscription setup and acceptance](../cstate-extra/monitorbot/docs/subscriptions-v7.md) covers confirmation, component/record preferences, unsubscribe, CSV administration and optional push/SMS contracts. MonitorBot 53/53 and both-skin/subdirectory builds pass; modern desktop/mobile signup and management were exercised. Nothing was published.
+
+P2 is implemented locally. [Public metric setup](../cstate-extra/monitorbot/docs/public-metrics-v7.md) documents static JSON/CSV charts, explicit visibility, selected probe publication, four optional read-only collectors and default-off polling. The local probe-to-static-page flow and both-skin/390px charts are verified; vendor accounts are not connected.
+
+P3 is implemented locally. [Operator workflows](../cstate-extra/monitorbot/docs/operator-v7.md) covers monitor lifecycle/diagnostics, record preview and publication, inventory, CLI and curl. MonitorBot 62/62 and actual desktop/mobile dashboard flows pass.
+
+P4 is implemented locally. [Response workflows](../cstate-extra/monitorbot/docs/response-v7.md) documents timezone restrictions/calendar rotations, finite repeats, personal calendars, private assignments/tasks/timeline, postmortem drafts and maintenance reminders/transitions. MonitorBot 68/68 plus both-skin calendar and actual desktop/mobile response workflows pass. Automatic probe publications now feed customer subscriptions only after their configured publication threshold.
+
+P5 source work is implemented locally. [Integration contracts](../cstate-extra/monitorbot/docs/integration-source-v7.md) covers ten new raw/template alert formats, signed Slack commands/interactions, trusted MIME intake, X transport and support install bundles. MonitorBot 86/86 passes locally. Provider accounts, workspace installation and actual delivery remain unverified; support selection/theme presentation is now complete and verified in P10.
+
+P6 is implemented locally. [Migration and upstream setup](../cstate-extra/monitorbot/docs/migration-upstreams-v7.md) documents reviewed JSON/CSV imports, site backups/round trips, private exports, paused/suppressed/no-notification behavior and optional public upstream snapshots. Actual browser import/publication and both-skin static builds pass. Cold Hugo output verifies every migrated detail route; the Hugo 0.158 live-watch omission is recorded as a separate preview limitation.
+
+P7 is implemented locally. [Team/private access](../cstate-extra/monitorbot/docs/team-access-v7.md) covers local provisioning, roles/sessions, the optional identity-proxy adapter, full-site Caddy protection and separate CLI audience builds. Owner/viewer browser flows, four auth suites, actual Caddy all-format denial and real Hugo audience exclusion pass. No identity provider or private hosting was configured.
+
+P8 is implemented locally. [Remote worker setup](../cstate-extra/monitorbot/docs/remote-workers-v7.md) covers assignment-only credentials, worker selection, location/freshness, coordinator publication and restart replay. Two actual local worker processes and the dashboard failure/recovery flow pass. No external machines, regions or hosted fleet were provisioned.
+
+P9 source is implemented. [Native/mobile setup](../cstate-extra/monitorbot/docs/native-mobile-v7.md) covers independent MonitorBot connections, Keychain tokens, permissions and operator actions, plus the installable dashboard shell. Both native builds and actual compiled Swift-to-local-server acceptance pass. Native screen interaction was unavailable through computer use; real push/signing remains external.
+
+P10 is implemented locally: all-kind report/CLI draft validation, explicit checked agent publication/resolution, selected public data in widgets/support and current-source website setup/download/monitor/embed pages. Both skins now have actual browser subscription signup/confirmation/preferences/unsubscribe proof; the classic phone dialog is bounded and scrollable. Public record JSON includes its normalized label. Static-only workflows still require no credentials.
+
+P11 source, API/config documentation and local daemon acceptance are implemented. See the [completion runbook and evidence boundary](../cstate-extra/monitorbot/docs/local-completion-v7.md) and [concise integration matrix](../cstate-extra/monitorbot/docs/integrations-v7.md). Clean npm/runtime and Docker file-layout checks pass; actual Docker runtime is unavailable. Native builds/client drill pass, while native screen interaction, signed push/devices and real provider installations remain unverified. Five source/npm archives plus checksums/provenance are prepared in `/tmp/cstate-completion-20261029/artifacts-final/`. Fresh archive builds and all starting-file/HEAD/research preservation checks pass. [Complete local results](plans/006-v7-local-results.md). No commits, pushes, releases, accounts or persistent services are part of this work.
+
 # cState v7 ecosystem reliability runbook
+
+## Monitoring expansion in progress — 2026-10-29
+
+The current local v7 work adds provider imports, new probes, heartbeats, on-call, delivery integrations, cross-platform setup and a floating embed. It is not included in the published v7-r1 release. Previous dated evidence below describes that earlier snapshot.
+
+Start MonitorBot from `/Users/mantas/Git/uncwo/cstate-extra/monitorbot` with `npm ci`, `node bin/monitorbot.mjs init /private/path/my-monitorbot`, then `node bin/monitorbot.mjs start --directory /private/path/my-monitorbot`. Open `http://localhost:8081/dashboard`; the generated token stays in its private `.env`. Initial setup has no example checks and uses dry-run mode. [The monitoring guide](../cstate-extra/monitorbot/docs/monitoring-v7.md) covers curl, imports, on-call and platform setup. [The integration matrix](../cstate-extra/monitorbot/docs/integrations-v7.md) distinguishes working adapters from recipes and missing collectors.
+
+For generated components, set `params.monitorBotComponents: true` in the Hugo site. MonitorBot publishes only `data/monitorbot/components.json` through the configured destination. Explicit configured systems take precedence. An imported component gains its archive link/histogram when Hugo has an affected archive; syncing inventory does not create incident history or change operational status by itself.
+
+The new floating widget/configurator is in `../cstate-extra/html-embed/widget.html`; existing dialog/dot embeds remain available. The support bridge is in the private [cstate/support-integrations](https://github.com/cstate/support-integrations) repository, commit `ac0243bc4665b88da8e80e8e64501908ff3ac8bc`; its Node 20/22 GitHub checks pass. It reads the public JSON feed and has no MonitorBot write token.
+
+Local evidence is retained in `/tmp/cstate-expansion-20261029/`: real HTTP/TCP/UDP/DNS/ping checks, initialized daemon and per-monitor scheduling, seven importer fixtures and six provider API pagination contracts, on-call/retry/alert lifecycle, component-to-Hugo round trip, widget browser acceptance and desktop/mobile screenshots. Notification request formats are mocked; no real email, push or phone call was sent. The Windows task validates against Microsoft's XSD, but native registration and Homebrew installation have not been exercised. Docker remained unavailable after its start command failed to bring up the daemon. The Docker COPY graph was reproduced and all startup imports loaded, but no new container image/runtime proof is claimed.
+
+Final local checks: MonitorBot 47/47 on host and Node 20/22, CLI 15/15, embed contract/selection and 13 real browser assertions pass. Hugo record/API/bugfix/reporting/Atom checks pass; generated output contains 37 valid JSON files, 32 XML/Atom files and 90 parseable inline scripts. Actual curl created/resolved an incident, synchronized inventory and signaled heartbeats into a temporary site that built successfully with Hugo. The generic control CLI created/resolved a dry-run page. Source preservation/whitespace checks pass. New package identifiers are MonitorBot `1.1.0-dev.0` and embed `2.2.0-dev.0`; neither was published.
 
 Release track: `v7-r1` is the cState prerelease, with source/API version `7.0.0-r1`. Companion tools are committed on their v7 branches and pinned in the prerelease notes. The stable release stays at v6.0.2. This release track supersedes the dated local-only verification records below; remote CI and release proof are recorded with the prerelease.
 
@@ -223,10 +265,10 @@ The public Hugo/NGINX site has no write endpoint and needs no credentials or bac
 
 The MonitorBot v7 worktree provides:
 
-- Scoped bearer tokens for read, write, and configured-monitor control; browser-origin requests are rejected.
+- Scoped bearer tokens for read, write, and monitor control; cross-origin browser requests are rejected. The optional dashboard can use authenticated requests from its own origin.
 - Incident create/update/resolve and all eight operational record types, with preserved publication dates and `If-Match` revisions.
 - Required idempotency keys, a durable publication journal, serialized writes, replay protection, bounded bodies/timeouts, and peer rate limits. API records use generated paths and cannot take over manually authored files.
-- Run/pause/resume for existing monitor ids. Requests cannot add arbitrary probes or supply network targets or commands.
+- Run/pause/resume/enable/disable controls and validated monitor creation/import for control-scoped operators. Probe definitions have no executable-command field.
 - HMAC-signed generic webhooks, GitHub/GitLab push hooks with repository/ref allowlists, and signed outbound events with durable retry.
 - Local, Git, FTP, GitHub contents API, and GitLab repository files API publishers; command-line and JavaScript clients; an authenticated OpenAPI document.
 - All v7 record output modes in configured monitors, an independent non-root container with private persistent state, and GitHub Actions/GitLab CI examples that need no HTTP server.
@@ -269,3 +311,8 @@ Static images passed the full container verifier on amd64 and arm64. The local a
 MonitorBot passed the existing Markdown contract verifier and 11 API/lifecycle tests on the host and Node 20/22 containers, including a real local Git remote, unauthorized/scoped requests, replay/concurrent writes, signed hooks, crash recovery, and all v7 content types. Its container passed non-root publication and durable restart/SIGKILL recovery checks. The real service-to-Hugo round trip passed on the host. GitHub/GitLab publishing and outbound webhooks were verified against injected provider contracts; no live repository or external destination was written. npm audit reported zero known vulnerabilities.
 
 The v7 theme build, record/JSON contracts, issue regression checks, reporting tool, Atom validation, Chromium history/default/label checks, Compose parsing, and whitespace checks passed. The local static page was inspected before and after; no visual source changes were made. Work remains local and uncommitted in the theme and MonitorBot v7 worktrees.
+
+
+## Native/design follow-up — 2026-10-31
+
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.

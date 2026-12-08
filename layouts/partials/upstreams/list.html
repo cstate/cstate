@@ -1,0 +1,16 @@
+{{ $document := partial "upstreams/data.html" . }}
+{{ if $document.components }}
+<section class="upstream-services" aria-labelledby="upstream-services-title">
+  <h2 id="upstream-services-title">{{ T "upstreamServices" }}</h2>
+  <table><thead><tr><th>{{ T "upstreamService" }}</th><th>{{ T "upstreamStatus" }}</th><th>{{ T "upstreamObserved" }}</th></tr></thead><tbody>
+  {{ range $document.components }}<tr>
+    <th scope="row"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a><span class="upstream-services__source">{{ .source }}</span></th>
+    <td><span class="upstream-services__state upstream-services__state--{{ .status }}">{{ if eq .status "unknown" }}{{ T "upstreamUnknown" }}{{ else if eq .status "down" }}{{ T "thisIsDown" }}{{ else if eq .status "disrupted" }}{{ T "thisIsDisrupted" }}{{ else if eq .status "notice" }}{{ T "thisIsNotice" }}{{ else }}{{ T "thisIsOk" }}{{ end }}</span></td>
+    <td><time datetime="{{ .observedAt }}">{{ (time.AsTime .observedAt).UTC.Format "Jan 2, 15:04" }} UTC</time></td>
+  </tr>{{ end }}
+  </tbody></table>
+</section>
+<style>
+.upstream-services{margin:48px 0;color:#182237}.upstream-services h2{margin:0 0 22px}.upstream-services table{width:100%;border-collapse:collapse;text-align:left}.upstream-services th,.upstream-services td{padding:18px 12px;border-bottom:1px solid #c5ceda;vertical-align:middle}.upstream-services thead th{font-size:12px;font-weight:500}.upstream-services tbody th{padding-left:0;font-size:15px}.upstream-services a{color:inherit;text-decoration:underline;text-underline-offset:4px}.upstream-services__source{display:block;font-size:12px;font-weight:400;margin-top:4px}.upstream-services time{font-size:12px;white-space:nowrap}.upstream-services__state{font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}.upstream-services__state:before{content:"";width:7px;height:7px;border-radius:50%;background:#8290a5}.upstream-services__state--ok:before{background:#238268}.upstream-services__state--notice:before{background:#367eaf}.upstream-services__state--disrupted:before{background:#ae700e}.upstream-services__state--down:before{background:#c33653}{{ if not $.Site.Params.disableDarkMode }}@media(prefers-color-scheme:dark){.upstream-services{color:#eef3fa}.upstream-services th,.upstream-services td{border-color:#506077}}{{ end }}@media(max-width:480px){.upstream-services thead{display:none}.upstream-services table,.upstream-services tbody{display:block}.upstream-services tr{display:grid;grid-template-columns:1fr auto;padding:16px 0;border-bottom:1px solid #c5ceda;gap:8px}.upstream-services th,.upstream-services td{display:block;border:0;padding:0}.upstream-services td:last-child{grid-column:1/-1}.upstream-services tbody th{font-size:14px}.upstream-services__state{font-size:12px}}
+</style>
+{{ end }}

@@ -1,0 +1,89 @@
+{
+  "checkedAt": "2026-10-31T16:24:42.296988+00:00",
+  "scope": "Local unreleased native incident UI; no commits or publication",
+  "repositories": {
+    "cstate-macos": {
+      "headBefore": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "headAfter": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        ".impeccable/design.json",
+        ".impeccable/surfaces/sources-cstate-monitorbotview-swift.md",
+        "CHANGELOG.md",
+        "DESIGN.md",
+        "README.md",
+        "Sources/CState/MonitorBotClient.swift",
+        "Sources/CState/MonitorBotView.swift",
+        "Sources/CState/main.swift",
+        "Tests/MonitorBot/ClientAcceptance.swift",
+        "Tests/MonitorBot/run.sh",
+        "cState.xcodeproj/project.pbxproj",
+        "test.sh"
+      ],
+      "addedFiles": [
+        ".impeccable/review/incident-components-light-final.png",
+        ".impeccable/review/incident-detail-first-light.png",
+        ".impeccable/review/incident-detail-light-final.png",
+        ".impeccable/review/incident-editor-before.png",
+        ".impeccable/review/incident-editor-first-preview.png",
+        ".impeccable/review/incident-editor-largest-dark-final.png",
+        ".impeccable/review/incident-editor-light-final.png",
+        ".impeccable/review/incident-filters-light-final.png",
+        ".impeccable/review/incident-preview-light-final.png",
+        ".impeccable/review/incident-workspace-dark-first.png",
+        ".impeccable/review/incidents-dark-final.png",
+        ".impeccable/review/incidents-largest-dark-final.png",
+        ".impeccable/review/incidents-light-final.png",
+        "Sources/CState/MonitorBotIncidentEditor.swift",
+        "Sources/CState/MonitorBotIncidents.swift",
+        "Tests/MonitorBot/IncidentDraftAcceptance.swift",
+        "Tests/MonitorBot/build-incident-preview.sh"
+      ]
+    },
+    "cstate-ios": {
+      "headBefore": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "headAfter": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "Sources/CState/MonitorBotClient.swift",
+        "Sources/CState/MonitorBotView.swift",
+        "cState.xcodeproj/project.pbxproj",
+        "project.yml"
+      ],
+      "addedFiles": [
+        "Sources/CState/MonitorBotIncidentEditor.swift",
+        "Sources/CState/MonitorBotIncidents.swift"
+      ]
+    },
+    "cstate": {
+      "headBefore": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headAfter": "3973c95842f9942bd7fa6837b10a79c7b7fd0e5a",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "changelog.md"
+      ],
+      "addedFiles": [
+        "plans/012-v7-native-incidents.md"
+      ]
+    },
+    "cstate-extra/monitorbot": {
+      "headBefore": "41586ff7627afb17671f3f134636dabcd50d8dfb",
+      "headAfter": "41586ff7627afb17671f3f134636dabcd50d8dfb",
+      "headUnchanged": true,
+      "missingBaselineFiles": [],
+      "changedBaselineFiles": [
+        "scripts/native-client-acceptance.mjs"
+      ],
+      "addedFiles": []
+    }
+  },
+  "mirroredSources": {
+    "MonitorBotClient.swift": true,
+    "MonitorBotView.swift": true,
+    "MonitorBotIncidentEditor.swift": true,
+    "MonitorBotIncidents.swift": true
+  }
+}

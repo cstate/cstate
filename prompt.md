@@ -1,3 +1,19 @@
+# Completed source repairs — v7 design audit, 2026-10-30
+
+All 34 findings have source fixes; see plans/008-v7-design-results.md. Preserve the existing v7 suite. Preserve all starting work and the static-only Hugo contract. Complete local fixes, meaningful regressions and bounded rendered desktop/mobile checks; distinguish native source/build proof from actual device interaction. Do not publish, push, reply to tickets, change stable v6/master, or install persistent services. Plan before coding and track execution in plans/008-v7-design-repairs.md.
+
+# Completed local mission — v7, 2026-10-30
+
+All locally achievable P0–P11 source work in plan 006 is implemented and verified. Keep the static site credential-free; extend optional MonitorBot, CLI/embed/support, native apps and website without discarding prior work. Scope, external-service exclusions and acceptance are in the leading section of plans.md. Plan before coding and keep evidence current.
+
+# cState v7 monitoring and response expansion — 2026-10-29
+
+Current mission: implement the user's Instatus-inspired expansion across cState v7, MonitorBot, CLI and HTML embed. Preserve existing user work, the fully static site contract, stable master/6.0.2 and the existing prerelease. Do not publish releases or reply to tickets. Create the explicitly requested private support-integration repository with actual working code when ready.
+
+Deliver seven provider imports (Pingdom, UptimeRobot, Better Stack, Uptime Kuma, HetrixTools, Sentry, Oh Dear), a Suggest a service issue link, Website/HTTP and API assertions, Cron/Heartbeat, Ping, TCP, UDP and DNS checks, curl publishing/component/uptime workflows, on-call rotations/pages/notifications, Windows/macOS/Linux setup, and a configurable floating embed widget. Research the full named integration list and document supported paths and constraints. Keep secrets and response-team state inside MonitorBot. Implement actual workflows and test provider contracts locally; do not claim live delivery without live evidence. Avoid speculative race/security machinery; ask before adding such complexity.
+
+Start with evidence and a coherent plan. Work milestone by milestone until the full objective is verified. The earlier dated missions below are historical.
+
 # cState v7 ecosystem reliability
 
 Current objective: commit and push the complete v7 work across the theme, MonitorBot, CLI, and embed; run remote CI and repair failures; publish only the `v7-r1` GitHub prerelease. Preserve user work. Leave master, v6.0.2, cstate/example, and tickets unchanged. The following dated missions describe earlier work and their no-push restrictions are superseded by this objective. Plan before coding.
@@ -39,3 +55,8 @@ Ship a truthful, portable, localized, and testable v7 operational-record system.
 - Planning comes before broad implementation. Treat `plans.md` as authoritative and keep it current.
 
 Start now. Do NOT start broad coding until `plans.md` exists and is coherent.
+
+
+## Native/design follow-up — 2026-10-31
+
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.

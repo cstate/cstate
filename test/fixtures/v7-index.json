@@ -13,9 +13,12 @@
       "severity": "notice",
       "statusImpact": "notice",
       "pin": true,
-      "affected": ["API"],
+      "affected": [
+        "API"
+      ],
       "permalink": "https://status.example.com/experiments/search-rollout/",
-      "summary": "Testing search ranking with a small traffic slice."
+      "summary": "Testing search ranking with a small traffic slice.",
+      "label": "Experiment"
     },
     {
       "is": "release-note",
@@ -26,9 +29,12 @@
       "severity": "none",
       "statusImpact": "none",
       "pin": false,
-      "affected": ["Website"],
+      "affected": [
+        "Website"
+      ],
       "permalink": "https://status.example.com/release-notes/notification-controls/",
-      "summary": "New notification controls are available."
+      "summary": "New notification controls are available.",
+      "label": "Release note"
     },
     {
       "is": "changelog",
@@ -39,9 +45,12 @@
       "severity": "none",
       "statusImpact": "none",
       "pin": false,
-      "affected": ["API"],
+      "affected": [
+        "API"
+      ],
       "permalink": "https://status.example.com/changelog/api-cache-tuning/",
-      "summary": "Cache behavior was tuned."
+      "summary": "Cache behavior was tuned.",
+      "label": "Changelog"
     },
     {
       "is": "roadmap",
@@ -52,9 +61,12 @@
       "severity": "none",
       "statusImpact": "none",
       "pin": false,
-      "affected": ["API"],
+      "affected": [
+        "API"
+      ],
       "permalink": "https://status.example.com/roadmap/status-api-v2/",
-      "summary": "The next API revision is in progress."
+      "summary": "The next API revision is in progress.",
+      "label": "Roadmap"
     },
     {
       "is": "eval-report",
@@ -65,9 +77,12 @@
       "severity": "none",
       "statusImpact": "none",
       "pin": false,
-      "affected": ["Website"],
+      "affected": [
+        "Website"
+      ],
       "permalink": "https://status.example.com/evals/support-bot/",
-      "summary": "The support bot evaluation completed."
+      "summary": "The support bot evaluation completed.",
+      "label": "Eval report"
     },
     {
       "is": "agent-run",
@@ -80,7 +95,8 @@
       "pin": false,
       "affected": [],
       "permalink": "https://status.example.com/agent-runs/documentation/",
-      "summary": "Documentation checks completed."
+      "summary": "Documentation checks completed.",
+      "label": "Agent run"
     },
     {
       "is": "decision",
@@ -93,7 +109,8 @@
       "pin": false,
       "affected": [],
       "permalink": "https://status.example.com/decisions/static-first/",
-      "summary": "Static-first publishing remains the default."
+      "summary": "Static-first publishing remains the default.",
+      "label": "Decision"
     },
     {
       "is": "research-note",
@@ -106,7 +123,8 @@
       "pin": false,
       "affected": [],
       "permalink": "https://status.example.com/research/agent-publishing/",
-      "summary": "Research findings were archived."
+      "summary": "Research findings were archived.",
+      "label": "Research note"
     }
   ],
   "systems": [
@@ -122,7 +140,9 @@
           "statusImpact": "disrupted",
           "resolved": false,
           "pin": true,
-          "affected": ["API"],
+          "affected": [
+            "API"
+          ],
           "permalink": "https://status.example.com/issues/api-dns-resolution-error/"
         }
       ],
@@ -141,11 +161,26 @@
           "severity": "notice",
           "statusImpact": "notice",
           "pin": true,
-          "affected": ["API"],
+          "affected": [
+            "API"
+          ],
           "permalink": "https://status.example.com/experiments/search-rollout/",
-          "summary": "Testing search ranking with a small traffic slice."
+          "summary": "Testing search ranking with a small traffic slice.",
+          "label": "Experiment"
         }
       ]
     }
-  ]
+  ],
+  "metrics": {
+    "schemaVersion": 1,
+    "series": []
+  },
+  "maintenance": {
+    "schemaVersion": 1,
+    "events": []
+  },
+  "upstreams": {
+    "schemaVersion": 1,
+    "components": []
+  }
 }

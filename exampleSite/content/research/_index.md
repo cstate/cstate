@@ -1,5 +1,5 @@
 ---
-title: Research Notes
+title: Research notes
 description: Research notes that should become durable operational records.
 ---
 

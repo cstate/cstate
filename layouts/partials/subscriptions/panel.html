@@ -1,0 +1,12 @@
+{{ with .Site.Params.subscriptions.backend }}
+{{ $systems := slice }}{{ range (partial "components/metadata.html" $).systems }}{{ $systems = $systems | append .name }}{{ end }}
+{{ $recordLabels := dict }}{{ range partial "records/definitions.html" $ }}{{ $label := .pluralLabel | default .label }}{{ if not $.Site.Params.recordSections }}{{ $label = T (printf "recordType_%s_plural" .recordType) | default $label }}{{ end }}{{ $recordLabels = merge $recordLabels (dict .recordType $label) }}{{ end }}
+{{ $labels := dict "email" (T "email") "subscribe" (T "subscribe") "allComponents" (T "allComponents") "components" (T "subscriptionComponents") "incidents" (T "incidents") "maintenance" (T "maintenanceUpdates") "records" (T "subscriptionRecords") "confirm" (T "confirmSubscription") "save" (T "savePreferences") "unsubscribe" (T "unsubscribeUpdates") "push" (T "pushNotifications") "checkInbox" (T "checkSubscriptionInbox") "saved" (T "subscriptionSaved") "unsubscribed" (T "subscriptionRemoved") "loading" (T "subscriptionLoading") "retry" (T "subscriptionRetry") "selectComponent" (T "selectSubscriptionComponent") "pushUnavailable" (T "subscriptionPushUnavailable") }}
+{{ $labels = merge $labels (dict "unavailable" (T "subscriptionsUnavailable") "preview" (T "subscriptionPreview")) }}
+<template id="cstate-subscription-template"><cstate-subscribe backend="{{ . }}" systems="{{ $systems | jsonify }}" labels="{{ $labels | jsonify }}" record-labels="{{ $recordLabels | jsonify }}" worker="{{ "cstate-subscribe-sw.js" | relURL }}"></cstate-subscribe></template>
+<script type="module" src="{{ "cstate-subscribe.mjs" | relURL }}"></script>
+{{ end }}
+<style>
+.subscribe-dropdown li>button[data-option="subscriptions"]{width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:12px 16px;min-height:44px}
+@media(prefers-color-scheme:dark){.subscribe-dropdown,.skin-modern .modern-subscribe__dropdown{background:#202938;color:#f2f5fa;border-color:#465268}.subscribe-dropdown a,.subscribe-dropdown button[data-option]{color:inherit!important}.subscribe-dropdown li:hover,.skin-modern .modern-subscribe__dropdown button[data-option]:hover{background:#303c4e}.subscribe-modal,.skin-modern .modern-subscribe-modal{background:#202938;color:#f2f5fa}.subscribe-modal .subscribe-modal__title,.skin-modern .modern-subscribe-modal .subscribe-modal__title{color:inherit}}
+</style>

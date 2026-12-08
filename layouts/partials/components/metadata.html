@@ -1,0 +1,21 @@
+{{- $systems := .Site.Params.systems | default slice -}}
+{{- $categories := .Site.Params.categories | default slice -}}
+{{- if .Site.Params.monitorBotComponents -}}
+  {{- $names := slice -}}
+  {{- $categoryNames := slice -}}
+  {{- range $systems -}}{{- $names = $names | append .name -}}{{- end -}}
+  {{- range $categories -}}{{- $categoryNames = $categoryNames | append .name -}}{{- end -}}
+  {{- with .Site.Data.monitorbot.components -}}
+    {{- range .systems -}}
+      {{- if not (in $names .name) -}}
+        {{- $systems = $systems | append . -}}
+        {{- $names = $names | append .name -}}
+        {{- if not (in $categoryNames .category) -}}
+          {{- $categories = $categories | append (dict "name" .category) -}}
+          {{- $categoryNames = $categoryNames | append .category -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "systems" $systems "categories" $categories) -}}

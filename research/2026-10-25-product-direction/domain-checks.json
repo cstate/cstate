@@ -1,0 +1,70 @@
+{
+  "checked_utc": "2026-10-25T12:47:05.946977+00:00",
+  "caveat": "RDAP 404 does not establish registrar availability, price, trademark clearance or eligibility. No purchase attempted.",
+  "results": [
+    {
+      "name": "cstat.us",
+      "result": "No bootstrap endpoint"
+    },
+    {
+      "name": "cstate.app",
+      "result": "No RDAP record (404)",
+      "url": "https://pubapi.registry.google/rdap/domain/cstate.app"
+    },
+    {
+      "name": "seestate.app",
+      "result": "No RDAP record (404)",
+      "url": "https://pubapi.registry.google/rdap/domain/seestate.app"
+    },
+    {
+      "name": "seestate.com",
+      "result": "Registered RDAP record",
+      "url": "https://rdap.verisign.com/com/v1/domain/seestate.com",
+      "status": [
+        "client transfer prohibited"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2025-04-06T18:05:49Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2027-04-06T18:05:49Z"
+        },
+        {
+          "eventAction": "last changed",
+          "eventDate": "2026-05-17T09:27:37Z"
+        }
+      ]
+    },
+    {
+      "name": "seestat.us",
+      "result": "No bootstrap endpoint"
+    },
+    {
+      "name": "seestatus.app",
+      "result": "No RDAP record (404)",
+      "url": "https://pubapi.registry.google/rdap/domain/seestatus.app"
+    }
+  ],
+  "us_whois": {
+    "cstat.us": {
+      "response_excerpt": [
+        "Domain Name: cstat.us",
+        "Creation Date: 2025-06-19T19:13:34Z",
+        "Registry Expiry Date: 2027-06-19T19:13:34Z",
+        "Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited"
+      ],
+      "registered_record_found": true,
+      "caveat": "No matching line is not proof of availability."
+    },
+    "seestat.us": {
+      "response_excerpt": [
+        "No Data Found"
+      ],
+      "registered_record_found": false,
+      "caveat": "No matching line is not proof of availability."
+    }
+  }
+}

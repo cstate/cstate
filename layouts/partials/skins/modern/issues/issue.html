@@ -37,9 +37,10 @@
 
 <article class="modern-issue-detail">
   <header class="modern-issue-detail__hero">
-    <div class="modern-issue-detail__status modern-issue-detail__status--{{ $severity }}">
-      {{ partial "skins/modern/icon" (dict "name" $statusIcon "class" "modern-issue-detail__status-icon") }}
-      <span>{{ $statusText }}</span>
+    {{ $calm := and .Params.Resolved (not .Params.informational) }}
+    <div class="modern-issue-detail__status modern-issue-detail__status--{{ cond $calm "resolved" $severity }}">
+      {{ partial "skins/modern/icon" (dict "name" (cond $calm "check" $statusIcon) "class" "modern-issue-detail__status-icon") }}
+      <span>{{ cond $calm (T "resolved") $statusText }}</span>
     </div>
 
     <h1 class="modern-issue-detail__title">{{ .Title }}</h1>

@@ -1,0 +1,6 @@
+Local full-shell build: com.cstate.complete-visibility-icon
+Monitoring explicitly focused after clean relaunch; Settings had not been opened.
+Disposable API monitor renamed from Public API Cmd-R verified to Public API.
+Before keyboard action, native AX snapshot: Window Overview; Public API Cmd-R verified; Updated 33 sec ago.
+After Cmd+R, native AX diff: Window Overview; Public API; Updated 0 sec ago.
+The toolbar Refresh was not clicked. Settings was then reopened using Cmd+,.

@@ -1,0 +1,11 @@
+{
+  "macos_universal_build": true,
+  "ios_simulator_sdk_build": true,
+  "keyboard_arrow_navigation": "On call \u2192 AI and Devices \u2192 This Mac verified in CUA",
+  "accessibility_structure": "8 named destinations, native selected state, no blank stops",
+  "full_voiceover": "not exercised",
+  "macos_13_runtime": "not exercised",
+  "provider_or_credential_access": "none",
+  "publication": "none",
+  "finish_review": "ship for scoped Mac sidebar repair"
+}

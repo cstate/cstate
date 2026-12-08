@@ -18,22 +18,38 @@ export function buildIncident({ title, date, details = '', affected = [], severi
   return { markdown: `---\n${frontmatter}\n---\n\n${details.trim()}\n`, filename: `${stamp}-${slug}.md` };
 }
 
-export function createEditorURL({ repository, provider = 'github', branch = 'main', filename, markdown }) {
+export const recordTypes=Object.freeze({incident:{label:'Incident',section:'issues'},experiment:{label:'Experiment',section:'experiments'},'release-note':{label:'Release note',section:'release-notes'},changelog:{label:'Changelog',section:'changelog'},roadmap:{label:'Roadmap',section:'roadmap'},'eval-report':{label:'Eval report',section:'evals'},'agent-run':{label:'Agent run',section:'agent-runs'},decision:{label:'Decision',section:'decisions'},'research-note':{label:'Research note',section:'research'}});
+export function buildRecord(input){
+  const type=input.recordType || 'incident',definition=recordTypes[type];if(!definition)throw new Error('Choose a supported record type.');
+  if(!Array.isArray(input.affected || [])||(input.affected || []).some(n=>typeof n!=='string'||!n.trim()))throw new Error('Affected systems must be names.');
+  if(type==='incident')return {...buildIncident({...input,details:input.details ?? input.body ?? ''}),section:'issues',recordType:type};
+  if(typeof input.title!=='string'||!input.title.trim()||input.title.length>300)throw new Error('Add a title of up to 300 characters.');
+  const date=new Date(input.date);if(!Number.isFinite(date.getTime()))throw new Error('Choose a valid date.');
+  const state=input.state ?? (['experiment','roadmap'].includes(type)?'active':'completed'),severity=input.severity ?? 'none';
+  if(!['active','completed','archived'].includes(state))throw new Error('Choose a valid record state.');
+  if(!['none','notice'].includes(severity))throw new Error('Record severity must be none or notice.');
+  const metadata={title:input.title.trim(),date:date.toISOString(),recordType:type,state,severity,affected:input.affected || [],pin:input.pin ?? false,...(input.summary?{summary:input.summary}:{})};
+  const incident=buildIncident({title:input.title,date:input.date,details:input.details ?? input.body ?? ''});
+  return {markdown:'---\n'+Object.entries(metadata).map(([key,value])=>key+': '+JSON.stringify(value)).join('\n')+'\n---\n\n'+String(input.details ?? input.body ?? '').trim()+'\n',filename:incident.filename,section:definition.section,recordType:type};
+}
+
+export function createEditorURL({ repository, provider = 'github', branch = 'main', filename, markdown,section='issues' }) {
   const repo = new URL(repository);
   if (!['http:', 'https:'].includes(repo.protocol) || repo.username || repo.password) throw new Error('Use an HTTP(S) repository URL.');
   if (!['github', 'gitlab'].includes(provider)) throw new Error('Choose GitHub or GitLab.');
   if (!branch || /(^|\/)\.\.?(\/|$)/.test(branch)) throw new Error('Choose a valid branch.');
   if (!filename || /[/\\]/.test(filename)) throw new Error('Use a filename without directories.');
+  if(!Object.values(recordTypes).some(t=>t.section===section))throw new Error('Choose a supported content section.');
   repo.search = ''; repo.hash = '';
   repo.pathname = repo.pathname.replace(/\/?$/, '').replace(/\.git$/, '');
   const target = new URL(`${repo.href}/${provider === 'gitlab' ? '-/new' : 'new'}/${encodeURIComponent(branch)}`);
-  target.searchParams.set(provider === 'gitlab' ? 'file_name' : 'filename', `content/issues/${filename}`);
+  target.searchParams.set(provider === 'gitlab' ? 'file_name' : 'filename', `content/${section}/${filename}`);
   target.searchParams.set(provider === 'gitlab' ? 'content' : 'value', markdown);
   return target.href;
 }
 
 const defaults = {
-  title: 'Incident title', started: 'Started', severity: 'Severity', notice: 'Maintenance',
+  title: 'Title', started: 'Started', severity: 'Severity', notice: 'Maintenance',
   disrupted: 'Partial outage', down: 'Major outage', systems: 'Affected systems',
   details: 'Update', resolved: 'Resolved', ended: 'Resolved at', pin: 'Show on homepage',
   preview: 'Markdown', generate: 'Prepare update', copy: 'Copy Markdown', download: 'Download .md',
@@ -70,38 +86,46 @@ export class CStateStatusTool extends (globalThis.HTMLElement || class {}) {
       ::slotted(textarea){width:100%;min-height:180px}::slotted(input){width:100%}
       @media(max-width:480px){.row{grid-template-columns:1fr}.actions>*{flex:1 1 auto}}
       @media(prefers-color-scheme:dark){:host{--report-ink:#edf1f7;--report-field:#17202f}input:not([type=checkbox]),textarea,select,button{border-color:#556176}.error{color:#ff9b9b}}
+      :host([theme=light]){--report-ink:#17202f;--report-field:#fff;color-scheme:light}
     </style><form>
+      <div class="row"><label>Record type<select name="recordType"></select></label><label id="state-label" hidden>State<select name="state"><option value="active">Active</option><option value="completed">Completed</option><option value="archived">Archived</option></select></label></div>
       <label><span data-label="title"></span><input name="title" required maxlength="200" autocomplete="off"></label>
       <div class="row">
         <label><span data-label="started"></span><input name="date" type="datetime-local" required></label>
-        <label><span data-label="severity"></span><select name="severity"><option value="notice" data-label="notice"></option><option value="disrupted" data-label="disrupted"></option><option value="down" data-label="down"></option></select></label>
+        <label><span data-label="severity"></span><select name="severity"><option value="none">None</option><option value="notice" data-label="notice"></option><option value="disrupted" data-label="disrupted"></option><option value="down" data-label="down"></option></select></label>
       </div>
       <fieldset><legend data-label="systems"></legend><div class="checks" id="systems"></div><p class="status" id="systems-status" role="status"></p><button type="button" id="retry" data-label="retry" hidden></button></fieldset>
       <label><span data-label="details"></span><textarea name="details" required></textarea></label>
       <div class="checks">
         <label class="check"><input type="checkbox" name="pin" checked><span data-label="pin"></span></label>
-        <label class="check"><input type="checkbox" name="resolved"><span data-label="resolved"></span></label>
+        <label class="check" data-incident><input type="checkbox" name="resolved"><span data-label="resolved"></span></label>
       </div>
       <label id="resolution" hidden><span data-label="ended"></span><input name="resolvedWhen" type="datetime-local"></label>
       <div class="actions"><button type="submit" data-label="generate"></button><button type="button" id="copy" data-label="copy" disabled></button><button type="button" id="download" data-label="download" disabled></button><a class="editor" id="editor" target="_blank" rel="noopener noreferrer" hidden></a></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
-      <details><summary data-label="preview"></summary><slot name="filename-field"></slot><slot name="details-field"><pre id="preview"></pre></slot></details>
+      <details><summary data-label="preview"></summary><output id="target-path" class="status"></output><slot name="filename-field"></slot><slot name="details-field"><pre id="preview"></pre></slot></details>
     </form>`;
     root.querySelectorAll('[data-label]').forEach(el => { el.textContent = this.labels[el.dataset.label]; });
     this.form = root.querySelector('form');
+    for(const [value,kind]of Object.entries(recordTypes)){const option=document.createElement('option');option.value=value;option.textContent=kind.label;this.form.elements.recordType.append(option);}
+    this.form.elements.severity.value='notice';this.form.elements.severity.querySelector('[value=none]').hidden=true;
     const now = new Date();
     this.form.elements.date.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     this.form.addEventListener('submit', event => { event.preventDefault(); this.prepare(); });
     this.form.addEventListener('input', event => {
       if (event.target.getRootNode() !== root) return;
-      const resolved = this.form.elements.resolved.checked;
+      const incident=this.form.elements.recordType.value==='incident';
+      if(event.target.name==='recordType'){this.form.elements.severity.value=incident?'notice':'none';this.form.elements.state.value=['experiment','roadmap'].includes(event.target.value)?'active':'completed';}
+      root.querySelector('[data-incident]').hidden=!incident;root.querySelector('#state-label').hidden=incident;
+      for(const option of this.form.elements.severity.options)option.hidden=incident?option.value==='none':!['none','notice'].includes(option.value);
+      const resolved = incident&&this.form.elements.resolved.checked;
       root.querySelector('#resolution').hidden = !resolved;
       this.form.elements.resolvedWhen.required = resolved;
       // Never leave an editor link pointing at an earlier draft.
       this.result = null;
       root.querySelector('#editor').hidden = true;
       root.querySelector('#copy').disabled = root.querySelector('#download').disabled = true;
-      root.querySelector('#preview').textContent = '';
+      root.querySelector('#preview').textContent = '';root.querySelector('#target-path').textContent='';
       this.querySelectorAll('[slot="details-field"], [slot="filename-field"]').forEach(el => { el.value = ''; });
       this.setStatus('');
     });
@@ -160,10 +184,10 @@ export class CStateStatusTool extends (globalThis.HTMLElement || class {}) {
       const affected = [...this.form.querySelectorAll('[name=affected]:checked')].map(el => el.value);
       const details = fields.details.value;
       const template = this.getAttribute('default-details') || this.getAttribute('defaultDetails');
-      this.result = buildIncident({ title: fields.title.value, date: fields.date.value, severity: fields.severity.value,
+      this.result = buildRecord({ recordType:fields.recordType.value,state:fields.state.value,title: fields.title.value, date: fields.date.value, severity: fields.severity.value,
         details: template ? template.replaceAll('{{SYSTEMS}}', affected.join(', ')).replaceAll('{{DATETIME}}', new Date(fields.date.value).toISOString()).replaceAll('{{STAND}}', details) : details,
         affected, resolved: fields.resolved.checked, resolvedWhen: fields.resolvedWhen.value, pin: fields.pin.checked });
-      this.shadowRoot.querySelector('#preview').textContent = this.result.markdown;
+      this.shadowRoot.querySelector('#preview').textContent = this.result.markdown;this.shadowRoot.querySelector('#target-path').textContent='content/'+this.result.section+'/'+this.result.filename;
       for (const [slot, value] of [['details-field', this.result.markdown], ['filename-field', this.result.filename]]) {
         const field = this.querySelector(`[slot="${slot}"]`);
         if (field) { field.value = value; field.dispatchEvent(new Event('input', { bubbles: true })); }

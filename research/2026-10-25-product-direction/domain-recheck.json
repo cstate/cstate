@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-10-25T13:28:50.065211+00:00",
+  "observations": [
+    {
+      "url": "https://pubapi.registry.google/rdap/domain/cstate.app",
+      "status": 404
+    },
+    {
+      "url": "https://pubapi.registry.google/rdap/domain/seestate.app",
+      "status": 404
+    },
+    {
+      "url": "https://rdap.verisign.com/com/v1/domain/seestate.com",
+      "status": 200,
+      "name": "SEESTATE.COM",
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2025-04-06T18:05:49Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2027-04-06T18:05:49Z"
+        },
+        {
+          "eventAction": "last changed",
+          "eventDate": "2026-05-17T09:27:37Z"
+        },
+        {
+          "eventAction": "last update of RDAP database",
+          "eventDate": "2026-10-25T13:28:43Z"
+        }
+      ]
+    }
+  ],
+  "caveat": "Registry response only; not a registrar price, availability guarantee or name clearance."
+}

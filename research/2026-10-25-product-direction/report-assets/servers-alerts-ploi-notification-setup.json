@@ -1,0 +1,15 @@
+{
+  "url": "https://ploi.io/documentation/notifications/how-do-notifications-work",
+  "observed_date": "2026-10-25",
+  "method": "Public primary page, refreshed with web retrieval. Bounded exact UI labels and factual structured observations, not a full-page archive or an executed setup.",
+  "verbatim_ui_label": "Only notify when sustained for",
+  "structured_observations": {
+    "scope": "server load notification",
+    "metrics": ["CPU", "RAM", "disk"],
+    "duration_range_minutes": [10, 60],
+    "optional_recovery_notification": true,
+    "phone_destinations_documented": ["Mobile App", "Pushover", "Browser push"],
+    "create_and_attach_separate_steps": true,
+    "channel_failure_behavior": "Single attempt, no retry; error email on channel failure"
+  }
+}

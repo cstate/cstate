@@ -1,0 +1,52 @@
+Window: "AI", App: cState.
+0 standard window AI, Secondary Actions: Raise
+	1 split group
+		2 container
+			3 image cState
+			4 scroll area
+				5 list Navigation
+					6 row (selectable) Overview
+					7 row (selectable) Monitors
+					8 row (selectable) Incidents
+					9 row (selectable) Records
+					10 row (selectable) On call
+					11 row (selected) AI
+					12 row (selectable) Devices
+					13 row (selectable) This Mac
+			14 menu button Connections, Description: Server rack, Help: Add connection, ID: server.rack
+		15 splitter (disabled, settable, float) 192
+		16 container
+			17 Description: AI view, Secondary Actions: Cancel
+				18 radio button Description: Agents, Value: 1
+				19 radio button Description: Sessions, Value: 0
+				20 radio button Description: Board, Value: 0
+				21 radio button Description: Skills, Value: 0
+				22 radio button Description: Automation, Value: 0
+			23 scroll area Secondary Actions: Cancel
+				24 text Running
+				25 image Description: Terminal Command Prompt, ID: terminal
+				26 text Codex Running Sources
+				27 image Description: Move, ID: folder
+				28 text Codex Ready
+				29 image Description: Move, ID: folder
+				30 text Hermes Unavailable
+				31 image Description: Refresh, ID: arrow.clockwise
+				32 text Updated 59 sec ago
+	33 toolbar
+		34 button Description: Hide Sidebar, ID: sidebar.left, Secondary Actions: Increment, Decrement, Delete, Cancel, Move next, Remove from toolbar
+		35 button Description: Refresh, ID: arrow.clockwise, Secondary Actions: Increment, Decrement, Delete, Cancel, Move previous, Remove from toolbar
+	36 close button
+	37 zoom button
+	38 minimize button
+	39 text AI
+40 menu bar
+	41 cState
+	42 File
+	43 Edit
+	44 View
+	45 Window
+
+Selected:
+	11 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

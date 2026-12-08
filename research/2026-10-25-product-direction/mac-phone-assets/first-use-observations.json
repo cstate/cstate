@@ -1,0 +1,62 @@
+{
+  "observed_at_utc": "2026-10-25T13:12:50.500890+00:00",
+  "method": "Public read-only HTTP metadata and HEAD requests; no app installed or device paired.",
+  "sleep_switch_apple": {
+    "source": "https://itunes.apple.com/lookup?id=6800694858&country=us",
+    "fields": {
+      "trackName": "Sleep Switch: Remote Control",
+      "version": "2.4.0",
+      "currentVersionReleaseDate": "2026-09-10T17:45:09Z",
+      "price": 2.99,
+      "formattedPrice": "$2.99",
+      "userRatingCount": 0,
+      "averageUserRating": 0,
+      "trackViewUrl": "https://apps.apple.com/us/app/sleep-switch-remote-control/id6800694858?uo=4"
+    }
+  },
+  "sleep_switch_latest_github": {
+    "source": "https://api.github.com/repos/mistermantas/macos-sleep-switch/releases/latest",
+    "tag": "v2.3.4",
+    "published_at": "2026-08-29T14:58:28Z",
+    "assets": []
+  },
+  "sleep_switch_readme_download": {
+    "source": "https://github.com/mistermantas/macos-sleep-switch/releases/latest/download/Sleep-Switch.zip",
+    "status": 404,
+    "final_url": "https://github.com/mistermantas/macos-sleep-switch/releases/download/v2.3.4/Sleep-Switch.zip"
+  },
+  "beszel_ios": {
+    "source": "https://itunes.apple.com/lookup?id=6747600765&country=us",
+    "fields": {
+      "trackName": "Beszel",
+      "version": "26.9.4",
+      "currentVersionReleaseDate": "2026-09-28T19:14:17Z",
+      "price": 0.0,
+      "formattedPrice": "Free",
+      "userRatingCount": 16,
+      "averageUserRating": 4.6875,
+      "trackViewUrl": "https://apps.apple.com/us/app/beszel/id6747600765?uo=4"
+    }
+  },
+  "beszel_review_examples": {
+    "source": "https://itunes.apple.com/us/rss/customerreviews/id=6747600765/sortBy=mostRecent/json",
+    "selection": "Three recent written US reviews; deliberately includes positive and friction examples; not representative.",
+    "reviews": [
+      {
+        "date": "2026-10-23T16:47:14-07:00",
+        "title": "Pretty good app",
+        "content": "It’s a very nice and useful companion app to Basil, but I would like to be able to see which server the notification is talking about, currently it doesn’t say which server it means when sending a notification"
+      },
+      {
+        "date": "2026-10-12T13:28:21-07:00",
+        "title": "Works great looks just like the web gui",
+        "content": "Looks maybe even better than the Beszel web GUI itself! thank you 🥰"
+      },
+      {
+        "date": "2026-03-25T08:47:53-07:00",
+        "title": "Didn’t even know I needed this!",
+        "content": "Love it, but is it possible to add hard disk health? Would be awesome if I could monitor/be notified about health of my drives. Thanks!"
+      }
+    ]
+  }
+}

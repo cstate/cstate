@@ -1,0 +1,11 @@
+{{- $events := slice -}}
+{{- range where .Site.RegularPages "Params.recordKind" "maintenance" -}}
+  {{- $start := .Date -}}{{- with .Params.scheduledStart -}}{{- $start = time.AsTime . -}}{{- end -}}
+  {{- $end := $start.Add (time.ParseDuration "1h") -}}
+  {{- if .Params.scheduledEnd -}}{{- $end = time.AsTime .Params.scheduledEnd -}}{{- else if .Params.resolvedWhen -}}{{- $end = time.AsTime .Params.resolvedWhen -}}{{- end -}}
+  {{- if $end.After $start -}}
+    {{- $state := "completed" -}}{{- if now.Before $start -}}{{- $state = "scheduled" -}}{{- else if now.Before $end -}}{{- $state = "in_progress" -}}{{- end -}}
+    {{- $events = $events | append (dict "id" (.Params.id | default (md5 .Permalink)) "title" .Title "start" ($start.UTC.Format "2006-01-02T15:04:05Z") "end" ($end.UTC.Format "2006-01-02T15:04:05Z") "state" $state "affected" (.Params.affected | default slice) "permalink" .Permalink "lastMod" (.Lastmod.UTC.Format "2006-01-02T15:04:05Z")) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "schemaVersion" 1 "events" (sort $events "start")) -}}

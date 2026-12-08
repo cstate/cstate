@@ -4,10 +4,12 @@
 {
   "is": {{ jsonify $record.type }},
   "recordType": {{ jsonify $record.type }},
+  "label": {{ jsonify $record.label }},
   "kind": {{ jsonify $record.kind }},
   "title": {{ jsonify $page.Title }},
   "createdAt": {{ jsonify $page.Date }},
   "lastMod": {{ jsonify $page.Lastmod }},
+  "contentRevision": {{ jsonify (crypto.SHA256 $page.RawContent) }},
   "permalink": {{ jsonify $page.Permalink }},
   "state": {{ jsonify $record.state }},
   "severity": {{ jsonify $record.severity }},

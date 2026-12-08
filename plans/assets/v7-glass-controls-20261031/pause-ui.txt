@@ -1,0 +1,15 @@
+The following is a diff from the previous accessibility tree for Window: "Public API" with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 40-44
+~			14 menu button Local fixture, Description: Server rack, Help: http://localhost:8205/, ID: server.rack
++		46 container
++			47 text Value: Monitor paused, Secondary Actions: Cancel
++			48 button Description: Dismiss confirmation, ID: xmark, Secondary Actions: Cancel
++			49 scroll area Secondary Actions: Cancel
++				50 text Paused HTTP
++				51 button Enable monitor
++				52 button Run check
++				53 text Recent checks 16:33 Healthy 10 ms 15:00 Healthy 3 ms 14:34 Healthy 1 ms 14:07 Healthy 5 ms 13:05 Healthy 4 ms
+Selected:
+	6 row (selected)
+
+Note: Pay special attention to the content selected by the user. If the user asks a question or refers to the content they are looking at on-screen, they might be referring to the selected content (but they might be referring to something else that's visible, too).

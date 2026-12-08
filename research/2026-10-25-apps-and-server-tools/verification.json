@@ -1,0 +1,64 @@
+{
+  "original_source_files_verified": 215,
+  "original_source_status": "unchanged",
+  "native_repositories": {
+    "cstate-ios": {
+      "head": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "remote_matches": true,
+      "working_tree": "clean"
+    },
+    "cstate-macos": {
+      "head": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "remote_matches": true,
+      "working_tree": "clean"
+    }
+  },
+  "cli_tests": {
+    "passed": 15,
+    "failed": 0
+  },
+  "monitorbot_tests_after_patch": {
+    "passed": 23,
+    "failed": 0
+  },
+  "dependency_audits": {
+    "cli": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "monitorbot": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "native_builds": {
+    "ios_debug": "pass",
+    "ios_release": "pass",
+    "macos_behavioral_tests": "pass",
+    "macos_store_release": "pass",
+    "macos_direct_universal": "pass"
+  },
+  "apple_provisioning": "not performed",
+  "native_monitorbot_transport": "not implemented; existing private CloudKit retained",
+  "tool_remote_pushes": "none; CLI and MonitorBot changes are local v7 commits",
+  "github_actions": {
+    "ios": {
+      "head": "da64cc495f5ab7e674a65d033e10b2c4709cf333",
+      "conclusion": "success",
+      "url": "https://github.com/cstate/cstate-ios/actions/runs/40207802994"
+    },
+    "macos": {
+      "head": "f8e51d8c71c4ea9a6c7150085c885fe7612852d4",
+      "conclusion": "success",
+      "url": "https://github.com/cstate/cstate-macos/actions/runs/40206253926"
+    }
+  }
+}

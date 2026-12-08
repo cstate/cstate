@@ -1,0 +1,36 @@
+{
+  "accessed_utc_date": "2026-10-25",
+  "method": "Bounded first-person/company observations; unaudited self-reports, not forecasts.",
+  "observations": [
+    {
+      "url": "https://healthchecks.io/about/",
+      "source_updated": "2026-10-02",
+      "facts": [
+        "1236 paying accounts; US$26000 MRR.",
+        "One-person operation describes business as profitable and sustainable."
+      ]
+    },
+    {
+      "url": "https://blog.healthchecks.io/2026/02/unlimited-team-sizes-for-all/",
+      "published": "2026-02-18",
+      "exact_excerpt": "the single primary reason why users upgrade is running into their account\u2019s check limit."
+    },
+    {
+      "url": "https://blog.healthchecks.io/2024/07/running-one-man-saas-9-years-in/",
+      "published": "2024-07-29",
+      "facts": [
+        "Founder consciously avoids procurement-heavy enterprise work.",
+        "Explicitly excludes expanding into active uptime, hosted status pages and APM."
+      ]
+    },
+    {
+      "url": "https://www.starterstory.com/stories/i-quit-my-9-5-job-and-built-a-profitable-saas-tool",
+      "published": "2021-08-28",
+      "facts": [
+        "First-person interview body reports about US$2000 MRR and 111 paying customers.",
+        "Body describes weak initial startup positioning, later relaunch."
+      ],
+      "caveat": "Live publisher header instead says US$30000 and five employees; do not assign it to 2021."
+    }
+  ]
+}

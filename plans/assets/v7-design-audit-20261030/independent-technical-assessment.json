@@ -1,0 +1,614 @@
+{
+  "assessment": "B",
+  "date": "2026-10-30",
+  "method": "Independent technical/detector assessment; no Assessment A or parent findings read",
+  "scope": {
+    "source_roots": [
+      "/Users/mantas/Git/uncwo/cstate/layouts",
+      "/Users/mantas/Git/uncwo/cstate/static",
+      "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard",
+      "/Users/mantas/Git/uncwo/cstate-extra/html-embed",
+      "/Users/mantas/Git/uncwo/cstate-extra/support-integrations/public",
+      "/Users/mantas/Git/uncwo/cstate-web/src"
+    ],
+    "browser_surfaces": [
+      "http://127.0.0.1:4327/tools/widget.html",
+      "http://localhost:8206/",
+      "http://localhost:8205/dashboard/",
+      "http://localhost:8210/widget",
+      "http://localhost:8209/classic/",
+      "http://localhost:8209/light-disabled/",
+      "http://127.0.0.1:4327/embeddings/"
+    ],
+    "viewport": "Desktop baseline 1422 or 1707 CSS px depending on IAB tab zoom; mobile per-tab CDP 390x844, mobile=true, scale=1. No browser-wide changes."
+  },
+  "health": {
+    "accessibility": 2,
+    "performance": 3,
+    "responsive": 3,
+    "theming": 2,
+    "implementation_integrity": 2,
+    "total": 12,
+    "maximum": 20,
+    "rating": "Acceptable; significant work needed",
+    "caveat": "Sampled audit, not a formal conformance certification or production performance benchmark."
+  },
+  "severity_counts": {
+    "P1": 4,
+    "P2": 6
+  },
+  "implementation_integrity_verdict": "Fails the release-ready bar: domain-specific status/monitoring structure is coherent, but freshness claims, keyboard exclusions, and dark status legibility undermine operational trust. No redesign of the entire product is warranted by these findings.",
+  "issues": [
+    {
+      "id": "B01",
+      "severity": "P1",
+      "title": "The public page permanently claims it was updated just now",
+      "category": "Implementation Integrity",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/index/summary.html",
+          "line": 27
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "line": 26
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html",
+          "line": 102
+        }
+      ],
+      "impact": "The most prominent freshness signal is unrelated to publication or observation time. The element has no data-date. Every five seconds, updateRelativeTimes takes its no-date branch and writes just now again. An old static page therefore appears freshly checked indefinitely. This weakens the central purpose of a status page.",
+      "recommendation": "Bind the signal to the actual generated/observed timestamp, or label page retrieval honestly. Let its age advance. Preserve the static-first architecture.",
+      "evidence": [
+        "b-theme-implementation.json",
+        "b-theme-desktop.png",
+        "b-classic-desktop.png"
+      ],
+      "standard": null,
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable harden"
+    },
+    {
+      "id": "B02",
+      "severity": "P1",
+      "title": "Collapsed component groups and classic API access cannot be operated by keyboard",
+      "category": "Accessibility",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "line": 31
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html",
+          "line": 47
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "line": 73
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "line": 382
+        }
+      ],
+      "impact": "North Coast starts collapsed and its only disclosure control is a DIV with onclick, tabIndex -1, no role and no expanded state. Its hidden components cannot be reached by keyboard. In the classic Subscribe menu API is a click-only LI, exposed as text. The classic button is announced Open dropdown rather than its visible Subscribe label.",
+      "recommendation": "Use a native disclosure button with aria-expanded and aria-controls, keeping any category experiment link outside the button. Make classic API a real button. Give Subscribe its visible accessible name.",
+      "evidence": [
+        "b-theme-implementation.json",
+        "b-classic-subscribe-menu.txt",
+        "b-classic-subscribe-menu.png"
+      ],
+      "standard": "WCAG 2.1.1 Keyboard; 4.1.2 Name, Role, Value; classic label also 2.5.3 Label in Name",
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable harden"
+    },
+    {
+      "id": "B03",
+      "severity": "P1",
+      "title": "Dark mode leaves incident titles and history navigation nearly invisible",
+      "category": "Theming / Accessibility",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 2765
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 1864
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 1191
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 3483
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/dark.css.html",
+          "line": 1
+        }
+      ],
+      "impact": "Settled dark-mode computed styles show incident history title #111827 on #1f2937 at 1.21:1, Incidents/Records links #f9fafb on white at 1.05:1, uptime percentages #475467 on #1f2937 at 1.91:1, and dates #657083 on #1f2937 at 2.93:1. The incident row disappears among correctly themed operational records. These measurements were repeated after a screenshot flushed the media-query change; the first transitional style sample was discarded.",
+      "recommendation": "Give the modern panel, title, secondary text and status roles shared light/dark tokens. Include incident rows, pagination and uptime in the dark override contract, including hover/focus states.",
+      "evidence": [
+        "b-dom-theme-dark.json",
+        "b-theme-dark.png"
+      ],
+      "standard": "WCAG 1.4.3 Contrast (Minimum)",
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable colorize"
+    },
+    {
+      "id": "B04",
+      "severity": "P1",
+      "title": "Small status text and navigation fail contrast in light mode",
+      "category": "Accessibility",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 2037
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 2548
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 4308
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "line": 97
+        }
+      ],
+      "impact": "Measured examples: footer utilities #7b8798 on white 3.65:1; history filter count and component tags #64748b on #e8eef5 4.07:1; Down label #e60000 on #e8eef5 4.12:1. Classic Subscribe is white on #eb3333 at 4.16:1. All are normal small text and need 4.5:1. In dark mode the Down label falls to 2.70:1.",
+      "recommendation": "Darken small muted roles and use theme-aware text-status colors instead of reusing the saturated histogram/accent color for text. Check the configurable classic status color against its label color.",
+      "evidence": [
+        "b-dom-theme-mobile.json",
+        "b-dom-light-disabled-mobile.json",
+        "b-dom-classic-mobile.json",
+        "b-dom-theme-dark.json"
+      ],
+      "standard": "WCAG 1.4.3 Contrast (Minimum)",
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable colorize"
+    },
+    {
+      "id": "B05",
+      "severity": "P2",
+      "title": "The mobile monitor list clips states and actions behind horizontal scrolling",
+      "category": "Responsive Design",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/style.css",
+          "line": 5
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/app.mjs",
+          "line": 25
+        }
+      ],
+      "impact": "At 390 CSS px, the monitor-list has 358px available but a 494.52px table. A realistic longer name leaves the State column clipped to Pa and hides Enable/Run to the right. The full page itself does not overflow; the table wrapper does. A workaround exists by scrolling, but status scanning becomes slower during an incident.",
+      "recommendation": "Use a mobile row layout with monitor name above a complete state and compact action group. Allow long names to wrap within minmax(0,1fr); preserve the useful state instead of the desktop column geometry.",
+      "evidence": [
+        "b-operator-mobile.png",
+        "b-operator-table-geometry.json"
+      ],
+      "standard": null,
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable adapt"
+    },
+    {
+      "id": "B06",
+      "severity": "P2",
+      "title": "The widget metric is two unlabeled strokes and uses sample index as time",
+      "category": "Implementation Integrity / Information Design",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 79
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/widget-demo.mjs",
+          "line": 6
+        }
+      ],
+      "impact": "The supplied five-point demo [40,48,null,35,42] renders M0,15.5 L40,2 M120,24 L160,12.2: two diagonal marks. A null correctly breaks the line, but there are no visible observations, time context or bounded scale. A single observation generates only an M command and becomes invisible. X is i/(points.length-1), so irregular observation timestamps are shown evenly spaced. The graph is aria-hidden and has no trend equivalent beyond the current 42 ms value.",
+      "recommendation": "Keep missing-data gaps. Plot observations at their timestamps, show clear point/end markers for sparse samples, and use a compact time/scale treatment or a deliberately simpler value-first rendering. Do not connect through nulls to make a prettier trace. Provide the meaningful trend/time information accessibly without card descriptions.",
+      "evidence": [
+        "b-widget-metric-desktop.png",
+        "b-widget-mobile.png",
+        "b-widget-metric-markup.json"
+      ],
+      "standard": null,
+      "proof": "Sparse rendering observed; irregular-time geometry and single-point behavior verified in source",
+      "suggested_command": "$impeccable shape"
+    },
+    {
+      "id": "B07",
+      "severity": "P2",
+      "title": "Every widget refresh destroys keyboard focus even when status is unchanged",
+      "category": "Accessibility / Interaction",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 37
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 64
+        }
+      ],
+      "impact": "A normal refresh rebuilds the entire live region with replaceChildren. With View updates focused, rendering the exact same current payload moved focus from the shadow-root anchor to BODY. Production repeats this path on its default 60-second poll; unchanged notices also rebuild the polite live region.",
+      "recommendation": "Keep the stable widget controls mounted, update only changed text/state, and preserve focused elements across refresh. Announce meaningful status changes once.",
+      "evidence": [
+        "b-widget-focus-refresh.json"
+      ],
+      "standard": null,
+      "proof": "Observed using the existing public data setter and identical current payload",
+      "suggested_command": "$impeccable harden"
+    },
+    {
+      "id": "B08",
+      "severity": "P2",
+      "title": "A failed widget feed leaves an unmarked last-known state indefinitely",
+      "category": "Implementation Integrity / Error States",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 27
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 39
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "line": 49
+        }
+      ],
+      "impact": "After a successful payload, fetch failure dispatches cstate:error but does not alter the rendered notice or mark it stale. Timeout aborts do not dispatch that event. On first-load failure the component remains hidden. Hosts with no custom event integration receive no visible unavailable/freshness signal. This is a common network failure path, not a theoretical concurrency edge.",
+      "recommendation": "Track the last successful observation and expose a small explicit stale/unavailable state appropriate to card/compact/badge. Keep last-known information if useful, with honest age. Document the host event contract and do not silently equate missing data with healthy status.",
+      "evidence": [
+        "b-detector-full.json"
+      ],
+      "standard": null,
+      "proof": "Source-only; no network-failure simulation performed",
+      "suggested_command": "$impeccable harden"
+    },
+    {
+      "id": "B09",
+      "severity": "P2",
+      "title": "The uptime histogram creates 120 repeated tab stops before later content",
+      "category": "Accessibility / Efficiency",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "line": 303
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "line": 552
+        }
+      ],
+      "impact": "Each day is a focusable link to the same component page. The fixture has two 60-day histograms, so a keyboard user traverses 120 links to reach upstreams, metrics and history. Desktop bars are about 8.7px wide with 4px gaps, smaller on mobile. This is an efficiency problem even though each link has a useful accessible date/status label.",
+      "recommendation": "Use one keyboard entry per histogram with arrow-key day inspection, or make the chart a noninteractive accessible summary beside the existing component link and offer data separately. Preserve date/status discovery.",
+      "evidence": [
+        "b-theme-implementation.json",
+        "b-dom-theme-desktop.json"
+      ],
+      "standard": "Do not report blanket WCAG 2.5.8 failure: the component-name link may satisfy the equivalent-control exception. 44px is a design target, not the AA threshold.",
+      "proof": "Observed + source",
+      "suggested_command": "$impeccable harden"
+    },
+    {
+      "id": "B10",
+      "severity": "P2",
+      "title": "Metrics and upstream modules ignore the site\u2019s forced-light setting",
+      "category": "Theming",
+      "locations": [
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html",
+          "line": 40
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html",
+          "line": 14
+        },
+        {
+          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "line": 4100
+        }
+      ],
+      "impact": "The main theme wraps dark rules in not disableDarkMode. These two new inline modules have unconditional prefers-color-scheme:dark rules, which select #eef3fa text even when the surrounding site is intentionally kept light. The supplied forced-light fixture currently has neither module, so the exact combined appearance could not be observed.",
+      "recommendation": "Route these modules through the same theme tokens/disableDarkMode gate as the rest of the page. Add them to the existing forced-light visual fixture for confirmation.",
+      "evidence": [
+        "b-dom-light-disabled-dark.json"
+      ],
+      "standard": null,
+      "proof": "Source-only integration defect; forced-light page itself observed, modules absent there",
+      "suggested_command": "$impeccable colorize"
+    }
+  ],
+  "detector": {
+    "total": 318,
+    "primary": 17,
+    "advisory": 301,
+    "rules": {
+      "low-contrast": {
+        "count": 16,
+        "locations": [
+          "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:0",
+          "/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html:0",
+          "/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html:0"
+        ],
+        "examples": [
+          "1.0:1 (need 4.5:1) \u2014 text #ffffff on #ffffff",
+          "1.1:1 (need 4.5:1) \u2014 text #eef3fa on #ffffff",
+          "1.1:1 (need 4.5:1) \u2014 text #eef3fa on #ffffff"
+        ]
+      },
+      "design-system-font-size": {
+        "count": 189,
+        "locations": [
+          "/Users/mantas/Git/uncwo/cstate-web/src/pages/monitor.astro:14",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:2",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:1",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:10",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:11",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:13",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:14",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:15",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:16",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:18",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:6",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:9",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:12",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:19",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:20",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:1",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:10",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:11",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:12",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:2",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:6",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:7",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:8",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:9",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:10",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:101",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:102",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:106",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:107",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:11",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:110",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:111",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:112",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:114",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:13",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:24",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:25",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:26",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:38",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:40",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:44",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:46",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:48",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:50",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:51",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:54",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:57",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:58",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:67",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:69",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:7",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:71",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:73",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:74",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:75",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:78",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:82",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:9",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:90",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:94",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:95",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:98",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:99",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:14",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:2",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:26",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:28",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:7",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:8",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+        ],
+        "examples": [
+          "font-size: 28px is off the DESIGN.md type ramp",
+          "font-size: 14px is off the DESIGN.md type ramp",
+          "font-size: 25px is off the DESIGN.md type ramp"
+        ]
+      },
+      "design-system-radius": {
+        "count": 33,
+        "locations": [
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:2",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+        ],
+        "examples": [
+          "border-radius: 6px is outside the DESIGN.md rounded scale",
+          "border-radius: 12px is outside the DESIGN.md rounded scale",
+          "border-radius: 12px is outside the DESIGN.md rounded scale"
+        ]
+      },
+      "design-system-color": {
+        "count": 79,
+        "locations": [
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:2",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:5",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:35",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:24",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5"
+        ],
+        "examples": [
+          "Undocumented color #343a35 is outside DESIGN.md colors",
+          "Undocumented color #963113 is outside DESIGN.md colors",
+          "Undocumented color #9b310e is outside DESIGN.md colors"
+        ]
+      },
+      "design-system-font": {
+        "count": 1,
+        "locations": [
+          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4"
+        ],
+        "examples": [
+          "font-family: Georgia is not declared in DESIGN.md typography"
+        ]
+      }
+    },
+    "exit_code": 2,
+    "runs": 1,
+    "scope_count": {
+      "markup_and_module_files": 133,
+      "including_css": 144
+    },
+    "limitations": "Hugo partials are scanned before template composition; inline styles in .mjs Shadow DOM receive at best regex coverage. Zero findings in runtime modules is not an accessibility pass. Astro CSS was followed; adjacent cstate-web DESIGN.md was detected, while core cstate has no design doc.",
+    "verification": [
+      {
+        "rule": "low-contrast",
+        "count": 16,
+        "status": "Rejected as literal rendered-defect evidence",
+        "reason": "All reported line 0 in isolated Hugo summary/metrics/upstream partials, comparing their light/dark text against assumed white. Live composition does not have the asserted white-on-white body text. Actual contrast issues B03/B04 were separately measured from settled rendered styles."
+      },
+      {
+        "rule": "design-system-font",
+        "count": 1,
+        "status": "Contextual false positive",
+        "reason": "phone.css:4 Georgia is scoped to .provider-mark, an intentional provider monogram inside the phone illustration; it is not an unexplained body typography change."
+      },
+      {
+        "rule": "design-system-font-size",
+        "count": 189,
+        "status": "Advisory; not 189 defects",
+        "reason": "cstate-web DESIGN.md explicitly makes current source/later overrides authoritative and describes native illustrative interfaces. These literals need grouped visual review, not automatic replacement with the marketing ramp."
+      },
+      {
+        "rule": "design-system-radius",
+        "count": 33,
+        "status": "Advisory; not 33 defects",
+        "reason": "Scaled phone/device/control radii are intentional context; source has authority. No blanket normalization justified."
+      },
+      {
+        "rule": "design-system-color",
+        "count": 79,
+        "status": "Advisory; not 79 defects",
+        "reason": "Several are intentional status, illustration, phone or control colors; accepted current source is authority. Validate semantics and contrast, not literal palette membership alone."
+      }
+    ],
+    "browser_overlay": {
+      "preflight": "Succeeded: title mutation and executable appended script both read back true on own widget tab",
+      "representative_pages_attempted": 4,
+      "proven_runs": {
+        "widget": "2 anti-patterns found",
+        "theme": "17 anti-patterns found",
+        "operator": "No anti-patterns found"
+      },
+      "support": "Script appended; no impeccable console result captured, so detector execution not proven there",
+      "false_positives": [
+        "Widget text-occluded markers point to vertically adjacent Record types/Metric IDs labels without a genuine clean-page occlusion. Overlay boxes polluted manual color sampling and were removed by reload.",
+        "Theme side-tab accent border flags the intentional severity/record edge; it is not automatically a defect.",
+        "Theme overlay low-contrast flags align with some B03/B04 manual measurements."
+      ],
+      "human_visibility": "Subagent IAB visibility control explicitly returned IAB visibility is not supported in a subagent thread. Overlays existed in audit tabs/screenshots, but no user-visible Human tab is claimed.",
+      "server": "Started from /tmp on port8411 pid97032; stopped with live-server stop --keep-inject; no source injection used."
+    }
+  },
+  "positive_findings": [
+    "The modern Subscribe menu opens with ArrowDown, moves focus to RSS, closes with Escape and restores focus to Subscribe. Source also includes shadow-root-aware dialog focus trapping.",
+    "Widget uses labelled dismiss controls, real anchors, explicit focus outlines, polite status updates and a no-preference-only arrival animation. Support widget has labelled refresh, live status, retry copy and an explicit unavailable state.",
+    "Metrics and upstream selectors distinguish unknown/stale values from healthy data. Public metric chart includes a data table and missing-data gaps; do not fix those gaps by interpolation.",
+    "No document-level horizontal overflow at390px on the sampled seven surfaces. Marketing Embeddings had no measured failing text contrast and uses an honest illustration notice.",
+    "Main modules are small and native; no evidence of a heavy app framework, continuous expensive animation, broad will-change misuse or runtime layout-thrashing loop was found."
+  ],
+  "patterns_and_observations": [
+    "New operational features are split across large inline Hugo styling, independent Shadow DOM CSS, operator CSS and support CSS. Inconsistent theme gates and hard-coded secondary roles, rather than the number of colors alone, explain the verified defects.",
+    "Rendered modern page contains style blocks totalling109292 characters (largest101608). meta.html source is104708bytes. This is repeated inline across status pages and cannot be shared as one cached CSS asset. Extracting stable CSS could help repeat navigation and maintenance, but no measured Core Web Vitals regression is claimed; local Hugo livereload traffic is development-only and must not be scored as product payload.",
+    "Core theme has no prefers-reduced-motion branch for its small hover/tooltip transforms; marketing has explicit overrides and widget arrival is correctly gated. No continuous, flashing or task-blocking animation was observed. Do not inflate the missing preference branch into a proven WCAG AA failure.",
+    "Targets below44px were inspected rather than blanket-failed. Widget dismiss is24px, operator actions generally32-42px, support refresh about32px; native checkbox labels expand their effective hit area. AA24px and spacing/equivalent-control exceptions matter.",
+    "No provider integration, customer notification, publishing, monitor enabling or external destination was exercised. Local owner authentication was the only non-read data interaction; fixture data changed concurrently outside this assessment, so snapshots are evidence of layout, not a frozen business-data set."
+  ],
+  "proof_limits": [
+    "All browser evidence is loopback/local. No claim of production, CI, shipping or release validation.",
+    "Performance score is based on source footprint and observed local behavior; no throttled network trace, CPU profile or Web Vitals benchmark.",
+    "320px,200%text-only zoom,screen-reader speech and non-Chromium rendering were not tested.",
+    "Contrast helper walks computed colors and ancestor alpha backgrounds; it does not solve arbitrary CSS gradients or images. Reported exact ratios use solid backgrounds. Overlay text and screen-reader-only content were excluded from accepted findings.",
+    "Source-only B08/B10 are explicitly separated from observed defects."
+  ],
+  "cleanup": {
+    "tabsClosed": 7,
+    "deviceOverridesCleared": true,
+    "mediaOverridesCleared": true,
+    "liveServer": {
+      "port": 8411,
+      "pid": 97032,
+      "stopResult": "Stopped live server on port 8411."
+    },
+    "sourceEdits": false,
+    "localDataWrites": false,
+    "sessionNote": "Read-only owner login used the supplied loopback demo account. Session cookie may persist until the disposable service stops; sign-out was avoided because sibling assessments share the same loopback origin."
+  },
+  "memory_use": {
+    "file": "MEMORY.md",
+    "lines": "254-281",
+    "purpose": "Prior static-first product boundary and scope only; current source/browser used for all findings",
+    "rollout_ids": [
+      "01a13f6d-dcdf-7963-bffd-7c6740be694d",
+      "01a17302-a4cc-7b83-b8c1-a3bd1e57b105"
+    ]
+  },
+  "questions": "Questions skipped: Assessment B supplies evidence to the parent synthesis; user decision belongs after the combined report."
+}

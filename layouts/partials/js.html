@@ -45,11 +45,10 @@
    */
 
   function toggleCategoryHead(el) {
-    if (el.parentNode.className == 'category category--open category--titled') {
-      el.parentNode.className = 'category category--closed category--titled';
-    } else {
-      el.parentNode.className = 'category category--open category--titled';
-    }
+    var category=el.closest('.category');
+    var closed=category.classList.toggle('category--closed');
+    category.classList.toggle('category--open',!closed);
+    el.setAttribute('aria-expanded',String(!closed));
   }
 
   /**
