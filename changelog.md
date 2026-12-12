@@ -138,7 +138,7 @@ The exact `v7-r1` release tag publishes only the `7.0.0-r1` and `v7-r1` containe
 - **Release checks:** added a workflow for v7 and `master` that builds the example site with Hugo and verifies generated records, URLs, JSON, and template placeholders.
 - **Canonical v7 contract fixture:** added `test/fixtures/v7-index.json` as the shared API 2.1 compatibility payload for the theme, Decap CMS, cstate-cli, MonitorBot, and HTML embed. It covers all eight operational record types and their required fields.
 - **Ecosystem checks:** added fixture-backed test workflows to cstate-cli, MonitorBot, and the HTML embed so record-model drift fails in the repository that consumes it.
-- **cState website:** redesigned and gave more attention to the cState marketing website. Visit it at https://cstate.uncascade.com.
+- **cState website:** redesigned and gave more attention to the cState marketing website. Visit it at https://cstate.app.
 
 ### Changed
 
