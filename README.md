@@ -1,9 +1,9 @@
 
 
-<p align="center"><img src="images/cstate-logo-bg.svg?sanitize=true" width="500" height="auto" alt="cState example illustration"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/cstate-wordmark-light.svg?sanitize=true"><img src="images/cstate-wordmark.svg?sanitize=true" width="320" height="auto" alt="cState"></picture></p>
 
 
-> cState makes status pages for your users and your team. This repository is **cState Pages**: a free, open-source generator that turns Markdown files into a static status page you host anywhere. [cState Monitor](https://github.com/cstate/monitorbot) runs the uptime checks and posts incidents to the page for you.
+> cState tells you when something needs attention and keeps the right people informed. It is status pages for your users and your team, uptime checks that update those pages, alerts, and iPhone and Mac apps that also watch your Macs and coding agents. This repository is **cState Pages**: the free, open-source generator that turns Markdown files into a static status page you host anywhere.
 
 
 <p>
@@ -11,7 +11,7 @@
 <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/cstate/cstate?label=Star%20Repo&style=social">
 <a href="https://github.com/ivbeg/awesome-status-pages"><img src="https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg" alt="Awesome status page" /></a></p>
 
-**[cstate.app](https://cstate.app)** · [Set up a status page](https://cstate.app/pages/setup/) · [Docs](https://cstate.app/docs/) · [What people use cState for](https://cstate.app/use/)
+The website, [cstate.app](https://cstate.app), has the [setup guide](https://cstate.app/pages/setup/), the [documentation](https://cstate.app/docs/), the [app downloads](https://cstate.app/download/) and a list of [what people use cState for](https://cstate.app/use/).
 
 ## What cState is
 
@@ -20,9 +20,20 @@
 | **cState Pages** | Public and private status pages from Markdown: incidents, maintenance, history, 19 languages, RSS, Atom and a read-only JSON API. Free, MIT, no database. | This repository · [cstate.app/pages](https://cstate.app/pages/) |
 | **cState Monitor** | HTTP, API, TCP, ping and heartbeat checks. Opens an incident when a check fails, closes it on recovery, and posts to Slack. Open source, self-hosted on Linux or Docker. | [cstate/monitorbot](https://github.com/cstate/monitorbot) · [cstate.app/monitor](https://cstate.app/monitor/) |
 | **cState Widgets** | A status badge, a notice and a floating card for your own site. | [cstate.app/widgets](https://cstate.app/widgets/) |
-| **Apps** | iPhone, iPad and Mac apps for alerts, incident updates and Mac monitoring. In preview. | [cstate.app/app](https://cstate.app/app/) |
+| **Apps** | iPhone, iPad and Mac apps. See the next section. | [cstate.app/app](https://cstate.app/app/) |
 
 v7 adds operational records next to incidents: changelog, release notes, roadmap, experiments, decisions, evaluations and AI agent run reports.
+
+## Apps for iPhone, iPad and Mac
+
+The [cState apps](https://cstate.app/app/) put your status page, your checks and your Macs in your pocket.
+
+* **Know first.** A failed check alerts your iPhone and your Mac. Acknowledge it, post the update to your status page and resolve it from the phone.
+* **Watch your Macs from anywhere.** Temperature, fan speed, power and battery of each Mac, with a heat alert and remote restart. [How it works](https://cstate.app/use/mac-temperature-on-iphone/)
+* **Keep a Mac awake while coding agents work.** It stays awake while Claude Code, Codex or another agent runs, also with the lid closed, and sleeps after. [How it works](https://cstate.app/use/keep-mac-awake-for-coding-agents/)
+* **See your agents and what they cost.** Which agents run on each Mac, what finished, what waits for your approval, and the AI spend per day. [How it works](https://cstate.app/use/ai-spend-for-coding-agents/)
+
+Get them: [iPhone and iPad](https://cstate.app/download/ios/) · [Mac](https://cstate.app/download/macos/). The apps are in preview. The keep-awake part is available today as [Sleep Switch](https://github.com/mistermantas/macos-sleep-switch), a free open-source Mac app.
 
 The current v7 development source includes optional subscriptions, static metrics/upstream data, all-kind offline authoring and companion operator workflows. [Local setup and verification](documentation.md) separates current source from published v7-r1/stable artifacts. The public site still needs only Hugo; no MonitorBot account or credentials are required.
 
