@@ -2,7 +2,7 @@ from PIL import Image
 from collections import Counter
 from pathlib import Path
 import statistics,json
-root=Path('/Users/mantas/Git/uncwo/cstate-macos/.impeccable/review')
+root=Path(__file__).resolve().parents[4]/'cstate-macos/.impeccable/review'
 def lum(c):
  values=[v/255 for v in c];linear=[v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4 for v in values]
  return sum(v*w for v,w in zip(linear,[.2126,.7152,.0722]))

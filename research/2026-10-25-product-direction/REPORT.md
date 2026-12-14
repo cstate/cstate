@@ -89,7 +89,7 @@ One founder may occupy all three circumstances. That does not make one product p
 
 ### Test the existing Mac/phone offer
 
-Sleep Switch already contains relevant local implementation and a companion description, although remaining delivery work was not estimated here. The public source audit found the advertised Mac release download returning 404 while the iPhone listing remains available. Repairing and testing that path enables adoption testing; weak distribution must not be mistaken for weak demand. No distributed feature-parity test occurred here. [Current local description](/Users/mantas/Git/uncwo/macos-sleep-switch/README.md), [parent distribution recheck](release-path-recheck.json), [initial public observations](mac-phone-assets/first-use-observations.json).
+Sleep Switch already contains relevant local implementation and a companion description, although remaining delivery work was not estimated here. The public source audit found the advertised Mac release download returning 404 while the iPhone listing remains available. Repairing and testing that path enables adoption testing; weak distribution must not be mistaken for weak demand. No distributed feature-parity test occurred here. [Current local description](../../../macos-sleep-switch/README.md), [parent distribution recheck](release-path-recheck.json), [initial public observations](mac-phone-assets/first-use-observations.json).
 
 The research does not authorize those fixes; it identifies them. A few $2.99 companion sales would validate a small purchase, not a $10/month service.
 
@@ -130,7 +130,7 @@ The orange palette is not itself proof of a commercial problem. Instatus also us
 
 The rechecked desktop viewport is dominated by a large abstract promise, a six-output description, Kit/demo buttons and badges; the useful product view is below the fold. A saturated blue parent-brand strip competes with the orange product surface. Emotionally it reads as an expansive launch, while the buyer needs confidence about one responsibility being handled. The primary issue is product framing and hierarchy, with copy density and competing brand emphasis contributing. This is a screenshot-based design judgment, not a measured conversion finding. [Rechecked viewport](assets/cstate-home-recheck.jpg).
 
-The AI material does describe a real output: publishing inspectable Markdown reports, evals and decisions. That can remain useful optional cState functionality. Publishing an agent report is a different job from knowing whether a running agent needs approval, has failed, or is stale. Promoting both as one broad AI proposition obscures this distinction. [Local README](/Users/mantas/Git/uncwo/cstate/README.md), [current homepage](https://cstate.uncascade.com/).
+The AI material does describe a real output: publishing inspectable Markdown reports, evals and decisions. That can remain useful optional cState functionality. Publishing an agent report is a different job from knowing whether a running agent needs approval, has failed, or is stale. Promoting both as one broad AI proposition obscures this distinction. [Local README](../../README.md), [current homepage](https://cstate.uncascade.com/).
 
 ## Pricing and operating model
 

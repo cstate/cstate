@@ -124,7 +124,7 @@ All ten apply because this review includes the operational configurator and stat
 
 The component stores a successful payload and keeps the rendered status. Later HTTP/JSON failures emit cstate:error, while timeout aborts do not even emit that event. There is no visible unavailable or stale state and no last-observed time. This is an ordinary network-failure path, not a hypothetical race. A prior All systems operational card/badge can persist without qualification. Runtime failure injection was not performed in A.
 
-Use a minimal stale/unknown treatment consistent with the public page and support bridge. No elaborate retry system is needed to make freshness legible. Source: cstate-widget.mjs:31–49,60–64. The bridge already clears status and offers a refresh message in support-integrations/public/app.mjs:13–14.
+Use a minimal stale/unknown treatment consistent with the public page and support bridge. No elaborate retry system is needed to make freshness legible. Source: cstate-widget.mjs:31–49,60–64. The bridge already clears status and offers a refresh message in private support bridge, public/app.mjs:13–14.
 
 ### [P2, source-only] Widget chart spacing depicts sample order rather than time
 
@@ -140,7 +140,7 @@ The public fixture exposes 60 daily links per histogram, with two displayed seri
 
 ### [P2, observed + source] Small widget dismiss target
 
-The widget close control is exactly 24×24px, placed in the upper corner of a floating card; support refresh is approximately 32px. They are named and focusable. This is a touch-usability concern relative to comfortable 44px controls, not a claim that 24px by itself violates WCAG 2.2 target-size AA. Expand the hit area without making the icon visually larger. Source: cstate-widget.mjs:17–18; support-integrations/public/style.css:1. Screenshots: a-widget-spark-mobile-full.png; a-support-widget-mobile-full.png.
+The widget close control is exactly 24×24px, placed in the upper corner of a floating card; support refresh is approximately 32px. They are named and focusable. This is a touch-usability concern relative to comfortable 44px controls, not a claim that 24px by itself violates WCAG 2.2 target-size AA. Expand the hit area without making the icon visually larger. Source: cstate-widget.mjs:17–18; private support bridge, public/style.css:1. Screenshots: a-widget-spark-mobile-full.png; a-support-widget-mobile-full.png.
 
 ### [P2, observed] Mobile pricing loses simultaneous comparison
 

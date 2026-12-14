@@ -8,12 +8,12 @@
 
 Evidence:
 
-- `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/announcements.html:60` starts the pinned-record box.
-- `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/announcements.html:64` through `:75` renders label, title, and affected tags only.
-- `/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/index/announcements.html:49` starts the modern pinned-record box.
-- `/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/index/announcements.html:53` through `:63` renders label, title, and affected tags only.
-- `/Users/mantas/Git/uncwo/cstate/changelog.md:75` promises that `pin: true` shows a record in the homepage announcement band.
-- `/Users/mantas/Git/uncwo/cstate/README.md:279` describes `pin: true` as a global homepage notice.
+- `layouts/partials/index/announcements.html:60` starts the pinned-record box.
+- `layouts/partials/index/announcements.html:64` through `:75` renders label, title, and affected tags only.
+- `layouts/partials/skins/modern/index/announcements.html:49` starts the modern pinned-record box.
+- `layouts/partials/skins/modern/index/announcements.html:53` through `:63` renders label, title, and affected tags only.
+- `changelog.md:75` promises that `pin: true` shows a record in the homepage announcement band.
+- `README.md:279` describes `pin: true` as a global homepage notice.
 
 This creates a product mismatch: a pinned experiment is technically present, but it does not yet feel like a meaningful homepage notice.
 

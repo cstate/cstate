@@ -75,7 +75,7 @@ These changes are newer than v7-r1. They are local development work; stable v6.0
 - Documented curl incident publication/resolution, uptime, on-call controls and component synchronization. Optional generated component inventory is consumed by the static theme only when enabled. Components without an archive no longer link to a missing history page or show a synthetic histogram.
 - Added MonitorBot init/start/doctor/import/service commands, macOS/Linux/Windows service definitions and a Homebrew development formula. Node remains the runtime; native service registration and a published Homebrew tap still need platform verification/distribution.
 - Added a floating card/compact widget, footer badge, light/dark/system themes, six positions, polling, update-aware dismissal, a live snippet configurator and opt-in v7 operational records. Healthy pages are quiet by default.
-- Created the private cstate/support-integrations bridge for read-only Crisp/Chatwoot panels, signed Intercom Canvas responses and a Zendesk remote-app recipe. It reads public status JSON without MonitorBot credentials; provider workspace installation is separate.
+- Created a private support bridge for read-only Crisp/Chatwoot panels, signed Intercom Canvas responses and a Zendesk remote-app recipe. It reads public status JSON without MonitorBot credentials; provider workspace installation is separate.
 - Added a source-backed integration matrix covering every requested service. External metrics collectors, inbound mail, Slack incident-editing commands, X posting and some native vendor connectors remain unimplemented and are identified explicitly.
 
 ## v7-r1 — prerelease (2026-10-17)

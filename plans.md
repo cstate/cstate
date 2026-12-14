@@ -60,7 +60,7 @@ Acceptance flow: initialize MonitorBot in a temporary directory, preview/apply e
 Decisions/evidence:
 - 2026-10-29: MonitorBot full suite 41/41 passes after new probes/imports/on-call/dashboard/setup/component tests; later integration changes require another full run. Real loopback protocols and initialized daemon run locally. Notification providers use injected contracts, never real recipients.
 - Floating widget passed 13 in-browser lifecycle/rendering assertions plus Node fixture tests. Desktop/mobile widget, import and on-call screenshots are under /tmp/cstate-expansion-20261029/.
-- Private cstate/support-integrations repository created with Private badge verified. Bridge HTTP/signature tests pass; support panel desktop/mobile screenshots inspected. Provider app installation remains operator setup.
+- Private support bridge repository created with Private badge verified. Bridge HTTP/signature tests pass; support panel desktop/mobile screenshots inspected. Provider app installation remains operator setup.
 - Integration research is in monitorbot/docs/integrations-v7.md, covering every requested name. Native Alertmanager/Grafana/PagerDuty/Google Cloud/templated Datadog/generic receivers are tested; other vendors are recipes or explicit gaps. External metrics collectors and inbound mail were investigated, not implemented, matching the user's investigation request.
 - Setup CLI was exercised through a real initialized daemon; a 1-second check runs despite a 30-second default. Windows task XML validates against Microsoft's official XSD. Homebrew formula syntax passes; platform service registration and a remote brew install are unverified. Node 20/22 full suites passed before final scheduling/notification refinements and are repeated below.
 - Private support bridge main ac0243b is pushed; GitHub Node 20/22 checks both passed, Private badge and source read back through the in-app browser. No marketplace app was created.
@@ -134,10 +134,10 @@ This is the execution source of truth. Update checkboxes and the decision log on
 
 ## Repositories and ownership
 
-- Theme, Decap contract, canonical fixture, release docs: `/Users/mantas/Git/uncwo/cstate`
-- CLI record authoring compatibility: `/Users/mantas/Git/uncwo/cstate-extra/cstate-cli`
-- MonitorBot publishing/runtime reliability: `/Users/mantas/Git/uncwo/cstate-extra/monitorbot`
-- HTML embed record consumption: `/Users/mantas/Git/uncwo/cstate-extra/html-embed`
+- Theme, Decap contract, canonical fixture, release docs: `.`
+- CLI record authoring compatibility: `../cstate-extra/cstate-cli`
+- MonitorBot publishing/runtime reliability: `../cstate-extra/monitorbot`
+- HTML embed record consumption: `../cstate-extra/html-embed`
 
 All four worktrees were dirty at task start. Existing changes are user/concurrent work and must be preserved.
 

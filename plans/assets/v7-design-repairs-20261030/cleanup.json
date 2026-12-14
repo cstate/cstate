@@ -7,7 +7,7 @@
   {
     "port": 8209,
     "pid": 66402,
-    "command": "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -m http.server 8209 --bind 127.0.0.1 --directory /Users/mantas/Git/uncwo/cstate-extra/html-embed"
+    "command": "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -m http.server 8209 --bind 127.0.0.1 --directory ../cstate-extra/html-embed"
   },
   {
     "port": 8212,
@@ -17,11 +17,11 @@
   {
     "port": 8210,
     "pid": 67439,
-    "command": "node ../cstate-extra/support-integrations/server.mjs"
+    "command": "node server.mjs (private support bridge)"
   },
   {
     "port": 4327,
     "pid": 55675,
-    "command": "/Users/mantas/.hermes/node/bin/node /Users/mantas/Git/uncwo/cstate-web/node_modules/astro/bin/astro.mjs dev --port 4327 --host 127.0.0.1 --json"
+    "command": "~/.hermes/node/bin/node ../cstate-web/node_modules/astro/bin/astro.mjs dev --port 4327 --host 127.0.0.1 --json"
   }
 ]

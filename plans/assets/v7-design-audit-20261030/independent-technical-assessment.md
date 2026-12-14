@@ -26,7 +26,7 @@ Audit health: **12/20 — Acceptable**. Verified issues: **10** (P1:4, P2:6; no 
 
 **Category:** Implementation Integrity · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/index/summary.html:27`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:26`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html:102`
+**Locations:** `layouts/partials/skins/modern/index/summary.html:27`, `layouts/partials/index/summary.html:26`, `layouts/partials/js.html:102`
 
 The most prominent freshness signal is unrelated to publication or observation time. The element has no data-date. Every five seconds, updateRelativeTimes takes its no-date branch and writes just now again. An old static page therefore appears freshly checked indefinitely. This weakens the central purpose of a status page.
 
@@ -40,7 +40,7 @@ The most prominent freshness signal is unrelated to publication or observation t
 
 **Category:** Accessibility · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html:31`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html:47`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:73`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:382`
+**Locations:** `layouts/partials/index/components.html:31`, `layouts/partials/js.html:47`, `layouts/partials/index/summary.html:73`, `layouts/partials/index/summary.html:382`
 
 North Coast starts collapsed and its only disclosure control is a DIV with onclick, tabIndex -1, no role and no expanded state. Its hidden components cannot be reached by keyboard. In the classic Subscribe menu API is a click-only LI, exposed as text. The classic button is announced Open dropdown rather than its visible Subscribe label.
 
@@ -56,7 +56,7 @@ North Coast starts collapsed and its only disclosure control is a DIV with oncli
 
 **Category:** Theming / Accessibility · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:2765`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:1864`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:1191`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:3483`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/dark.css.html:1`
+**Locations:** `layouts/partials/meta.html:2765`, `layouts/partials/meta.html:1864`, `layouts/partials/meta.html:1191`, `layouts/partials/meta.html:3483`, `layouts/partials/skins/modern/dark.css.html:1`
 
 Settled dark-mode computed styles show incident history title #111827 on #1f2937 at 1.21:1, Incidents/Records links #f9fafb on white at 1.05:1, uptime percentages #475467 on #1f2937 at 1.91:1, and dates #657083 on #1f2937 at 2.93:1. The incident row disappears among correctly themed operational records. These measurements were repeated after a screenshot flushed the media-query change; the first transitional style sample was discarded.
 
@@ -72,7 +72,7 @@ Settled dark-mode computed styles show incident history title #111827 on #1f2937
 
 **Category:** Accessibility · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:2037`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:2548`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:4308`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:97`
+**Locations:** `layouts/partials/meta.html:2037`, `layouts/partials/meta.html:2548`, `layouts/partials/meta.html:4308`, `layouts/partials/index/summary.html:97`
 
 Measured examples: footer utilities #7b8798 on white 3.65:1; history filter count and component tags #64748b on #e8eef5 4.07:1; Down label #e60000 on #e8eef5 4.12:1. Classic Subscribe is white on #eb3333 at 4.16:1. All are normal small text and need 4.5:1. In dark mode the Down label falls to 2.70:1.
 
@@ -88,7 +88,7 @@ Measured examples: footer utilities #7b8798 on white 3.65:1; history filter coun
 
 **Category:** Responsive Design · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/style.css:5`, `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/app.mjs:25`
+**Locations:** `../cstate-extra/monitorbot/dashboard/style.css:5`, `../cstate-extra/monitorbot/dashboard/app.mjs:25`
 
 At 390 CSS px, the monitor-list has 358px available but a 494.52px table. A realistic longer name leaves the State column clipped to Pa and hides Enable/Run to the right. The full page itself does not overflow; the table wrapper does. A workaround exists by scrolling, but status scanning becomes slower during an incident.
 
@@ -102,7 +102,7 @@ At 390 CSS px, the monitor-list has 358px available but a 494.52px table. A real
 
 **Category:** Implementation Integrity / Information Design · **Proof:** Sparse rendering observed; irregular-time geometry and single-point behavior verified in source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:79`, `/Users/mantas/Git/uncwo/cstate-extra/html-embed/widget-demo.mjs:6`
+**Locations:** `../cstate-extra/html-embed/cstate-widget.mjs:79`, `../cstate-extra/html-embed/widget-demo.mjs:6`
 
 The supplied five-point demo [40,48,null,35,42] renders M0,15.5 L40,2 M120,24 L160,12.2: two diagonal marks. A null correctly breaks the line, but there are no visible observations, time context or bounded scale. A single observation generates only an M command and becomes invisible. X is i/(points.length-1), so irregular observation timestamps are shown evenly spaced. The graph is aria-hidden and has no trend equivalent beyond the current 42 ms value.
 
@@ -116,7 +116,7 @@ The supplied five-point demo [40,48,null,35,42] renders M0,15.5 L40,2 M120,24 L1
 
 **Category:** Accessibility / Interaction · **Proof:** Observed using the existing public data setter and identical current payload
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:37`, `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:64`
+**Locations:** `../cstate-extra/html-embed/cstate-widget.mjs:37`, `../cstate-extra/html-embed/cstate-widget.mjs:64`
 
 A normal refresh rebuilds the entire live region with replaceChildren. With View updates focused, rendering the exact same current payload moved focus from the shadow-root anchor to BODY. Production repeats this path on its default 60-second poll; unchanged notices also rebuild the polite live region.
 
@@ -130,7 +130,7 @@ A normal refresh rebuilds the entire live region with replaceChildren. With View
 
 **Category:** Implementation Integrity / Error States · **Proof:** Source-only; no network-failure simulation performed
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:27`, `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:39`, `/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs:49`
+**Locations:** `../cstate-extra/html-embed/cstate-widget.mjs:27`, `../cstate-extra/html-embed/cstate-widget.mjs:39`, `../cstate-extra/html-embed/cstate-widget.mjs:49`
 
 After a successful payload, fetch failure dispatches cstate:error but does not alter the rendered notice or mark it stale. Timeout aborts do not dispatch that event. On first-load failure the component remains hidden. Hosts with no custom event integration receive no visible unavailable/freshness signal. This is a common network failure path, not a theoretical concurrency edge.
 
@@ -144,7 +144,7 @@ After a successful payload, fetch failure dispatches cstate:error but does not a
 
 **Category:** Accessibility / Efficiency · **Proof:** Observed + source
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html:303`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html:552`
+**Locations:** `layouts/partials/index/components.html:303`, `layouts/partials/index/components.html:552`
 
 Each day is a focusable link to the same component page. The fixture has two 60-day histograms, so a keyboard user traverses 120 links to reach upstreams, metrics and history. Desktop bars are about 8.7px wide with 4px gaps, smaller on mobile. This is an efficiency problem even though each link has a useful accessible date/status label.
 
@@ -160,7 +160,7 @@ Each day is a focusable link to the same component page. The fixture has two 60-
 
 **Category:** Theming · **Proof:** Source-only integration defect; forced-light page itself observed, modules absent there
 
-**Locations:** `/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html:40`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html:14`, `/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html:4100`
+**Locations:** `layouts/partials/metrics/list.html:40`, `layouts/partials/upstreams/list.html:14`, `layouts/partials/meta.html:4100`
 
 The main theme wraps dark rules in not disableDarkMode. These two new inline modules have unconditional prefers-color-scheme:dark rules, which select #eef3fa text even when the surrounding site is intentionally kept light. The supplied forced-light fixture currently has neither module, so the exact combined appearance could not be observed.
 

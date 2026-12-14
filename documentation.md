@@ -32,11 +32,11 @@ P11 source, API/config documentation and local daemon acceptance are implemented
 
 The current local v7 work adds provider imports, new probes, heartbeats, on-call, delivery integrations, cross-platform setup and a floating embed. It is not included in the published v7-r1 release. Previous dated evidence below describes that earlier snapshot.
 
-Start MonitorBot from `/Users/mantas/Git/uncwo/cstate-extra/monitorbot` with `npm ci`, `node bin/monitorbot.mjs init /private/path/my-monitorbot`, then `node bin/monitorbot.mjs start --directory /private/path/my-monitorbot`. Open `http://localhost:8081/dashboard`; the generated token stays in its private `.env`. Initial setup has no example checks and uses dry-run mode. [The monitoring guide](../cstate-extra/monitorbot/docs/monitoring-v7.md) covers curl, imports, on-call and platform setup. [The integration matrix](../cstate-extra/monitorbot/docs/integrations-v7.md) distinguishes working adapters from recipes and missing collectors.
+Start MonitorBot from `../cstate-extra/monitorbot` with `npm ci`, `node bin/monitorbot.mjs init /private/path/my-monitorbot`, then `node bin/monitorbot.mjs start --directory /private/path/my-monitorbot`. Open `http://localhost:8081/dashboard`; the generated token stays in its private `.env`. Initial setup has no example checks and uses dry-run mode. [The monitoring guide](../cstate-extra/monitorbot/docs/monitoring-v7.md) covers curl, imports, on-call and platform setup. [The integration matrix](../cstate-extra/monitorbot/docs/integrations-v7.md) distinguishes working adapters from recipes and missing collectors.
 
 For generated components, set `params.monitorBotComponents: true` in the Hugo site. MonitorBot publishes only `data/monitorbot/components.json` through the configured destination. Explicit configured systems take precedence. An imported component gains its archive link/histogram when Hugo has an affected archive; syncing inventory does not create incident history or change operational status by itself.
 
-The new floating widget/configurator is in `../cstate-extra/html-embed/widget.html`; existing dialog/dot embeds remain available. The support bridge is in the private [cstate/support-integrations](https://github.com/cstate/support-integrations) repository, commit `ac0243bc4665b88da8e80e8e64501908ff3ac8bc`; its Node 20/22 GitHub checks pass. It reads the public JSON feed and has no MonitorBot write token.
+The new floating widget/configurator is in `../cstate-extra/html-embed/widget.html`; existing dialog/dot embeds remain available. The support bridge is in a separate private repository; its Node 20/22 GitHub checks pass. It reads the public JSON feed and has no MonitorBot write token.
 
 Local evidence is retained in `/tmp/cstate-expansion-20261029/`: real HTTP/TCP/UDP/DNS/ping checks, initialized daemon and per-monitor scheduling, seven importer fixtures and six provider API pagination contracts, on-call/retry/alert lifecycle, component-to-Hugo round trip, widget browser acceptance and desktop/mobile screenshots. Notification request formats are mocked; no real email, push or phone call was sent. The Windows task validates against Microsoft's XSD, but native registration and Homebrew installation have not been exercised. Docker remained unavailable after its start command failed to bring up the daemon. The Docker COPY graph was reproduced and all startup imports loaded, but no new container image/runtime proof is claimed.
 
@@ -135,9 +135,9 @@ CSTATE_ADMIN_TEST_MODULES="$admin_tools" node scripts/verify-admin-records.mjs
 Run the package-defined tests from each sibling repository root. Each v7 compatibility verifier reads `cstate/test/fixtures/v7-index.json` by default and may be pointed elsewhere with `CSTATE_V7_FIXTURE`.
 
 ```bash
-cd /Users/mantas/Git/uncwo/cstate-extra/cstate-cli && npm test
-cd /Users/mantas/Git/uncwo/cstate-extra/monitorbot && npm test
-cd /Users/mantas/Git/uncwo/cstate-extra/html-embed && npm test
+(cd ../cstate-extra/cstate-cli && npm test)
+(cd ../cstate-extra/monitorbot && npm test)
+(cd ../cstate-extra/html-embed && npm test)
 ```
 
 Run `npm ci --ignore-scripts` before the CLI and MonitorBot suites. Their CI matrices use Node 20 and 22. The CLI's `CSTATE_REQUIRE_HUGO=1 npm test` gate requires the real Hugo round trip rather than skipping it when Hugo is absent. The embed also runs `npm run test:browser` with the same `CSTATE_PLAYWRIGHT_MODULE` setting to check hostile record text at desktop/mobile widths.

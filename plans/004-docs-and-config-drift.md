@@ -8,11 +8,11 @@ Several docs now disagree with the current code. These are small individually, b
 
 Evidence:
 
-- `/Users/mantas/Git/uncwo/cstate/PRD-public.md:257` says there is no visible automated test suite in the repo, but `/Users/mantas/Git/uncwo/cstate/.github/workflows/release-checks.yml:1` now defines release checks.
-- `/Users/mantas/Git/uncwo/cstate/PRD-public.md:416` and `:417` still frame smoke tests as future requirements, but the branch now has a Hugo build and record verifier.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/README.md:216` says the default interval is 60 seconds, while `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/config/config.js:20` defaults to 5 seconds.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/config/config-full.js:6` sets `10 * 1000` but comments `60 seconds`.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/README.md:237` tells GitLab pipeline users to set `runningMode`, but `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/config/config.js:19` and `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/index.js:45` use `runningMethod`.
+- `PRD-public.md:257` says there is no visible automated test suite in the repo, but `.github/workflows/release-checks.yml:1` now defines release checks.
+- `PRD-public.md:416` and `:417` still frame smoke tests as future requirements, but the branch now has a Hugo build and record verifier.
+- `../cstate-extra/monitorbot/README.md:216` says the default interval is 60 seconds, while `../cstate-extra/monitorbot/config/config.js:20` defaults to 5 seconds.
+- `../cstate-extra/monitorbot/config/config-full.js:6` sets `10 * 1000` but comments `60 seconds`.
+- `../cstate-extra/monitorbot/README.md:237` tells GitLab pipeline users to set `runningMode`, but `../cstate-extra/monitorbot/config/config.js:19` and `../cstate-extra/monitorbot/index.js:45` use `runningMethod`.
 
 ## Proposed implementation
 

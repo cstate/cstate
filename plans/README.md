@@ -31,8 +31,8 @@ xmllint --noout /tmp/cstate-v7-build/index.xml /tmp/cstate-v7-build/index.atom /
 ```
 
 ```bash
-cd /Users/mantas/Git/uncwo/cstate-extra/html-embed && npm test
-cd /Users/mantas/Git/uncwo/cstate-extra/monitorbot && npm test
+(cd ../cstate-extra/html-embed && npm test)
+(cd ../cstate-extra/monitorbot && npm test)
 ```
 
 All three sibling repository tests were run after implementation. cstate-cli, MonitorBot, and html-embed consume the canonical `test/fixtures/v7-index.json` payload and pass from their repository roots; their CI workflows check out the same contract fixture.

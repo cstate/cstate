@@ -4,12 +4,11 @@
   "method": "Independent technical/detector assessment; no Assessment A or parent findings read",
   "scope": {
     "source_roots": [
-      "/Users/mantas/Git/uncwo/cstate/layouts",
-      "/Users/mantas/Git/uncwo/cstate/static",
-      "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard",
-      "/Users/mantas/Git/uncwo/cstate-extra/html-embed",
-      "/Users/mantas/Git/uncwo/cstate-extra/support-integrations/public",
-      "/Users/mantas/Git/uncwo/cstate-web/src"
+      "layouts",
+      "static",
+      "../cstate-extra/monitorbot/dashboard",
+      "../cstate-extra/html-embed",
+      "../cstate-web/src"
     ],
     "browser_surfaces": [
       "http://127.0.0.1:4327/tools/widget.html",
@@ -46,15 +45,15 @@
       "category": "Implementation Integrity",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/index/summary.html",
+          "file": "layouts/partials/skins/modern/index/summary.html",
           "line": 27
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "file": "layouts/partials/index/summary.html",
           "line": 26
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html",
+          "file": "layouts/partials/js.html",
           "line": 102
         }
       ],
@@ -76,19 +75,19 @@
       "category": "Accessibility",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "file": "layouts/partials/index/components.html",
           "line": 31
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/js.html",
+          "file": "layouts/partials/js.html",
           "line": 47
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "file": "layouts/partials/index/summary.html",
           "line": 73
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "file": "layouts/partials/index/summary.html",
           "line": 382
         }
       ],
@@ -110,23 +109,23 @@
       "category": "Theming / Accessibility",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 2765
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 1864
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 1191
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 3483
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/skins/modern/dark.css.html",
+          "file": "layouts/partials/skins/modern/dark.css.html",
           "line": 1
         }
       ],
@@ -147,19 +146,19 @@
       "category": "Accessibility",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 2037
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 2548
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 4308
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html",
+          "file": "layouts/partials/index/summary.html",
           "line": 97
         }
       ],
@@ -182,11 +181,11 @@
       "category": "Responsive Design",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/style.css",
+          "file": "../cstate-extra/monitorbot/dashboard/style.css",
           "line": 5
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/monitorbot/dashboard/app.mjs",
+          "file": "../cstate-extra/monitorbot/dashboard/app.mjs",
           "line": 25
         }
       ],
@@ -207,11 +206,11 @@
       "category": "Implementation Integrity / Information Design",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 79
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/widget-demo.mjs",
+          "file": "../cstate-extra/html-embed/widget-demo.mjs",
           "line": 6
         }
       ],
@@ -233,11 +232,11 @@
       "category": "Accessibility / Interaction",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 37
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 64
         }
       ],
@@ -257,15 +256,15 @@
       "category": "Implementation Integrity / Error States",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 27
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 39
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate-extra/html-embed/cstate-widget.mjs",
+          "file": "../cstate-extra/html-embed/cstate-widget.mjs",
           "line": 49
         }
       ],
@@ -285,11 +284,11 @@
       "category": "Accessibility / Efficiency",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "file": "layouts/partials/index/components.html",
           "line": 303
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/components.html",
+          "file": "layouts/partials/index/components.html",
           "line": 552
         }
       ],
@@ -310,15 +309,15 @@
       "category": "Theming",
       "locations": [
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html",
+          "file": "layouts/partials/metrics/list.html",
           "line": 40
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html",
+          "file": "layouts/partials/upstreams/list.html",
           "line": 14
         },
         {
-          "file": "/Users/mantas/Git/uncwo/cstate/layouts/partials/meta.html",
+          "file": "layouts/partials/meta.html",
           "line": 4100
         }
       ],
@@ -340,9 +339,9 @@
       "low-contrast": {
         "count": 16,
         "locations": [
-          "/Users/mantas/Git/uncwo/cstate/layouts/partials/index/summary.html:0",
-          "/Users/mantas/Git/uncwo/cstate/layouts/partials/metrics/list.html:0",
-          "/Users/mantas/Git/uncwo/cstate/layouts/partials/upstreams/list.html:0"
+          "layouts/partials/index/summary.html:0",
+          "layouts/partials/metrics/list.html:0",
+          "layouts/partials/upstreams/list.html:0"
         ],
         "examples": [
           "1.0:1 (need 4.5:1) \u2014 text #ffffff on #ffffff",
@@ -353,94 +352,94 @@
       "design-system-font-size": {
         "count": 189,
         "locations": [
-          "/Users/mantas/Git/uncwo/cstate-web/src/pages/monitor.astro:14",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:2",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:1",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:10",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:11",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:13",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:14",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:15",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:16",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:18",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:6",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:9",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:12",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:19",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/footer.css:20",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:1",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:10",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:11",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:12",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:2",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:6",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:7",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:8",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:9",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:10",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:101",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:102",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:106",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:107",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:11",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:110",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:111",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:112",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:114",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:13",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:24",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:25",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:26",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:38",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:40",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:44",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:46",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:48",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:50",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:51",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:54",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:57",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:58",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:67",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:69",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:7",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:71",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:73",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:74",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:75",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:78",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:82",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:9",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:90",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:94",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:95",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:98",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:99",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:14",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:2",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:26",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:28",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:7",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:8",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+          "../cstate-web/src/pages/monitor.astro:14",
+          "../cstate-web/src/styles/brand.css:1",
+          "../cstate-web/src/styles/brand.css:2",
+          "../cstate-web/src/styles/brand.css:3",
+          "../cstate-web/src/styles/downloads.css:1",
+          "../cstate-web/src/styles/downloads.css:10",
+          "../cstate-web/src/styles/downloads.css:11",
+          "../cstate-web/src/styles/downloads.css:12",
+          "../cstate-web/src/styles/downloads.css:13",
+          "../cstate-web/src/styles/downloads.css:14",
+          "../cstate-web/src/styles/downloads.css:15",
+          "../cstate-web/src/styles/downloads.css:16",
+          "../cstate-web/src/styles/downloads.css:18",
+          "../cstate-web/src/styles/downloads.css:3",
+          "../cstate-web/src/styles/downloads.css:6",
+          "../cstate-web/src/styles/downloads.css:9",
+          "../cstate-web/src/styles/footer.css:12",
+          "../cstate-web/src/styles/footer.css:19",
+          "../cstate-web/src/styles/footer.css:20",
+          "../cstate-web/src/styles/global.css:5",
+          "../cstate-web/src/styles/pages.css:1",
+          "../cstate-web/src/styles/pages.css:10",
+          "../cstate-web/src/styles/pages.css:11",
+          "../cstate-web/src/styles/pages.css:12",
+          "../cstate-web/src/styles/pages.css:2",
+          "../cstate-web/src/styles/pages.css:3",
+          "../cstate-web/src/styles/pages.css:4",
+          "../cstate-web/src/styles/pages.css:5",
+          "../cstate-web/src/styles/pages.css:6",
+          "../cstate-web/src/styles/pages.css:7",
+          "../cstate-web/src/styles/pages.css:8",
+          "../cstate-web/src/styles/pages.css:9",
+          "../cstate-web/src/styles/pricing.css:10",
+          "../cstate-web/src/styles/pricing.css:101",
+          "../cstate-web/src/styles/pricing.css:102",
+          "../cstate-web/src/styles/pricing.css:106",
+          "../cstate-web/src/styles/pricing.css:107",
+          "../cstate-web/src/styles/pricing.css:11",
+          "../cstate-web/src/styles/pricing.css:110",
+          "../cstate-web/src/styles/pricing.css:111",
+          "../cstate-web/src/styles/pricing.css:112",
+          "../cstate-web/src/styles/pricing.css:114",
+          "../cstate-web/src/styles/pricing.css:13",
+          "../cstate-web/src/styles/pricing.css:23",
+          "../cstate-web/src/styles/pricing.css:24",
+          "../cstate-web/src/styles/pricing.css:25",
+          "../cstate-web/src/styles/pricing.css:26",
+          "../cstate-web/src/styles/pricing.css:29",
+          "../cstate-web/src/styles/pricing.css:34",
+          "../cstate-web/src/styles/pricing.css:36",
+          "../cstate-web/src/styles/pricing.css:38",
+          "../cstate-web/src/styles/pricing.css:4",
+          "../cstate-web/src/styles/pricing.css:40",
+          "../cstate-web/src/styles/pricing.css:44",
+          "../cstate-web/src/styles/pricing.css:46",
+          "../cstate-web/src/styles/pricing.css:48",
+          "../cstate-web/src/styles/pricing.css:50",
+          "../cstate-web/src/styles/pricing.css:51",
+          "../cstate-web/src/styles/pricing.css:54",
+          "../cstate-web/src/styles/pricing.css:57",
+          "../cstate-web/src/styles/pricing.css:58",
+          "../cstate-web/src/styles/pricing.css:67",
+          "../cstate-web/src/styles/pricing.css:69",
+          "../cstate-web/src/styles/pricing.css:7",
+          "../cstate-web/src/styles/pricing.css:71",
+          "../cstate-web/src/styles/pricing.css:73",
+          "../cstate-web/src/styles/pricing.css:74",
+          "../cstate-web/src/styles/pricing.css:75",
+          "../cstate-web/src/styles/pricing.css:78",
+          "../cstate-web/src/styles/pricing.css:82",
+          "../cstate-web/src/styles/pricing.css:9",
+          "../cstate-web/src/styles/pricing.css:90",
+          "../cstate-web/src/styles/pricing.css:94",
+          "../cstate-web/src/styles/pricing.css:95",
+          "../cstate-web/src/styles/pricing.css:98",
+          "../cstate-web/src/styles/pricing.css:99",
+          "../cstate-web/src/styles/site.css:10",
+          "../cstate-web/src/styles/site.css:14",
+          "../cstate-web/src/styles/site.css:2",
+          "../cstate-web/src/styles/site.css:26",
+          "../cstate-web/src/styles/site.css:28",
+          "../cstate-web/src/styles/site.css:3",
+          "../cstate-web/src/styles/site.css:4",
+          "../cstate-web/src/styles/site.css:5",
+          "../cstate-web/src/styles/site.css:6",
+          "../cstate-web/src/styles/site.css:7",
+          "../cstate-web/src/styles/site.css:8",
+          "../cstate-web/src/styles/site.css:9"
         ],
         "examples": [
           "font-size: 28px is off the DESIGN.md type ramp",
@@ -451,23 +450,23 @@
       "design-system-radius": {
         "count": 33,
         "locations": [
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:1",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/brand.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/downloads.css:12",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:2",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:23",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:29",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:36",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:10",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:6",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:9"
+          "../cstate-web/src/styles/brand.css:1",
+          "../cstate-web/src/styles/brand.css:3",
+          "../cstate-web/src/styles/downloads.css:12",
+          "../cstate-web/src/styles/global.css:5",
+          "../cstate-web/src/styles/pages.css:4",
+          "../cstate-web/src/styles/phone.css:2",
+          "../cstate-web/src/styles/phone.css:3",
+          "../cstate-web/src/styles/phone.css:4",
+          "../cstate-web/src/styles/pricing.css:23",
+          "../cstate-web/src/styles/pricing.css:29",
+          "../cstate-web/src/styles/pricing.css:36",
+          "../cstate-web/src/styles/site.css:10",
+          "../cstate-web/src/styles/site.css:27",
+          "../cstate-web/src/styles/site.css:4",
+          "../cstate-web/src/styles/site.css:5",
+          "../cstate-web/src/styles/site.css:6",
+          "../cstate-web/src/styles/site.css:9"
         ],
         "examples": [
           "border-radius: 6px is outside the DESIGN.md rounded scale",
@@ -478,21 +477,21 @@
       "design-system-color": {
         "count": 79,
         "locations": [
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:2",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/button.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/global.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pages.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:5",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:34",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/pricing.css:35",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:24",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:27",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:3",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:4",
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/site.css:5"
+          "../cstate-web/src/styles/button.css:2",
+          "../cstate-web/src/styles/button.css:5",
+          "../cstate-web/src/styles/global.css:5",
+          "../cstate-web/src/styles/pages.css:4",
+          "../cstate-web/src/styles/pages.css:5",
+          "../cstate-web/src/styles/phone.css:3",
+          "../cstate-web/src/styles/phone.css:4",
+          "../cstate-web/src/styles/phone.css:5",
+          "../cstate-web/src/styles/pricing.css:34",
+          "../cstate-web/src/styles/pricing.css:35",
+          "../cstate-web/src/styles/site.css:24",
+          "../cstate-web/src/styles/site.css:27",
+          "../cstate-web/src/styles/site.css:3",
+          "../cstate-web/src/styles/site.css:4",
+          "../cstate-web/src/styles/site.css:5"
         ],
         "examples": [
           "Undocumented color #343a35 is outside DESIGN.md colors",
@@ -503,7 +502,7 @@
       "design-system-font": {
         "count": 1,
         "locations": [
-          "/Users/mantas/Git/uncwo/cstate-web/src/styles/phone.css:4"
+          "../cstate-web/src/styles/phone.css:4"
         ],
         "examples": [
           "font-family: Georgia is not declared in DESIGN.md typography"

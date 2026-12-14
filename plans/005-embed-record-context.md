@@ -8,9 +8,9 @@ html-embed is compatible with v7, but it consumes only a thin slice of the new m
 
 Evidence:
 
-- `/Users/mantas/Git/uncwo/cstate-extra/html-embed/dialog.js:21` through `:29` filters active records.
-- `/Users/mantas/Git/uncwo/cstate-extra/html-embed/dialog.js:31` through `:41` only switches between generic alert descriptions.
-- `/Users/mantas/Git/uncwo/cstate-extra/html-embed/scripts/verify-v7-api.mjs:5` through `:16` defines its own narrow v7 payload rather than using a generated cState fixture.
+- `../cstate-extra/html-embed/dialog.js:21` through `:29` filters active records.
+- `../cstate-extra/html-embed/dialog.js:31` through `:41` only switches between generic alert descriptions.
+- `../cstate-extra/html-embed/scripts/verify-v7-api.mjs:5` through `:16` defines its own narrow v7 payload rather than using a generated cState fixture.
 
 This is acceptable for basic compatibility, but it leaves the new v7 product value underused. Experiments can now be a precise non-outage notice; embeds still mostly say "status changed."
 

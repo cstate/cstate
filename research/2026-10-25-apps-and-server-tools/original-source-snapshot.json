@@ -1,5 +1,5 @@
 {
-  "source": "/Users/mantas/Git/uncwo/macos-sleep-switch",
+  "source": "../macos-sleep-switch",
   "head": "b7980a4cb12487394def28599760bf2a6cca841f",
   "status": " M COMPANION_APP_STORE.md\n M Companion/Info.plist\n M SleepSwitch.xcodeproj/project.pbxproj\n M Sources/Shared/CompanionWidgetShared.swift\n M Sources/SleepSwitch/CompanionProtocol.swift\n M Sources/SleepSwitchCompanion/CompanionApp.swift\n M Sources/SleepSwitchCompanion/CompanionDashboard.swift\n M Sources/SleepSwitchCompanionWidgets/SleepSwitchCompanionWidgets.swift\n M Tests/CompanionProtocolTests.swift\n?? .impeccable/\n?? COMPANION_ASO.md\n?? Companion/Screenshots/\n?? MARKETING_CHECKLIST.md\n?? MARKETING_PLAN.md\n?? MARKETING_PLATFORM_NOTES.md\n?? Sources/Shared/CompanionWidgetView.swift\n",
   "files": {

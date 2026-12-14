@@ -10,7 +10,9 @@ const manifest={channel:'local-development',createdAt:new Date().toISOString(),p
 const sourcePaths=['archetypes','data','assets','exampleSite','i18n','images','layouts','static','test/fixtures','plans/006-v7-local-completion.md','plans/006-v7-local-results.md','scripts','theme.toml','README.md','documentation.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','LICENSE.md','LICENSE','changelog.md','v7-compatibility.json','Dockerfile','docker','container','.dockerignore'].filter(p=>fs.existsSync(path.join(root,p)));
 run('tar',['--exclude=node_modules','--exclude=public','--exclude=resources','--exclude=.hugo_build.lock','-czf',path.join(output,'cstate-v7-source.tar.gz'),...sourcePaths],root);
 manifest.artifacts.push({name:'cstate-v7-source.tar.gz',project:'theme',source:provenance(root),description:'Current reviewed source; excludes user research, local secrets and generated output.'});
-for(const project of ['monitorbot','cstate-cli','html-embed','support-integrations']){
+// CSTATE_EXTRA_PROJECTS adds further companion directories, comma-separated.
+const extra=(process.env.CSTATE_EXTRA_PROJECTS||'').split(',').map(v=>v.trim()).filter(Boolean);
+for(const project of ['monitorbot','cstate-cli','html-embed',...extra]){
  const directory=path.resolve(root,'../cstate-extra',project);if(!fs.existsSync(path.join(directory,'package.json')))throw Error('Missing companion '+project);
  const [packed]=JSON.parse(run(process.platform==='win32'?'npm.cmd':'npm',['pack','--json','--ignore-scripts','--pack-destination',output],directory));
  const files=packed.files.map(f=>f.path);if(files.some(p=>/(^|\/)(?:\.env|api-state\.json|incident_state\.json|node_modules|\.monitorbot)(?:\/|$)/.test(p)))throw Error('Unexpected private/runtime path in '+project);

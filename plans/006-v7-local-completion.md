@@ -28,7 +28,7 @@ The following already exists and should be extended rather than rebuilt:
 | `cstate-extra/monitorbot` | Eight probe types; seven monitor importers; write API; publication providers; persistent state/outbox; heartbeats; basic on-call; dashboard; setup CLI | `api/`, `monitoring/`, `monitors/`, `imports/`, `integrations/`, `response/`, `dashboard/`, `setup/`, `bin/monitorbot.mjs` |
 | `cstate-extra/html-embed` | Floating card/compact/badge, configuration preview, lifecycle tests | `cstate-widget.mjs`, `widget-demo.mjs`, `widget.html`, `test/` |
 | `cstate-extra/cstate-cli` | Headless JSON authoring, record templates, local Hugo commands | `lib/commands/`, `lib/recordTypes.js`, `lib/templates/`, `test/` |
-| `cstate-extra/support-integrations` | Private Intercom Canvas and Crisp/Chatwoot/Zendesk bridge | Existing bridge entry point, provider examples, README, HTTP tests |
+| Private support bridge repository | Private Intercom Canvas and Crisp/Chatwoot/Zendesk bridge | Existing bridge entry point, provider examples, README, HTTP tests |
 | `cstate-ios` and `cstate-macos` | Existing independent apps, AI-session/operator workflows, widgets, private-iCloud transport | Existing `Sources/CState*/` and tests; add a separate MonitorBot connection module |
 | `cstate-web` | Product pages, download/setup pages, interactive concepts, pricing source | `src/pages/monitor.astro`, `src/pages/download/`, `src/pages/embeddings.astro`, existing shared components |
 
@@ -133,7 +133,7 @@ P4 verification (2026-10-30): MonitorBot 68/68 passes, with spring/fall timezone
 
 ## P5 — Turn useful integration recipes into source
 
-Files: MonitorBot `integrations/alerts.js`, new provider parsers and mail/Slack modules, `response/delivery.js`, integration fixtures/docs; provider examples in `support-integrations`.
+Files: MonitorBot `integrations/alerts.js`, new provider parsers and mail/Slack modules, `response/delivery.js`, integration fixtures/docs; provider examples in the private support bridge.
 
 - [x] Prioritize documented raw-event adapters for Updown, HetrixTools, Better Stack, UptimeRobot, Checkly, New Relic, Pingdom, Site24x7, StatusCake, Dynatrace and Jira. For each, record the official sample, stable outage-cycle identifier, recovery mapping, authentication method and fixture version before marking it supported.
 - [x] Retain existing Alertmanager/Grafana/PagerDuty/Google Cloud/Datadog receivers. Add missing documented event cases only when they map cleanly to existing incident semantics.

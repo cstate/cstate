@@ -4,10 +4,10 @@ Checked 25 October 2026. Skills were read and their analytical methods applied. 
 
 ## Existing skills applied
 
-- Research (`/Users/mantas/.agents/skills/research/SKILL.md`): parallel primary-source investigations saved as separate cited reports. Parent retains synthesis and critical review.
-- Find Skills (`/Users/mantas/.agents/skills/find-skills/SKILL.md`): ran `npx --yes skills find` for competitor analysis, business planning and customer discovery; selected specialist methods below.
-- Brainstorming Research Ideas (`/Users/mantas/.codex/skills/brainstorming-research-ideas/SKILL.md`): problem-first framing, composition/decomposition, simplicity test and disconfirming alternatives. This is business ideation, not scientific novelty or a publishable-research claim.
-- Long Horizon Codex (`/Users/mantas/.codex/skills/long-horizon-codex/SKILL.md`): isolated mission/plan/execution/runbook documents in this research directory, preserving the existing root implementation documents.
+- Research (`~/.agents/skills/research/SKILL.md`): parallel primary-source investigations saved as separate cited reports. Parent retains synthesis and critical review.
+- Find Skills (`~/.agents/skills/find-skills/SKILL.md`): ran `npx --yes skills find` for competitor analysis, business planning and customer discovery; selected specialist methods below.
+- Brainstorming Research Ideas (`~/.codex/skills/brainstorming-research-ideas/SKILL.md`): problem-first framing, composition/decomposition, simplicity test and disconfirming alternatives. This is business ideation, not scientific novelty or a publishable-research claim.
+- Long Horizon Codex (`~/.codex/skills/long-horizon-codex/SKILL.md`): isolated mission/plan/execution/runbook documents in this research directory, preserving the existing root implementation documents.
 
 ## Newly discovered skills read and used
 

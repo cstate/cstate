@@ -56,7 +56,7 @@ This is the disposition of the [before-repair audit](007-v7-design-audit.md), no
 
 ## Evidence and limits
 
-Durable selected captures are in [the repair evidence folder](/Users/mantas/Git/uncwo/cstate/plans/assets/v7-design-repairs-20261030). Full local logs/captures are in `/tmp/cstate-design-repairs-20261030/`.
+Durable selected captures are in [the repair evidence folder](assets/v7-design-repairs-20261030). Full local logs/captures are in `/tmp/cstate-design-repairs-20261030/`.
 
 The before/after captures include widget/chart/install, modern light/dark status, mobile operator panels, field-aligned errors, pricing comparison, product demo, classic API keyboard access, forced-light modules and support panel. Temporary emulation and audit-created tabs/services are cleaned up; the temporary website preview was stopped too.
 

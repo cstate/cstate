@@ -8,10 +8,10 @@ MonitorBot's v7 Markdown generation is now in decent shape, but important runtim
 
 Evidence:
 
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/utils/deployer.js:58` uses `require('stream')` inside a package with `"type": "module"` in `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/package.json:5`. FTP deployment will throw when that path is exercised.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/utils/deployer.js:82` through `:87` writes Git deployment files without creating the parent directory. New v7 sections such as `content/experiments` can fail on sites that have not created those folders yet.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/monitors/sslMonitor.js:19` uses a TLS callback and calls incident actions inside the callback without awaiting them. The async monitor function can resolve before deployment or state writes complete.
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/config/config.js:18` defaults `testMode` to `false`, while `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/utils/deployer.js:20` joins `process.env.LOCAL_CSTATE_PATH` into a path for local deploys. A default run can try to deploy without a configured cState path.
+- `../cstate-extra/monitorbot/utils/deployer.js:58` uses `require('stream')` inside a package with `"type": "module"` in `../cstate-extra/monitorbot/package.json:5`. FTP deployment will throw when that path is exercised.
+- `../cstate-extra/monitorbot/utils/deployer.js:82` through `:87` writes Git deployment files without creating the parent directory. New v7 sections such as `content/experiments` can fail on sites that have not created those folders yet.
+- `../cstate-extra/monitorbot/monitors/sslMonitor.js:19` uses a TLS callback and calls incident actions inside the callback without awaiting them. The async monitor function can resolve before deployment or state writes complete.
+- `../cstate-extra/monitorbot/config/config.js:18` defaults `testMode` to `false`, while `../cstate-extra/monitorbot/utils/deployer.js:20` joins `process.env.LOCAL_CSTATE_PATH` into a path for local deploys. A default run can try to deploy without a configured cState path.
 
 ## Proposed implementation
 

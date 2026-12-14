@@ -1,8 +1,8 @@
 # Execution evidence
 
-Original source: /Users/mantas/Git/uncwo/macos-sleep-switch. Both platforms currently live in one repository. Original SHA, dirty status and hashes of 215 current source/documentation/assets are in original-source-snapshot.json.
+Original source: ../macos-sleep-switch. Both platforms currently live in one repository. Original SHA, dirty status and hashes of 215 current source/documentation/assets are in original-source-snapshot.json.
 
-Existing tools: /Users/mantas/Git/uncwo/cstate-extra/monitorbot and /Users/mantas/Git/uncwo/cstate-extra/cstate-cli, both on v7. Dependencies already exist locally. MonitorBot has cron/single/server modes and a Docker definition; the CLI already invokes Hugo headlessly but its authoring commands prompt.
+Existing tools: ../cstate-extra/monitorbot and ../cstate-extra/cstate-cli, both on v7. Dependencies already exist locally. MonitorBot has cron/single/server modes and a Docker definition; the CLI already invokes Hugo headlessly but its authoring commands prompt.
 
 GitHub destination: user explicitly selected private repositories under cstate. The GitHub connector does not expose repository creation; use the in-app browser for creation and ordinary Git for push.
 
@@ -11,7 +11,7 @@ GitHub destination: user explicitly selected private repositories under cstate. 
 - Independent private GitHub repositories created in the in-app browser, then pushed using ordinary Git: cstate/cstate-ios and cstate/cstate-macos.
 - Native UI/product branding is cState, as explicitly requested. Platform targets are split; current local iOS/widget source changes are retained. Original source history is referenced in PROVENANCE.json rather than copied as unrelated Git history.
 - New native bundle/helper/iCloud namespaces separate the forks from Sleep Switch. No Apple provisioning or App Store changes were made.
-- Multi-root editor workspace: /Users/mantas/Git/uncwo/cstate.code-workspace. The generator remains an independent checkout.
+- Multi-root editor workspace: ../cstate.code-workspace. The generator remains an independent checkout.
 - CLI headless authoring and documentation are committed locally on v7 as 09e2894; MonitorBot systemd documentation and transitive redirect patch are committed locally on v7 as 41586ff. Neither existing tool branch was pushed or released.
 
 ## Verification

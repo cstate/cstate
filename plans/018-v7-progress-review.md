@@ -114,7 +114,7 @@ Evidence logs: `/tmp/cstate-progress-review-20261031/` (temporary local files).
 | MonitorBot `npm test` | 101 passed, 0 failed, 1 Caddy-dependent skip |
 | cstate-cli `npm test` | 17 passed |
 | html-embed `npm test` | 5 passed |
-| support-integrations `npm test` | 4 passed |
+| Private support bridge `npm test` | 4 passed |
 | cstate-web pricing `npm test` | 3 passed |
 | cstate-web `astro check`, copied source | 0 errors, 0 warnings, 1 deprecation hint |
 | Hugo 0.158.0, copied example site, modern + classic, subdirectory baseURL | Both built; each passed API contract and JSON/XML/calendar/inline-JS validation |

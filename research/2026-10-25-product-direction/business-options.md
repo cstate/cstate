@@ -35,7 +35,7 @@ Generating options is not recommending twelve products. Most should be parked. N
 
 ### 1. Finish and distribute the existing Mac/phone product
 
-**Best reason:** this is the nearest deliverable to the user's personal need and existing implementation. The local Sleep Switch README describes Mac keep-awake, agent detection, energy/activity history and an iOS companion. The existing marketing plan describes a free Mac utility plus a one-time paid companion. These are local product records, not proof of current distributed feature parity or sales. [README](/Users/mantas/Git/uncwo/macos-sleep-switch/README.md), [marketing proposal](/Users/mantas/Git/uncwo/macos-sleep-switch/MARKETING_PLAN.md).
+**Best reason:** this is the nearest deliverable to the user's personal need and existing implementation. The local Sleep Switch README describes Mac keep-awake, agent detection, energy/activity history and an iOS companion. The existing marketing plan describes a free Mac utility plus a one-time paid companion. These are local product records, not proof of current distributed feature parity or sales. [README](../../../macos-sleep-switch/README.md), [marketing proposal](../../../macos-sleep-switch/MARKETING_PLAN.md).
 
 **What to test:** actual pairing, state freshness, notification usefulness and continued use against Cores/Usage/Qubit/Temperatura. Find out whether buyers value unattended work protection, hardware viewing or agent status; the purchase message should follow the result.
 

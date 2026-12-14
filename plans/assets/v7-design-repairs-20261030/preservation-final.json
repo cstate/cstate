@@ -61,16 +61,6 @@
       "scripts/verify-browser.mjs"
     ]
   },
-  "cstate-extra/support-integrations": {
-    "headUnchanged": true,
-    "missingStartingFiles": [],
-    "researchUnchanged": true,
-    "whitespaceExit": 0,
-    "intentionalModifiedFiles": [
-      "public/style.css",
-      "CHANGELOG.md"
-    ]
-  },
   "cstate-web": {
     "headUnchanged": true,
     "missingStartingFiles": [],

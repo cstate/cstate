@@ -6,16 +6,16 @@
 
 The v7 record contract is repeated in several places:
 
-- `/Users/mantas/Git/uncwo/cstate/data/record_sections.yml`
-- `/Users/mantas/Git/uncwo/cstate/exampleSite/static/admin/config.yml`
-- `/Users/mantas/Git/uncwo/cstate/exampleSite/static/admin/index.html`
-- `/Users/mantas/Git/uncwo/cstate-extra/cstate-cli/lib/recordTypes.js`
-- `/Users/mantas/Git/uncwo/cstate-extra/monitorbot/utils/incidentManager.js`
-- `/Users/mantas/Git/uncwo/cstate-extra/html-embed/scripts/verify-v7-api.mjs`
+- `data/record_sections.yml`
+- `exampleSite/static/admin/config.yml`
+- `exampleSite/static/admin/index.html`
+- `../cstate-extra/cstate-cli/lib/recordTypes.js`
+- `../cstate-extra/monitorbot/utils/incidentManager.js`
+- `../cstate-extra/html-embed/scripts/verify-v7-api.mjs`
 
 Each repo has some local verification, but there is no shared fixture or schema that says what cState v7 means across the ecosystem. This makes future changes risky: a field can be added to the theme and missed by CLI, MonitorBot, or embeds.
 
-The theme now has `/Users/mantas/Git/uncwo/cstate/.github/workflows/release-checks.yml`, but the sister repos do not currently show GitHub workflow coverage in this checkout.
+The theme now has `.github/workflows/release-checks.yml`, but the sister repos do not currently show GitHub workflow coverage in this checkout.
 
 ## Proposed implementation
 

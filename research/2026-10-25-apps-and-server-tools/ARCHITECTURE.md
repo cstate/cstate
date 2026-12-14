@@ -6,13 +6,13 @@
 
 | Component | Local checkout | Intended execution |
 |---|---|---|
-| cState generator | `/Users/mantas/Git/uncwo/cstate` | Hugo builds public/private pages; generated output remains static |
-| cState iOS | `/Users/mantas/Git/uncwo/cstate-ios` | Native SwiftUI iPhone/iPad app, widgets, share extension |
-| cState macOS | `/Users/mantas/Git/uncwo/cstate-macos` | Native Mac app; direct-download helpers and sandboxed store variant |
-| MonitorBot | `/Users/mantas/Git/uncwo/cstate-extra/monitorbot` | Node process on a server, in Docker, or under an external scheduler |
-| cstate-cli | `/Users/mantas/Git/uncwo/cstate-extra/cstate-cli` | One-shot authoring/build commands on a laptop, SSH host or CI worker |
+| cState generator | `.` | Hugo builds public/private pages; generated output remains static |
+| cState iOS | `../cstate-ios` | Native SwiftUI iPhone/iPad app, widgets, share extension |
+| cState macOS | `../cstate-macos` | Native Mac app; direct-download helpers and sandboxed store variant |
+| MonitorBot | `../cstate-extra/monitorbot` | Node process on a server, in Docker, or under an external scheduler |
+| cstate-cli | `../cstate-extra/cstate-cli` | One-shot authoring/build commands on a laptop, SSH host or CI worker |
 
-The [multi-root workspace](/Users/mantas/Git/uncwo/cstate.code-workspace) groups these checkouts without putting the backend or native code inside the generator. The original Sleep Switch checkout is untouched. Both native apps came from that one combined repository, including its uncommitted source changes; they were not found as two pre-existing repositories.
+The [multi-root workspace](../../../cstate.code-workspace) groups these checkouts without putting the backend or native code inside the generator. The original Sleep Switch checkout is untouched. Both native apps came from that one combined repository, including its uncommitted source changes; they were not found as two pre-existing repositories.
 
 ## Native forks
 
@@ -37,7 +37,7 @@ The Mac build still emits inherited Swift warnings, including Sendable captures 
 
 ## MonitorBot is already server-side
 
-The runtime already supports continuous checks (`cron`), one-shot checks (`single`) and API-only (`server`). API-only mode does not run the configured probes automatically; cron can run checks alongside the optional API. Existing Docker/Compose definitions run it as a service. This task also supplies a [systemd example](/Users/mantas/Git/uncwo/cstate-extra/monitorbot/examples/systemd/README.md), with an explicit working directory, service user, private state path and editable environment file. No service was enabled on a real server.
+The runtime already supports continuous checks (`cron`), one-shot checks (`single`) and API-only (`server`). API-only mode does not run the configured probes automatically; cron can run checks alongside the optional API. Existing Docker/Compose definitions run it as a service. This task also supplies a [systemd example](../../../cstate-extra/monitorbot/examples/systemd/README.md), with an explicit working directory, service user, private state path and editable environment file. No service was enabled on a real server.
 
 Dependencies were already installed and `npm ls --depth=0` resolved them. All 23 existing tests passed, including actual process lifecycle, restart, API controls, publishing and Hugo compatibility. That is stronger evidence than just a package-install success, but remains local verification.
 
@@ -64,7 +64,7 @@ All 15 CLI tests passed, including real subprocess authoring from stdin/files, e
 
 **The strongest reason is deployment simplicity.** A Go command or collector can be shipped as a platform-specific native executable. Go's gc toolchain ordinarily produces statically linked binaries including its runtime; cgo and external libraries need separate consideration. GOOS/GOARCH select target platforms. This can remove a Node/npm installation from a small VPS or fresh CLI host. It does not automatically remove Git, Hugo, trust roots or system probe requirements. [Go FAQ](https://go.dev/doc/faq#Why_is_my_trivial_program_such_a_large_binary), [target configuration](https://go.dev/doc/install/source#environment), [cgo](https://go.dev/blog/cgo).
 
-**A CPU-throughput benefit has not been established here.** MonitorBot largely waits on network probes, DNS, filesystem writes and publishers. Node explicitly supports asynchronous I/O; its relevant limit is blocking or expensive work on its event loop, rather than the language label alone. The current monitor runtime awaits probes sequentially, and state persistence serializes JSON snapshots. A large fleet could therefore be limited by probe scheduling or persistence before JavaScript computation. This review did not add concurrency or a new storage layer; those changes need a measured workload and a concrete design decision. [Node guidance](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop), [current runtime](/Users/mantas/Git/uncwo/cstate-extra/monitorbot/api/runtime.js), [state store](/Users/mantas/Git/uncwo/cstate-extra/monitorbot/api/store.js).
+**A CPU-throughput benefit has not been established here.** MonitorBot largely waits on network probes, DNS, filesystem writes and publishers. Node explicitly supports asynchronous I/O; its relevant limit is blocking or expensive work on its event loop, rather than the language label alone. The current monitor runtime awaits probes sequentially, and state persistence serializes JSON snapshots. A large fleet could therefore be limited by probe scheduling or persistence before JavaScript computation. This review did not add concurrency or a new storage layer; those changes need a measured workload and a concrete design decision. [Node guidance](https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop), [current runtime](../../../cstate-extra/monitorbot/api/runtime.js), [state store](../../../cstate-extra/monitorbot/api/store.js).
 
 The CLI mostly formats text and invokes Hugo, which is already a native Go program. Replacing its wrapper will not make Hugo rendering or upstream Git hosting intrinsically faster. The advantage would be simpler installation, startup and dependency distribution. Existing date/timezone, Unicode filename, YAML quoting and v7 record contracts still need preserving.
 
