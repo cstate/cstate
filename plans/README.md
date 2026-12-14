@@ -2,6 +2,11 @@
 
 > Implemented on 2026-07-18. The numbered documents are retained as the original audit record; `../changelog.md` and `../documentation.md` describe shipped behavior and verification commands.
 
+## Open plans — 2026-12-13
+
+- [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Plan only.
+- [024 — Backend wiring](024-backend-wiring.md): what cState Cloud has, what is missing for hosted workspaces, and the order of work. Plan only.
+
 ## New implementation plan — 2026-10-29
 
 [006 — v7 completion without external accounts](006-v7-local-completion.md) is **implemented and locally verified** (P0–P11; [results and external proof limits](006-v7-local-results.md)). It covers subscriptions, public metrics, monitor controls, on-call, remaining integrations, migration, team/private access, remote workers, native clients, agent workflows and local release preparation. It preserves the existing v7 work and separates local implementation from provider validation and publication. The implementation note above applies to original plans 001–005.
