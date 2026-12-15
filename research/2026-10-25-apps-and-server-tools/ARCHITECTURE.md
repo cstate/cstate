@@ -1,4 +1,4 @@
-# Native copies, server tools and the Go decision
+# Native apps, server tools and the Go decision
 
 25 October 2026. Implementation and bounded local verification, not a production deployment or App Store release.
 
@@ -7,33 +7,14 @@
 | Component | Local checkout | Intended execution |
 |---|---|---|
 | cState generator | `.` | Hugo builds public/private pages; generated output remains static |
-| cState iOS | `../cstate-ios` | Native SwiftUI iPhone/iPad app, widgets, share extension |
-| cState macOS | `../cstate-macos` | Native Mac app; direct-download helpers and sandboxed store variant |
 | MonitorBot | `../cstate-extra/monitorbot` | Node process on a server, in Docker, or under an external scheduler |
 | cstate-cli | `../cstate-extra/cstate-cli` | One-shot authoring/build commands on a laptop, SSH host or CI worker |
 
-The [multi-root workspace](../../../cstate.code-workspace) groups these checkouts without putting the backend or native code inside the generator. The original Sleep Switch checkout is untouched. Both native apps came from that one combined repository, including its uncommitted source changes; they were not found as two pre-existing repositories.
+The [multi-root workspace](../../../cstate.code-workspace) groups these checkouts without putting the backend or native code inside the generator. The original Sleep Switch checkout is untouched.
 
-## Native forks
+## Native apps
 
-The user explicitly chose private repositories under cstate:
-
-- [cstate/cstate-ios](https://github.com/cstate/cstate-ios), initial commit `3990b9cb221c9023b6dbdc12384cfc87c07f974c`.
-- [cstate/cstate-macos](https://github.com/cstate/cstate-macos), initial commit `f8e51d8c71c4ea9a6c7150085c885fe7612852d4`.
-
-The iOS head is now `da64cc495f5ab7e674a65d033e10b2c4709cf333`, including a compiler-expression simplification and an explicit target declaration order that works across XcodeGen versions. The second CI attempt compiled successfully on Xcode 16.4; the remaining generated-project ordering difference was traced to the documented XcodeGen 2.46 behavior change and corrected in the source spec. This does not change the app's layout or widget freshness schedule. [XcodeGen release notes](https://github.com/yonaskolb/XcodeGen/blob/master/CHANGELOG.md#2460).
-
-Each contains its platform's application targets, build configuration and required sources. Shared protocol/model files are copied directly; introducing another framework repository is unnecessary for this initial fork. The iOS split preserves the latest shared widget view from the dirty source checkout and includes it in the source project specification, so regeneration does not drop it.
-
-Product-visible names, widget/share labels, source/type/path names, application links, background identifiers, URL schemes and native metadata are renamed to cState. The app identifiers are `com.uncascade.cstate.ios` and `com.uncascade.cstate.macos`; helper identifiers live under the latter. The two apps use `iCloud.com.uncascade.cstate`, with the iOS app/extensions sharing `group.com.uncascade.cstate`. The separate namespace prevents the fork from targeting the existing Sleep Switch app/helpers or private iCloud database. Original copyright/license notices and per-file origin hashes remain in each repository.
-
-The existing app icon artwork is retained. This task renames the apps; it does not claim a finished new icon or a UI redesign. Old App Store screenshot/submission artifacts and marketing plans were not published as new cState release material. Their source remains in the original checkout.
-
-Local checks passed: iOS simulator compilation including widgets/share extension; the copied Mac behavioral test executable; sandboxed Mac release compilation with the existing forbidden-helper check; and the direct universal arm64/x86_64 build with ad-hoc signatures. Project regeneration is deterministic against the committed Xcode project. A clean simulator ran the iOS app in its existing sample-data mode and visibly showed cState. [Native screenshot](assets/ios-after.png).
-
-Both app repositories also passed GitHub Actions: [iOS at da64cc4](https://github.com/cstate/cstate-ios/actions/runs/40207802994), [macOS at f8e51d8](https://github.com/cstate/cstate-macos/actions/runs/40206253926). [Private repository read-back](assets/private-repositories.jpg).
-
-The Mac build still emits inherited Swift warnings, including Sendable captures and unused CloudKit save results. The app/helper distribution identities and CloudKit container require new Apple registration/provisioning before signed-device or production pairing tests. No provisioning portal, physical-device pairing, helper installation, App Store submission or Mac GUI runtime test occurred. Compilation/ad-hoc signature verification does not establish signed distribution readiness.
+The native Mac and iOS apps live in separate private repositories and are not described here. They still use the existing private-CloudKit transport.
 
 ## MonitorBot is already server-side
 

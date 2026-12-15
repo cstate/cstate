@@ -1,6 +1,6 @@
 # Completed source repairs — v7 design audit, 2026-10-30
 
-All 34 findings have source fixes; see plans/008-v7-design-results.md. Preserve the existing v7 suite. Preserve all starting work and the static-only Hugo contract. Complete local fixes, meaningful regressions and bounded rendered desktop/mobile checks; distinguish native source/build proof from actual device interaction. Do not publish, push, reply to tickets, change stable v6/master, or install persistent services. Plan before coding and track execution in plans/008-v7-design-repairs.md.
+All 34 findings have source fixes. Preserve the existing v7 suite. Preserve all starting work and the static-only Hugo contract. Complete local fixes, meaningful regressions and bounded rendered desktop/mobile checks; distinguish native source/build proof from actual device interaction. Do not publish, push, reply to tickets, change stable v6/master, or install persistent services. Plan before coding.
 
 # Completed local mission — v7, 2026-10-30
 
@@ -59,4 +59,4 @@ Start now. Do NOT start broad coding until `plans.md` exists and is coherent.
 
 ## Native/design follow-up — 2026-10-31
 
-The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Preserve existing v7 work and stable v6/release boundaries; do not publish.

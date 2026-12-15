@@ -1,6 +1,6 @@
 # Current execution contract — plan 008
 
-Fix all audited v7 design issues. Continue through all repair milestones and validations without asking for repeated approval. plans/008-v7-design-repairs.md is authoritative for this pass. Preserve existing work, retain all v7 capabilities and keep v6/releases/tickets untouched. Add meaningful regressions for behavior changes, inspect screenshots before UI edits, batch desktop/mobile checks after each surface is implemented, and record any native/external proof boundary accurately. Completion requires every F01–F34 disposition and verified local results.
+Fix all audited v7 design issues. Continue through all repair milestones and validations without asking for repeated approval. Preserve existing work, retain all v7 capabilities and keep v6/releases/tickets untouched. Add meaningful regressions for behavior changes, inspect screenshots before UI edits, batch desktop/mobile checks after each surface is implemented, and record any native/external proof boundary accurately. Completion requires every F01–F34 disposition and verified local results.
 
 # Completed execution contract — plan 006
 
@@ -41,4 +41,4 @@ Implement the cState v7 ecosystem reliability plan end to end.
 
 ## Native/design follow-up — 2026-10-31
 
-The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Preserve existing v7 work and stable v6/release boundaries; do not publish.

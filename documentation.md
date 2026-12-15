@@ -1,6 +1,6 @@
 # Design repair pass — 2026-10-30
 
-F01–F34 have local source fixes. [Results and proof limits](plans/008-v7-design-results.md) include desktop/mobile web captures, compatibility checks and native builds/model/client tests. Execution is tracked in plans/008-v7-design-repairs.md; prior completion evidence below describes the preceding source snapshot. Local demo: `MONITORBOT_DEMO_PORT=8205 MONITORBOT_DEMO_SIGNIN=true npm run demo` from MonitorBot. Website: `npm run dev` from the sibling cstate-web repository. No release or remote publication is part of this pass.
+F01–F34 have local source fixes. Local proof includes desktop/mobile web captures, compatibility checks and native builds/model/client tests. Prior completion evidence below describes the preceding source snapshot. Local demo: `MONITORBOT_DEMO_PORT=8205 MONITORBOT_DEMO_SIGNIN=true npm run demo` from MonitorBot. No release or remote publication is part of this pass.
 
 # Local completion runbook — verified 2026-10-30
 
@@ -315,4 +315,4 @@ The v7 theme build, record/JSON contracts, issue regression checks, reporting to
 
 ## Native/design follow-up — 2026-10-31
 
-The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Preserve existing v7 work and stable v6/release boundaries; do not publish.

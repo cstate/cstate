@@ -3,7 +3,7 @@
 ## v7 — Mac device icons and resource warnings, unreleased (2026-11-01)
 
 - Added Phosphor Regular icons to Mac navigation, workspace toolbar and device readouts. Added local disk capacity/available-space sampling alongside CPU, memory and battery.
-- Resource percentages/meters show amber at 80% used and red at 95%, with warning text; battery uses 20% and 10% remaining. Adaptive colors, larger text and unavailable readings are covered by offscreen component fixtures and local model tests. See plans/022-mac-device-icons-and-resource-warnings.md.
+- Resource percentages/meters show amber at 80% used and red at 95%, with warning text; battery uses 20% and 10% remaining. Adaptive colors, larger text and unavailable readings are covered by offscreen component fixtures and local model tests.
 
 ## v7 — MonitorBot icons and disclosure polish, unreleased (2026-11-01)
 
@@ -13,7 +13,7 @@
 ## v7 — native cState Pro preparation, unreleased (2026-10-31)
 
 - Added monthly StoreKit subscription flows to the separate iOS and Mac App Store clients, with localized pricing, verified status, restore and subscription management. Local configurations cover €9.99 and US$9.99 per month.
-- Existing features, static cState and MonitorBot remain available. Paid benefits, cross-app entitlement sharing, live App Store Connect activation and signed sandbox acceptance remain pending. See plans/020-native-cstate-pro.md.
+- Existing features, static cState and MonitorBot remain available. Paid benefits, cross-app entitlement sharing, live App Store Connect activation and signed sandbox acceptance remain pending.
 
 ## v7 — workflow correctness, unreleased (2026-10-31)
 
@@ -21,34 +21,34 @@
 - Keep subscription management available after reopening the modal, with management tokens retained only in page memory and scoped to their backend.
 - Add stable content revisions to public incident/record JSON so body-only updates restore dismissed widgets; incompatible feeds now report errors while retaining last-known context.
 - Keep missing remote observations unknown in public uptime. Block worker/local switches while an incident cycle is open, and reject superseded worker assignments without disrupting prepared publication replay.
-- Added regression coverage and normal CI gates for these state transitions. See plans/019-v7-progress-fixes.md for verification and remaining native/provider proof limits.
+- Added regression coverage and normal CI gates for these state transitions.
 
 ## v7 — native and chart follow-up, unreleased (2026-10-31)
 
-- Unified Mac action buttons as capsules/circles with 44pt targets and native interactive Liquid Glass on macOS 26. Enlarged Back, standardized Settings/local-tool actions, and retained opaque accessibility/older-system fallbacks. See plans/017-v7-glass-controls.md.
+- Unified Mac action buttons as capsules/circles with 44pt targets and native interactive Liquid Glass on macOS 26. Enlarged Back, standardized Settings/local-tool actions, and retained opaque accessibility/older-system fallbacks.
 
-- Repaired Mac sidebar contrast for enabled/unselected destinations and context-sensitive selected icons/text. Preserved native keyboard/selection semantics, removed blank divider stops, and checked app text scaling plus native contrast appearances. See plans/016-v7-sidebar-accessibility.md.
+- Repaired Mac sidebar contrast for enabled/unselected destinations and context-sensitive selected icons/text. Preserved native keyboard/selection semantics, removed blank divider stops, and checked app text scaling plus native contrast appearances.
 
-- Fixed Mac sidebar recovery after resize/collapse with a persistent toolbar control and View-menu/Ctrl-Cmd-S command. Added labelled native Back controls, Cmd-[ and AppKit swipe tracking, plus contextual dismissible action confirmations. Light/dark and Largest-text Mac checks, builds and local tests are recorded in plans/015-v7-native-navigation.md; physical trackpad validation remains separate.
+- Fixed Mac sidebar recovery after resize/collapse with a persistent toolbar control and View-menu/Ctrl-Cmd-S command. Added labelled native Back controls, Cmd-[ and AppKit swipe tracking, plus contextual dismissible action confirmations..
 
 - Reworked the MonitorBot web console with the canonical cState logo, ember actions, light/dark styling and desktop sidebar. Connection entry is separate from operational controls, with token-error recovery and mobile navigation retained. See plans/014-v7-monitorbot-web-console.md.
 
-- Reorganized the Mac menu bar around attention and actions for This Mac, Network, My status and AI. Menu routes share the main window's connection state; on-call status comes from the linked member's shifts, with unknown/stale states kept explicit. Existing power/agent controls remain grouped and available. See plans/013-v7-mac-menu-bar.md.
+- Reorganized the Mac menu bar around attention and actions for This Mac, Network, My status and AI. Menu routes share the main window's connection state; on-call status comes from the linked member's shifts, with unknown/stale states kept explicit. Existing power/agent controls remain grouped and available.
 
-- Added native incident search, state tabs, severity/type/component/pinned filters and date sorting. Expanded the shared Mac/iOS composer with component selection, Markdown formatting and preview, summary/pinning/maintenance options and history-preserving updates. Mac captures cover light/dark and Largest text; iOS simulator-SDK build passed. See plans/012-v7-native-incidents.md.
+- Added native incident search, state tabs, severity/type/component/pinned filters and date sorting. Expanded the shared Mac/iOS composer with component selection, Markdown formatting and preview, summary/pinning/maintenance options and history-preserving updates. Mac captures cover light/dark and Largest text; iOS simulator-SDK build passed.
 
 - Added AI and Devices to the Mac sidebar. This Mac reuses the local Sleep Switch-derived CPU/memory, battery/power and cooling readers; local AI and machine tools work without MonitorBot. Missing helper/hardware values remain unavailable.
 
 - Replaced disconnected public metric strokes with zero-inclusive observation bars, visible scale/time context and explicit missing samples.
 - Reworked the native cState monitoring workspace with exact branding, compact Mac chrome, orange selection, shared row alignment, readable semantic colors and app text-size settings. Monitoring remains inside the full menu-bar app; MonitorBot remains the separate CLI/service.
-- Rechecked widget feed switching, dashboard density and native client behavior. Results and native/provider limitations are recorded in plans/010-v7-native-and-design-results.md.
+- Rechecked widget feed switching, dashboard density and native client behavior.
 
 ## v7 — design and interaction repairs, unreleased (2026-10-30)
 
 - Page-generation timestamps age honestly; keyboard-accessible component disclosures and classic API controls replace click-only paths. Histograms retain every date with one keyboard entry and arrow/Home/End navigation.
 - Repaired incident/history/status contrast in light and dark appearances, and aligned metric/upstream modules with forced-light settings. Public metric units, observation age and readable time/scale labels remain visible.
 - Service health precedes pinned operational context; record accessibility names state type/state once. Existing records, severity, history, subscriptions and static-only behavior are preserved.
-- Completed the accompanying widget/operator/website/native design repair pass. Local proof and all 34 audit dispositions are in plans/008-v7-design-results.md; no release or stable branch was changed.
+- Completed the accompanying widget/operator/website/native design repair pass.  no release or stable branch was changed.
 
 
 ## v7 — local completion, unreleased source (2026-10-30)

@@ -10,7 +10,7 @@ The browser reproduced the same disconnected layout before editing. The repair k
 
 ## Result
 
-- Exact canonical cState wordmark from `cstate-web/public/brand/cstate.svg`, using appearance-aware ink while preserving its orange core and geometry. The installable shell uses the existing canonical Mac SVG mark; no generated illustration or shipping raster was added.
+- Exact canonical cState wordmark from the website brand assets, using appearance-aware ink while preserving its orange core and geometry. The installable shell uses the existing canonical Mac SVG mark; no generated illustration or shipping raster was added.
 - Warm paper/ink, ember actions/selection, explicit supporting/status colors, adapted focus/selection/caret and light/dark system preference. Desktop uses a compact navigation rail; phones retain the native View select and labeled operational rows.
 - A bounded connection form replaces the disconnected workspace. No operational navigation, refresh/export or editor affordance appears before successful connection. The existing optional local account form remains available.
 - Authentication controls show busy labels and recover after failure. An invalid token receives readable field-associated feedback and focus. Successful API connection clears the token input and exposes the workspace; the token remains in memory as before. Disconnect reloads the clean connection entry.

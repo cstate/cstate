@@ -10,7 +10,7 @@ Implement the remaining useful Instatus comparison gaps through research and loc
 
 The repositories use **Hugo templates, Node.js, Astro, and Swift**, rather than Blade. Hugo remains a fully static product. All persistence, credentials, subscriber delivery, remote workers, and operator authentication belong to optional services outside its generated output.
 
-Preserve the existing dirty v7 work and user-owned `research/`. Do not change master, v6.0.2, cstate/example, published tags/releases, or tickets. Native apps and cstate-web currently use main; future implementation should create development branches there without changing their default branches. No commits, pushes, deployments, notifications, or service installation are included in this planning task.
+Preserve the existing dirty v7 work and user-owned `research/`. Do not change master, v6.0.2, cstate/example, published tags/releases, or tickets. The native apps and the website live in separate repositories; future implementation there should use development branches without changing default branches. No commits, pushes, deployments, notifications, or service installation are included in this planning task.
 
 Completion has three separate meanings:
 
@@ -29,8 +29,8 @@ The following already exists and should be extended rather than rebuilt:
 | `cstate-extra/html-embed` | Floating card/compact/badge, configuration preview, lifecycle tests | `cstate-widget.mjs`, `widget-demo.mjs`, `widget.html`, `test/` |
 | `cstate-extra/cstate-cli` | Headless JSON authoring, record templates, local Hugo commands | `lib/commands/`, `lib/recordTypes.js`, `lib/templates/`, `test/` |
 | Private support bridge repository | Private Intercom Canvas and Crisp/Chatwoot/Zendesk bridge | Existing bridge entry point, provider examples, README, HTTP tests |
-| `cstate-ios` and `cstate-macos` | Existing independent apps, AI-session/operator workflows, widgets, private-iCloud transport | Existing `Sources/CState*/` and tests; add a separate MonitorBot connection module |
-| `cstate-web` | Product pages, download/setup pages, interactive concepts, pricing source | `src/pages/monitor.astro`, `src/pages/download/`, `src/pages/embeddings.astro`, existing shared components |
+| Native Mac and iOS apps (separate private repositories) | Existing independent apps, AI-session/operator workflows, widgets, private-iCloud transport | Existing app sources and tests; add a separate MonitorBot connection module |
+| Product website (separate private repository) | Product pages, download/setup pages, interactive concepts, pricing source | Monitor, download and embeddings pages; existing shared components |
 
 Current source gaps were checked directly: subscription buttons lack submit handlers; private metrics retain only time/success/latency; monitor edit/delete routes are absent; on-call restrictions are rejected; native app READMEs explicitly say they are not MonitorBot clients. The prior completed expansion is recorded in root `plans.md`; this document describes additional work.
 
@@ -187,7 +187,7 @@ P8 verification (2026-10-30): two actual Node worker processes probe a local HTT
 
 ## P9 — Connect the existing apps and finish mobile response
 
-Files: add separate MonitorBot client/models in `cstate-ios` and `cstate-macos`; extend their existing operator screens without replacing the current CloudKit, session, widgets, energy or helper features. Extend the MonitorBot web dashboard independently.
+Files: add separate MonitorBot client/models in the native Mac and iOS apps; extend their existing operator screens without replacing the current CloudKit, session, widgets, energy or helper features. Extend the MonitorBot web dashboard independently.
 
 - [x] Add saved MonitorBot connections with typed responses and explicit read/write/control capabilities. Keep credentials in platform secure storage, not URLs, CloudKit records or public page data.
 - [x] Show monitor health/history, active incidents, pages and upcoming shifts. Support acknowledge/resolve, manual incident updates, monitor controls and cover actions within granted permissions.
@@ -206,7 +206,7 @@ P9 source verification (2026-10-30): typed MonitorBot clients, Keychain connecti
 - [x] Add checked agent/CI examples for draft generation, JSON validation, preview, explicit publication and resolution. No model API or automatic arbitrary command execution is needed.
 - [x] Extend widget configuration with selected components, maintenance/upstream state and optional approved metrics/records once their contracts exist. Preserve healthy-hidden defaults, accessibility, dismiss/poll behavior and existing dot/dialog embeds.
 - [x] Improve the private support panel using the same public contract; expose no MonitorBot token and request no customer data for display.
-- [x] Update cstate-web setup/download/monitor/embed pages to reflect completed source capabilities and actual available artifacts. Preserve `src/lib/pricing.ts` prices and existing plan boundaries; do not invent hosted availability or a checkout.
+- [x] Update the website setup/download/monitor/embed pages to reflect completed source capabilities and actual available artifacts. Preserve its pricing source and existing plan boundaries; do not invent hosted availability or a checkout.
 - [x] Follow the user's design workflow for every visual change: open current page, capture the relevant section, identify the design problem, edit, then inspect desktop/mobile screenshots. Use compact controls, tables, timelines and charts; add no descriptions to cards.
 
 Acceptance: an offline agent-style JSON input becomes a correctly rendered v7 record; a static-only user can prepare/download it without MonitorBot. Widgets/support panels show only explicitly public data. Website links and wording agree with local source versus published availability.

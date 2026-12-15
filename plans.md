@@ -1,6 +1,6 @@
 ## Current execution — v7 design repairs, 2026-10-30
 
-The user authorized fixing all findings in plans/007-v7-design-audit.md. Execute plans/008-v7-design-repairs.md without milestone approval stops. Preserve existing source, research, release boundaries and the static-first contract. The dated completed implementation below is historical; no previous feature is removed by this repair pass.
+The user authorized fixing all audited design findings. Execute the repair pass without milestone approval stops. Preserve existing source, research, release boundaries and the static-first contract. The dated completed implementation below is historical; no previous feature is removed by this repair pass.
 
 - [x] R1: widget/chart/freshness/install/configurator/support (F05–06, F12–16).
 - [x] R2: theme freshness, keyboard, contrast, metrics and hierarchy (F01–04, F22–26, F33).
@@ -354,4 +354,4 @@ Acceptance criteria:
 
 ## Native/design follow-up — 2026-10-31
 
-The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Current evidence and remaining proof boundaries: [plans/010-v7-native-and-design-results.md](plans/010-v7-native-and-design-results.md). Preserve existing v7 work and stable v6/release boundaries; do not publish.
+The current native brief is cState as the full Mac/iOS client, with MonitorBot as the external CLI/service. Exact branding, compact hierarchy, aligned rows, readable semantic assets, text sizing, visible Dock/menu-bar preferences and a compiled layered Icon Composer asset are implemented locally. Widget/chart and dashboard rechecks are included. Preserve existing v7 work and stable v6/release boundaries; do not publish.
