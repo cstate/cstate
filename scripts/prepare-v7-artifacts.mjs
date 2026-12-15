@@ -13,7 +13,7 @@ manifest.artifacts.push({name:'cstate-v7-source.tar.gz',project:'theme',source:p
 // CSTATE_EXTRA_PROJECTS adds further companion directories, comma-separated.
 const extra=(process.env.CSTATE_EXTRA_PROJECTS||'').split(',').map(v=>v.trim()).filter(Boolean);
 for(const project of ['monitorbot','cstate-cli','html-embed',...extra]){
- const directory=path.resolve(root,'../cstate-extra',project);if(!fs.existsSync(path.join(directory,'package.json')))throw Error('Missing companion '+project);
+ const directory=path.resolve(root,'..',project);if(!fs.existsSync(path.join(directory,'package.json')))throw Error('Missing companion '+project);
  const [packed]=JSON.parse(run(process.platform==='win32'?'npm.cmd':'npm',['pack','--json','--ignore-scripts','--pack-destination',output],directory));
  const files=packed.files.map(f=>f.path);if(files.some(p=>/(^|\/)(?:\.env|api-state\.json|incident_state\.json|node_modules|\.monitorbot)(?:\/|$)/.test(p)))throw Error('Unexpected private/runtime path in '+project);
  manifest.artifacts.push({name:packed.filename,project,version:packed.version,source:provenance(directory),files});
