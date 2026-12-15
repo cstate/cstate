@@ -2,6 +2,7 @@
   {{ partial "custom/above-header" . }}
 {{ end }}
 
+{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<a href="#main" class="skip-link">{{ T "skipToContent" }}</a>{{ end }}
 {{ if .Site.Params.useLargeHeaderDesign }}
 <div class="header header--large">
   <div class="contain contain--more center">
@@ -10,7 +11,7 @@
         <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}">
         <span class="header__brand-text">{{ .Site.Title }}</span>
           {{ else }}
-        <h1>{{ .Site.Title }}</h1>
+        {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
       {{ end }}
     </a>
   </div>
@@ -23,7 +24,7 @@
         <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}">
         <span class="header__brand-text">{{ .Site.Title }}</span>
           {{ else }}
-        <h1>{{ .Site.Title }}</h1>
+        {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
       {{ end }}
     </a>
   </div>

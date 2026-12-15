@@ -10,6 +10,7 @@
 
   <body class="status-homepage status-{{ if $isDown }}down{{ else }}{{ if $isDisrupted}}disrupted{{ else }}{{ if $isNotice }}notice{{ else }}ok{{ end }}{{ end }}{{ end }} {{ if not .Site.Params.alwaysKeepBrandColor }}change-header-color{{ end }} {{ partial "body-class" . }}">
     {{ partial "header" . }}
+    <main id="main">
 
     <!-- Main -->
     <div class="contain">
@@ -30,6 +31,7 @@
       {{ partial "index/autorefresh" . }}
 
       <!-- Individual component info -->
+      {{ if eq $skin "modern" }}<h2 class="sr-only">{{ T "services" }}</h2>{{ end }}
       {{ partial "skin-partial" (dict "page" . "name" "index/components") }}
       <!-- Pinned operational context follows the immediate service scan. -->
       {{ partial "skin-partial" (dict "page" . "name" "index/records") }}
@@ -58,6 +60,7 @@
     </div>
   {{ end }}
 
+  </main>
   {{ partial "subscriptions/panel.html" . }}
   {{ partial "js" . }}
   {{ partial "footer" . }}

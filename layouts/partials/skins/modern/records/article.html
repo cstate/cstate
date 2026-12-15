@@ -35,7 +35,7 @@
     </div>
 
     {{ if $record.affected }}
-      <div class="modern-record-detail__tags" aria-label="Related systems">
+      <div class="modern-record-detail__tags" role="group" aria-label="Related systems">
         {{ range $record.affected }}
           <a href="{{ printf "affected/%s/" (. | urlize) | relURL }}" class="tag modern-record-detail__tag no-underline">{{ . }}</a>
         {{ end }}

@@ -445,3 +445,27 @@
   translation: "uptime"
 - id: footerResources
   translation: "Resources"
+- id: refreshPage
+  translation: "Reload this page"
+- id: close
+  translation: "Close"
+- id: opensInNewTab
+  translation: "opens in a new tab"
+- id: skipToContent
+  translation: "Skip to main content"
+- id: started
+  translation: "Started"
+- id: services
+  translation: "Services"
+- id: pageNotFound
+  translation: "Page not found"
+- id: entry
+  translation: "entry"
+- id: pagination
+  translation: "Pages"
+- id: histogramUptimeHint
+  translation: "Share of the last 60 days with no outage or disruption"
+- id: histogramGroupLabel
+  translation: "status for each of the last 60 days. Use the arrow keys to move between days."
+- id: historyShown
+  translation: "entries shown"

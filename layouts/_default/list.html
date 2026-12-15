@@ -3,6 +3,7 @@
 
 <body class="default list {{ partial "body-class" . }}">
 {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+<main id="main">
 	<header>
 		<div class="contain center">
 			<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
@@ -41,6 +42,7 @@
 	{{ end }}
 
 
+</main>
 	{{ partial "js" . }}
 	{{ partial "footer" . }}
 </body>

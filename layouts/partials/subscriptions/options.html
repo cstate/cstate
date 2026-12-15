@@ -1,5 +1,5 @@
 {{ if where .Site.RegularPages "Params.recordKind" "maintenance" }}
-{{ with .Site.Home.OutputFormats.Get "calendar" }}<li><a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a></li>{{ end }}
+{{ with .Site.Home.OutputFormats.Get "calendar" }}<li><a href="{{ "maintenance.ics" | relURL }}">{{ T "maintenanceCalendar" }}</a></li>{{ end }}
 {{ end }}
 {{ with .Site.Params.subscriptions.backend }}
 <li data-option="subscriptions"><button type="button" data-option="subscriptions">{{ T "getStatusUpdates" }}</button></li>

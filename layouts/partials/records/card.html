@@ -28,11 +28,11 @@
     {{ end }}
   </span>
 
-  <small class="date record-card__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
+  <time class="date record-card__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ .Date.Format "2006-01-02T15:04:05Z" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
     {{ if .Site.Params.dateFormat }}
       {{ dateFormat .Site.Params.dateFormat .Params.date }}
     {{ else }}
       {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
     {{ end }}
-  </small>
+  </time>
 </a>

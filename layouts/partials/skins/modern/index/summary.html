@@ -24,7 +24,7 @@
     </div>
     <div class="modern-status__copy">
       <h1 class="modern-status__title">{{ $statusText }}</h1>
-      <div class="modern-status__updated clicky relative-time" onclick="location.reload()" data-time-prefix="{{ T "lastChecked" }} "></div>
+      <button type="button" class="modern-status__updated relative-time" onclick="location.reload()" title="{{ T "refreshPage" }}" data-time-prefix="{{ T "lastChecked" }} "></button>
     </div>
   </div>
 
@@ -36,10 +36,10 @@
       <div class="subscribe-dropdown modern-subscribe__dropdown" id="modern-subscribe-options" role="group" aria-labelledby="modern-subscribe-toggle" hidden>
         <ul>
           {{ with .Site.Home.OutputFormats.Get "rss" }}
-            <li><a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer">{{ T "rss" }}</a></li>
+            <li><a href="{{ .RelPermalink }}">{{ T "rss" }}</a></li>
           {{ end }}
           {{ with .Site.Home.OutputFormats.Get "atom" }}
-            <li><a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer">{{ T "atom" }}</a></li>
+            <li><a href="{{ .RelPermalink }}">{{ T "atom" }}</a></li>
           {{ end }}
           {{ partial "subscriptions/options.html" . }}
           <li><button type="button" data-option="api">{{ T "API" }}</button></li>
@@ -51,7 +51,7 @@
 
 <div id="modal-overlay" class="modern-modal-overlay" hidden></div>
 <div class="subscribe-modal modern-subscribe-modal" id="modern-subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="modern-subscribe-modal-title" aria-describedby="modern-subscribe-modal-content" tabindex="-1" hidden>
-  <button type="button" class="subscribe-modal__close modern-subscribe-modal__close" aria-label="{{ T "closeDropdown" }}">×</button>
+  <button type="button" class="subscribe-modal__close modern-subscribe-modal__close" aria-label="{{ T "close" }}">×</button>
   <h2 class="subscribe-modal__title" id="modern-subscribe-modal-title"></h2>
   <div class="subscribe-modal__content" id="modern-subscribe-modal-content"></div>
   <div class="subscribe-modal__actions"></div>
@@ -136,7 +136,14 @@
           modalContent.append(document.getElementById('cstate-subscription-template').content.cloneNode(true));
           break;
         case 'api':
-          setModal('{{ T "API" }}', '<p>{{ T "APIdescription" }}<br><code>{{ .Site.BaseURL }}index.json</code></p>', '<a href="https://github.com/cstate/cstate/wiki/API" target="_blank" rel="noopener noreferrer" class="btn btn--primary">{{ T "readDocumentation" }}</a><p>{{ T "APIdisclaimer" }}</p>');
+          var apiUrl = new URL({{ "index.json" | relURL }}, window.location.href).href;
+          setModal('{{ T "API" }}', '<p>{{ T "APIdescription" }}</p><p><code class="modern-api-url"></code></p>', '<button type="button" class="btn btn--primary" data-copy-api>{{ T "copy" }}</button> <a href="https://github.com/cstate/cstate/wiki/API" target="_blank" rel="noopener noreferrer" class="btn">{{ T "readDocumentation" }}<span class="sr-only"> ({{ T "opensInNewTab" }})</span></a><p>{{ T "APIdisclaimer" }}</p>');
+          modalContent.querySelector('.modern-api-url').textContent = apiUrl;
+          modalActions.querySelector('[data-copy-api]').addEventListener('click', function (event) {
+            var button = event.currentTarget;
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(apiUrl).then(function () { button.textContent = '{{ T "copied" }}'; });
+          });
           break;
         default:
           setModal(item.textContent.trim(), '<p>{{ T "subscribeDescription" }}</p>', '<button type="button" class="btn btn--primary">{{ T "copy" }}</button><p class="small-text">{{ T "embedDisclaimer" }}</p>');

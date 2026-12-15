@@ -11,7 +11,8 @@
 {{ $resolvedDate := "" }}
 {{ if .Params.informational }}
   {{ $statusText = T "informational" }}
-{{ else if .Params.Resolved }}
+{{ end }}
+{{ if .Params.Resolved }}
   {{ $resolvedTime := (time .Params.ResolvedWhen) }}
   {{ $timeDiff := (sub $resolvedTime.Unix .Date.Unix) }}
   {{ $days := div $timeDiff 86400 }}
@@ -22,7 +23,7 @@
     {{ $resolvedText = printf "%s %s" (T "resolved") (T "inUnderAMinute") }}
   {{ else }}
     {{ $resolvedText = printf "%s %s%s%dm" (T "resolvedAfter") (cond (gt $days 0) (printf "%dd " $days) "") (cond (gt $hours 0) (printf "%dh " $hours) "") $minutes }}
-    {{ if eq $severity "down" }}
+    {{ if and (eq $severity "down") (not .Params.informational) }}
       {{ $resolvedText = printf "%s %s" $resolvedText (T "ofDowntime") }}
     {{ end }}
   {{ end }}
@@ -31,7 +32,7 @@
   {{ else }}
     {{ $resolvedDate = dateFormat "January 2, 2006 at 3:04 PM" .Params.resolvedWhen }}
   {{ end }}
-{{ else }}
+{{ else if not .Params.informational }}
   {{ $resolvedText = T "downtimeOngoing" }}
 {{ end }}
 
@@ -48,14 +49,17 @@
     <div class="modern-issue-detail__meta">
       <span class="modern-issue-detail__meta-item">
         {{ partial "skins/modern/icon" (dict "name" "clock" "class" "modern-issue-detail__meta-icon") }}
-        {{ if .Site.Params.dateFormat }}
+        <span class="sr-only">{{ T "started" }}: </span>
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{- if .Site.Params.dateFormat -}}
           {{ dateFormat .Site.Params.dateFormat .Params.date }}
-        {{ else }}
-          {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-        {{ end }}
+        {{- else -}}
+          {{ .Date.Format "January 2, 2006 at 3:04 PM MST" }}
+        {{- end -}}
+        </time>
       </span>
       {{ if $resolvedText }}
-        <span class="modern-issue-detail__meta-item modern-issue-detail__meta-item--resolution" {{ if $resolvedDate }}title="{{ $resolvedDate }}"{{ end }}>
+        <span class="modern-issue-detail__meta-item modern-issue-detail__meta-item--resolution{{ if not .Params.Resolved }} modern-issue-detail__meta-item--open modern-issue-detail__meta-item--open-{{ $severity }}{{ end }}" {{ if $resolvedDate }}title="{{ $resolvedDate }}"{{ end }}>
           {{ partial "skins/modern/icon" (dict "name" (cond .Params.Resolved "check" $statusIcon) "class" "modern-issue-detail__meta-icon") }}
           {{ $resolvedText }}
         </span>
@@ -63,7 +67,7 @@
     </div>
 
     {{ if .Params.Affected }}
-      <div class="modern-issue-detail__tags" aria-label="{{ T "affectedSystems" }}">
+      <div class="modern-issue-detail__tags" role="group" aria-label="{{ T "affectedSystems" }}">
         {{ range .Params.Affected }}
           <a href="{{ printf "affected/%s/" (. | urlize) | relURL }}" class="tag modern-issue-detail__tag no-underline">{{ . }}</a>
         {{ end }}
@@ -76,7 +80,7 @@
   </div>
 
   {{ if eq .Params.severity "notice" }}
-    <aside class="modern-issue-detail__calendar" aria-label="{{ T "calendarEvent" }}">
+    <aside class="modern-issue-detail__calendar" aria-label="{{ T "calendarEvent" }}"{{ with .Params.resolvedWhen }} data-calendar-end="{{ (time .).Format "2006-01-02T15:04:05Z07:00" }}"{{ end }}>
       <div class="modern-issue-detail__calendar-copy">
         {{ partial "skins/modern/icon" (dict "name" "calendar" "class" "modern-issue-detail__calendar-icon") }}
         <div>
@@ -90,5 +94,12 @@
       </button>
     </aside>
     {{ partial "calendar-event-script.html" . }}
+    {{/* A finished maintenance window has nothing left to add to a calendar. */}}
+    <script>
+      (function () {
+        var block = document.querySelector('[data-calendar-end]');
+        if (block && Date.parse(block.getAttribute('data-calendar-end')) < Date.now()) block.hidden = true;
+      })();
+    </script>
   {{ end }}
 </article>

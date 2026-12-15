@@ -29,7 +29,7 @@
               <p class="modern-footer__heading">{{ T "subscribe" }}</p>
               {{ with .Site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
               {{ with .Site.Home.OutputFormats.Get "atom" }}<a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
-              {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ .Permalink }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
+              {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ "maintenance.ics" | relURL }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
               {{ with .Site.Home.OutputFormats.Get "json" }}<a href="{{ .Permalink }}">{{ T "API" }}</a>{{ end }}
             </nav>
           {{ end }}

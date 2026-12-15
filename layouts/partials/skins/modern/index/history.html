@@ -10,7 +10,8 @@
     <p>{{ T "noIncidentsDesc" }}</p>
   </section>
 {{ else }}
-  <p class="modern-history-empty" data-history-empty hidden>{{ T "noMatchingHistory" }}</p>
+  <p class="modern-history-empty" data-history-empty role="status" hidden>{{ T "noMatchingHistory" }}</p>
+  <p class="sr-only" role="status" data-history-status data-history-status-label="{{ T "historyShown" }}"></p>
 
   <div class="modern-incident-list modern-incident-list--combined" data-history-list data-history-limit="{{ $postsPerPage }}">
     {{ range first $postsPerPage $history }}
@@ -81,7 +82,7 @@
 
       function updateCount(types) {
         if (!countLabel) return;
-        countLabel.textContent = types.length === typeInputs.length ? countLabel.getAttribute('data-history-all-label') : String(types.length);
+        countLabel.textContent = types.length === typeInputs.length ? countLabel.getAttribute('data-history-all-label') : types.length + ' / ' + typeInputs.length;
       }
 
       function itemWithinRange(item, days) {
@@ -95,6 +96,7 @@
         return itemDate >= cutoff;
       }
 
+      var historyFiltered = false;
       function applyHistoryFilters() {
         var types = selectedTypes();
         var days = timeSelect ? timeSelect.value : 'all';
@@ -116,8 +118,13 @@
 
         updateCount(types);
         if (empty) empty.hidden = visible > 0;
+        var status = document.querySelector('[data-history-status]');
+        if (status && historyFiltered) status.textContent = visible + ' ' + status.getAttribute('data-history-status-label');
+        historyFiltered = true;
         list.hidden = visible === 0;
         list.classList.toggle('history-list--empty', visible === 0);
+        // Rows taken from the overflow template still show absolute dates.
+        if (typeof updateRelativeTimes === 'function') updateRelativeTimes();
       }
 
       typeInputs.forEach(function (input) {

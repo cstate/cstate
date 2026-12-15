@@ -3,6 +3,7 @@
 
 <body class="default list {{ partial "body-class" . }}">
 {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+<main id="main">
 	<header>
 		<div class="contain">
 			<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
@@ -10,7 +11,7 @@
 			<div class="padding"></div>
 
 			<!-- Hugo's Title (Fallback if JS is disabled) -->
-			<h1 class="clean" id="component-title">404 - {{ T "notFound" }}</h1>
+			<h1 class="clean" id="component-title">{{ T "pageNotFound" }}</h1>
 
 			<div class="padding"></div>
 
@@ -28,18 +29,8 @@
 			<div class="padding"></div>
 
 
-			{{ if .Site.Params.enableLastMod }}
-			<div class="contain center">
-				<small>{{ T "lastChecked" }}:
-					{{ if .Site.Params.dateFormat }}
-					{{ dateFormat .Site.Params.dateFormat now }}
-					{{ else }}
-					{{ now.Format "January 2, 2006 at 3:04 PM" }}
-					{{ end }}
-				</small>
-				<div class="padding"></div>
-			</div>
-			{{ end }}
+			<p class="center"><a href="{{ .Site.BaseURL }}" class="modern-notfound__home">{{ printf "%s %s" (T "goBack") .Site.Title }}</a></p>
+
 		</div>
 	</header>
 
@@ -129,6 +120,7 @@
 			});
 	</script>
 
+</main>
 	{{ partial "js" . }}
 	{{ partial "footer" . }}
 </body>

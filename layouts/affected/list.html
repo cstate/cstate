@@ -4,6 +4,7 @@
 
 <body class="default list affected-list {{ partial "body-class" . }}">
 {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+<main id="main">
 		{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}
 			{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
 			{{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
@@ -59,11 +60,11 @@
 						</div>
 					{{ end }}
 
-					<p class="modern-component-page__meta">{{ len .Pages }} {{ T "entries" }}, {{ T "newestToOldest" }}</p>
+					<p class="modern-component-page__meta">{{ len .Pages }} {{ cond (eq (len .Pages) 1) (T "entry") (T "entries") }}, {{ T "newestToOldest" }}</p>
 
 					{{ if not .Site.Params.disableComplexCalculations }}
 						{{ $resolved := first 5 (where (where .Pages "Params.section" "issue") "Params.resolved" "=" true) }}
-						{{ if gt (len $resolved) 0 }}
+						{{ if and (gt (len $resolved) 0) (eq $status "ok") }}
 							{{ $.Scratch.Set "counter" 0 }}
 							{{ range $resolved }}
 								{{ $t := (time .Params.ResolvedWhen) }}
@@ -93,15 +94,15 @@
 				</div>
 
 				{{ if gt $paginator.TotalPages 1 }}
-					<div class="modern-history-more">
+					<nav class="modern-pager" aria-label="{{ T "pagination" }}">
 						{{ if $paginator.HasPrev }}
-							<a href="{{ $paginator.Prev.URL }}#incidents" class="next-link">← {{ T "prev" }}</a>
-						{{ end }}
-						<span class="faded">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+							<a href="{{ $paginator.Prev.URL }}#incidents" class="modern-pager__link"><span aria-hidden="true">←</span> {{ T "prev" }}</a>
+						{{ else }}<span></span>{{ end }}
+						<span class="modern-pager__count">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
 						{{ if $paginator.HasNext }}
-							<a href="{{ $paginator.Next.URL }}#incidents" class="next-link">{{ T "next" }} →</a>
-						{{ end }}
-					</div>
+							<a href="{{ $paginator.Next.URL }}#incidents" class="modern-pager__link modern-pager__link--next">{{ T "next" }} <span aria-hidden="true">→</span></a>
+						{{ else }}<span></span>{{ end }}
+					</nav>
 				{{ end }}
 			{{ end }}
 			<div class="padding"></div>
@@ -234,6 +235,7 @@
 	</div>
 	{{ end }}
 
+</main>
 	{{ partial "js" . }}
 	{{ partial "footer" . }}
 </body>

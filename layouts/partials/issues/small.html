@@ -7,7 +7,7 @@
   {{ if .Params.Resolved }}
     {{ $icon = "check" }}
     {{ $statusClass = "resolved" }}
-    {{ $tooltipTitle = T "resolved" }}
+    {{ $tooltipTitle = "" }}
     {{ $t := (time .Params.ResolvedWhen) }}
     {{ $timeDiff := (sub $t.Unix .Date.Unix) }}
     {{ $days := div $timeDiff 86400 }}
@@ -38,7 +38,7 @@
   {{ end }}
 
   <a href="{{ .Permalink }}" class="issue modern-incident modern-incident--archive no-underline" data-history-item data-history-kind="incident" data-history-type="incident" data-history-date="{{ .Date.Format "2006-01-02" }}">
-    <span class="modern-incident__mark modern-incident__mark--{{ $statusClass }}" aria-label="Incident">
+    <span class="modern-incident__mark modern-incident__mark--{{ $statusClass }}" aria-hidden="true">
       {{ partial "skins/modern/icon" (dict "name" $icon "class" "modern-incident__mark-icon") }}
       {{ partial "history/icon-tooltip.html" (dict "title" $tooltipTitle "detail" $tooltipDetail) }}
     </span>
@@ -46,6 +46,7 @@
       {{ if .Params.informational }}
         <span class="modern-incident__badge modern-incident__badge--info">{{ T "informational" }}</span>
       {{ end }}
+      <span class="sr-only">{{ T "recordType_incident" }}{{ with $tooltipTitle }}, {{ . }}{{ end }}{{ with $tooltipDetail }}, {{ . }}{{ end }}: </span>
       <span class="modern-incident__title">{{ .Title }}</span>
       {{ if not .Params.informational }}
         <span class="modern-incident__status modern-incident__status--{{ $statusClass }}">
@@ -53,13 +54,13 @@
         </span>
       {{ end }}
     </span>
-    <small class="date modern-incident__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
+    <time class="date modern-incident__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ .Date.Format "2006-01-02T15:04:05Z" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
       {{ if .Site.Params.dateFormat }}
         {{ dateFormat .Site.Params.dateFormat .Params.date }}
       {{ else }}
         {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
       {{ end }}
-    </small>
+    </time>
   </a>
 {{ else }}
 <a href="{{ .Permalink }}" class="issue no-underline">
