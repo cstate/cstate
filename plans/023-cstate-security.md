@@ -1,6 +1,6 @@
 # cState Security — plan, 2026-12-13
 
-Status: **MonitorBot module and web console built on 2026-12-15 (phases 1 to 3, plus the fix-diff and hand-off routes of phase 4). Website pages built. Apps, CLI, GitHub App and cState Cloud relay not built.** Build status is in section 18. Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
+Status: **MonitorBot module and web console built on 2026-12-15 (phases 1 to 3, the fix-diff and hand-off routes of phase 4, reachability and batch mode). Website pages built. Apps, CLI, GitHub App and cState Cloud relay not built.** Build status is in section 18. Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
 
 ## 1. What it is
 
@@ -315,8 +315,10 @@ Built in MonitorBot (`monitorbot/security/`, contract in `monitorbot/docs/securi
 - AI scan: Anthropic native adapter and an OpenAI-compatible adapter (OpenAI, Gemini, DeepSeek, OpenRouter); map, hunt and verify with read-only tools (12 calls); price table, three budget caps, estimate, resumable jobs, quality warning per provider.
 - `security` permission, alert rules, `security.*` outbound events, cState Cloud webhook push title, optional on-call page, digest.
 - Fix diff (`POST /findings/{id}/fix`) and the hand-off prompt (`POST /findings/{id}/agent`).
+- Reachability (phase 5 in the plan, built early): a text search for npm, Go and Rust, and a triage-model question for the rest. `not_used` stops the push but keeps the finding.
+- Batch mode (Claude, OpenAI, Gemini): one job each for the map, the hunt and the verify pass. The scan waits without a slot and carries on by itself. The verifier has no tools in this mode.
 - Web console Security view. Website page `/monitor/security/` and the Security pane in the working Mac and iPhone demos.
 
-Not built: the Mac and iPhone apps' real Security pane, `cstate security` CLI, GitHub App and its cloud relay, PR checks and fix PRs, reachability check, batch mode for the AI providers, the Docker image binaries pinned by checksum, the fixed quality test set and its recorded runs (section 15), Opengrep rules beyond 6 YAML rules (the 38 built-in rules always run), incremental scan of the units that import a changed file (only changed files and their hot spots run).
+Not built: the Mac and iPhone apps' real Security pane, `cstate security` CLI, GitHub App and its cloud relay, PR checks and fix PRs, the Docker image binaries pinned by checksum, the fixed quality test set and its recorded runs (section 15), Opengrep rules beyond 6 YAML rules (the 38 built-in rules always run), incremental scan of the units that import a changed file (only changed files and their hot spots run).
 
 Differences from the plan: routes sit under `/v1/security` (the API prefix is `/v1`); the SARIF route also takes a token with `security` and `ci`; the Dependencies update column uses "newest in the same major" instead of "newest in range"; the secret step has built-in token formats when Gitleaks is missing.
