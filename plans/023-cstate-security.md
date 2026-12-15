@@ -319,6 +319,17 @@ Built in MonitorBot (`monitorbot/security/`, contract in `monitorbot/docs/securi
 - Batch mode (Claude, OpenAI, Gemini): one job each for the map, the hunt and the verify pass. The scan waits without a slot and carries on by itself. The verifier has no tools in this mode.
 - Web console Security view. Website page `/monitor/security/` and the Security pane in the working Mac and iPhone demos.
 
-Not built: the Mac and iPhone apps' real Security pane, `cstate security` CLI, GitHub App and its cloud relay, PR checks and fix PRs, the Docker image binaries pinned by checksum, the fixed quality test set and its recorded runs (section 15), Opengrep rules beyond 6 YAML rules (the 38 built-in rules always run), incremental scan of the units that import a changed file (only changed files and their hot spots run).
+Not built: the fixed quality test set and its recorded runs (section 15), Opengrep rules beyond 6 YAML rules (the 38 built-in rules always run), incremental scan of the units that import a changed file (only changed files and their hot spots run), a reverse proxy and private-page sign-in for hosted workspaces, and hosted scanning on cState's servers (the provisioning code exists and is off). Not run against the real services: the GitHub API, a deployed cState Cloud, Docker, APNs, and the Gitleaks and Opengrep binaries in the image.
 
 Differences from the plan: routes sit under `/v1/security` (the API prefix is `/v1`); the SARIF route also takes a token with `security` and `ci`; the Dependencies update column uses "newest in the same major" instead of "newest in range"; the secret step has built-in token formats when Gitleaks is missing.
+
+## 19. Build status, second round, 2026-12-15
+
+Built after section 18:
+
+- **GitHub App and PR checks (phase 4).** MonitorBot: repositories link to an installation, signed events queue push scans and PR checks (Check Run "cState Security", 50 annotations at most, new findings only, fail level, fork PRs ignored), fix PRs (off by default, 5 files at most), `PUT /api/limits` with `security_repos`, `read_only` and `stopped`, scans with `ai: false`, a CI token role that starts static scans, `first_scan_id`. Cloud: the GitHub webhook and relay, installation linking with OAuth proof, short-lived tokens for MonitorBot, the three security push kinds, hosted workspace provisioning behind a driver (off by default).
+- **CLI.** `cstate security` with scan, findings, deps, providers, budget, SARIF, SBOM, `ci` and MCP tools.
+- **Apps.** The Security pane in the Mac app (Findings, Dependencies, Repositories, Setup, finding sheet, Send to agent through Terminal) and the Security row and screens in the iPhone and iPad app, built on the real API.
+- **Docker image.** Gitleaks 8.30.1 and Opengrep 2.1.0 pinned by SHA-256.
+
+Owner steps before PR checks work for anyone: create the GitHub App "cState Security" on github.com (webhook `https://cloud.cstate.app/api/github/webhook`, callback `https://cloud.cstate.app/github/setup` with OAuth during install on, permissions Contents read, Metadata read, Pull requests write, Checks write, events Push and Pull request), set the `GITHUB_APP_*` variables in Cloud, and deploy Cloud. The `HOSTING_*` variables stay off until a proxy exists.
