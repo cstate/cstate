@@ -4,7 +4,7 @@
 
 ## Open plans — 2026-12-13
 
-- [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Plan only.
+- [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Built in MonitorBot and the website; apps and CLI not built.
 - [024 — Backend wiring](024-backend-wiring.md): what cState Cloud has, what is missing for hosted workspaces, and the order of work. Plan only.
 
 ## New implementation plan — 2026-10-29

@@ -1,6 +1,6 @@
 # cState Security — plan, 2026-12-13
 
-Status: **plan only, nothing built.** Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
+Status: **MonitorBot module and web console built on 2026-12-15 (phases 1 to 3, plus the fix-diff and hand-off routes of phase 4). Website pages built. Apps, CLI, GitHub App and cState Cloud relay not built.** Build status is in section 18. Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
 
 ## 1. What it is
 
@@ -300,7 +300,23 @@ Phase 1 needs nothing from plan 024 for self-hosters. Push for security events n
 ## 17. Open decisions
 
 1. **Plan limits — decided 2026-12-13.** No repository on a free hosted plan. A MonitorBot that the customer runs on an own server or computer scans for free, with no repository limit from cState. Starter 3 repositories, Team 15. AI cost always on the customer's key.
-2. **Name on the site:** "Security" or "cState Security".
+2. **Name on the site — decided 2026-12-15.** "Security", a feature of cState Monitor, at `/monitor/security/`. No new product lockup.
 3. **Hosted AI.** Proposal: never resell AI. Own key only.
 4. **Fix PRs.** Proposal: not before phase 4, and off by default.
-5. **Store.** JSON store or SQLite for the security module (phase 0 decides).
+5. **Store — decided 2026-12-15.** Plain JSON files with atomic writes, one file per repository. No SQLite in the first release. Revisit above about 50,000 findings in one repository.
+
+## 18. Build status, 2026-12-15
+
+Built in MonitorBot (`monitorbot/security/`, contract in `monitorbot/docs/security-v7.md`, routes under `/v1/security`):
+
+- Repositories by HTTPS token, SSH deploy key or local path; shallow untrusted checkout; change detection with `git ls-remote` every 5 minutes.
+- Lockfile parsers for npm, pnpm, Yarn, Composer, Bundler, Poetry, uv, pip requirements, Go, Cargo and Swift Package Manager; OSV, EPSS and KEV; the 30-minute advisory watch; update list from deps.dev and Packagist.
+- Secrets (10 built-in token formats; Gitleaks when installed), patterns (38 own rules; Opengrep when installed), SARIF 2.1.0 import and export, CycloneDX export.
+- AI scan: Anthropic native adapter and an OpenAI-compatible adapter (OpenAI, Gemini, DeepSeek, OpenRouter); map, hunt and verify with read-only tools (12 calls); price table, three budget caps, estimate, resumable jobs, quality warning per provider.
+- `security` permission, alert rules, `security.*` outbound events, cState Cloud webhook push title, optional on-call page, digest.
+- Fix diff (`POST /findings/{id}/fix`) and the hand-off prompt (`POST /findings/{id}/agent`).
+- Web console Security view. Website page `/monitor/security/` and the Security pane in the working Mac and iPhone demos.
+
+Not built: the Mac and iPhone apps' real Security pane, `cstate security` CLI, GitHub App and its cloud relay, PR checks and fix PRs, reachability check, batch mode for the AI providers, the Docker image binaries pinned by checksum, the fixed quality test set and its recorded runs (section 15), Opengrep rules beyond 6 YAML rules (the 38 built-in rules always run), incremental scan of the units that import a changed file (only changed files and their hot spots run).
+
+Differences from the plan: routes sit under `/v1/security` (the API prefix is `/v1`); the SARIF route also takes a token with `security` and `ci`; the Dependencies update column uses "newest in the same major" instead of "newest in range"; the secret step has built-in token formats when Gitleaks is missing.
