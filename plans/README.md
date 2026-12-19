@@ -6,7 +6,8 @@
 
 - [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Built in MonitorBot and the website; apps and CLI not built.
 - [024 — Backend wiring](024-backend-wiring.md): what cState Cloud has, what is missing for hosted workspaces, and the order of work. Plan only.
-- [025 — Every agent skill in cState](025-skills-catalog.md): one search over local, team, server and skills.sh skills, with install, update and remove through `npx skills`. Plan only, 2026-12-19.
+- [025 — Every agent skill in cState](025-skills-catalog.md): one search over local, team, server and skills.sh skills, with install, update and remove through `npx skills`. In progress, 2026-12-19.
+- [026 — iPhones and iPads in Devices](026-iphones-in-devices.md): the Mac's Devices pane lists the account's phones with battery and storage, and can ping them, send a link or text, and ask for a fresh status. In progress, 2026-12-19.
 
 ## New implementation plan — 2026-10-29
 

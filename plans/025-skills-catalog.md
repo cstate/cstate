@@ -1,6 +1,11 @@
 # Every agent skill in cState, through `npx skills` — plan, 2026-12-19
 
-Status: **plan.** Nothing in this document is built.
+Status: **in progress.** Decisions of 2026-12-19:
+
+- **App Store build:** Install copies the `npx skills` command (4.7). No Swift installer.
+- **Telemetry:** off by default. A setting turns it on (4.8).
+- **One home for cState skills:** `cstate-ai-skills`. The copies in `cstate-cli/skills/` and the static Cloud picks are deprecated and then removed (4.6, phase 6).
+- **Upstream:** phase 7 stays in the plan. The pull request to vercel-labs/skills is opened only after a last check with Mantas.
 
 ## 1. Goal
 
@@ -92,7 +97,8 @@ Team and server skills have no public source, so `skills` cannot fetch them. cSt
 ### 4.6 Cloud and staff picks
 
 - **Staff picks become references.** `resources/skills/` holds one `picks.json`: catalogue id, category, systems and a short cState note. `GET skills/featured` returns these. The files come from skills.sh.
-- **One cState source.** `cstate-ai-skills` holds every cState skill. `cstate-cli/skills/` is deleted and `cstate-security` moves into `cstate-ai-skills`. The cState picks point at `cstate/cstate-ai-skills/<slug>`.
+- **One cState source.** `cstate-ai-skills` holds every cState skill. `cstate-security` moves into `cstate-ai-skills`. `cstate-cli/skills/` keeps only a README that points there for one release, then goes. The cState picks point at `cstate/cstate-ai-skills/<slug>`.
+- **Deprecation order.** 1) `cstate-ai-skills` gets every skill and the newest text. 2) Old copies point there. 3) The Cloud picks switch to references. 4) The old copies are deleted.
 - **Origin on team skills.** New nullable columns on `skills`: `origin_source`, `origin_skill`, `origin_hash`. "Add to team" from a public skill fills them. The team page then shows "Update from vercel-labs/agent-skills" when the public hash changes.
 - The apps are not released with the account yet, so the `skills/featured` shape can change without a version.
 
@@ -100,8 +106,8 @@ Team and server skills have no public source, so `skills` cannot fetch them. cSt
 
 The sandbox gives the App Store build read-only access to the home folder. Today its Install and Move to Trash buttons write there and fail.
 
-- **Recommended.** The App Store build searches, shows details and audits, and lists installed skills. Install copies the exact command, for example `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code,codex -y`. FSEvents shows the result when the person runs it. Remove copies `npx skills remove`.
-- **Alternative.** A Swift writer that copies the `skills` layout and lock format. It works in the sandbox with a read-write bookmark, but it must follow every upstream change by hand.
+- **Decided.** The App Store build searches, shows details and audits, and lists installed skills. Install copies the exact command, for example `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -g -a claude-code,codex -y`. FSEvents shows the result when the person runs it. Remove copies `npx skills remove`.
+- **Not chosen.** A Swift writer that copies the `skills` layout and lock format. It would work in the sandbox with a read-write bookmark, but it must follow every upstream change by hand.
 
 ### 4.8 Security and privacy
 
@@ -178,7 +184,11 @@ Later, not in this plan: Spotlight items for installed skills, an App Intent "Fi
 - **Rate limits.** Unknown per-IP limit on search. Debounce, cache and a back-off on HTTP 429.
 - **Privacy.** Search queries leave the Mac. Telemetry stays off unless the person turns it on.
 
-## 7. Check in phase 0
+## 7. Coordination
+
+On 2026-12-19 another session adds labels to skills and prompts in `CStateUI` (`CSSkills.swift`, `CSMacSkills.swift`, `CSPhoneSkills.swift`, `CSCloud.swift`) and staff-pick cards in Cloud. New skill code goes into new files first. The Skills pane is changed after that work is committed.
+
+## 8. Check in phase 0
 
 1. `skills add <local folder>` records a source that `skills check` and `skills update` can read again later, including a path with a space (`Application Support`).
 2. `/api/download/{owner}/{repo}/{slug}` returns files for any public GitHub repository, not only the fast-path owners.
