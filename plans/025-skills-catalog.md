@@ -91,7 +91,7 @@ Team and server skills have no public source, so `skills` cannot fetch them. cSt
 
 - `~/Library/Application Support/cState/Skills/<team|server>/<id>/<slug>/` holds the current files of each team or server skill that the person installed.
 - Install runs `skills add <mirror folder> --skill <slug> -g -a <agents> -y --json`. The lock records a local source.
-- When the team changes a skill, cState updates the mirror. Then `skills check` reports an update, in cState and in the terminal, and `skills update` applies it.
+- `skills` 1.11.0 locks a local source with `sourceType: local` and no `skillPath`, and `skills check` and `skills update` skip it as "Local path" (phase 0, item 1: no). So cState finds team and server updates itself, by checksum, as the Skills pane does today. It applies an update by refreshing the mirror and running `add` again. The terminal does not report these updates until upstream checks local sources (phase 7).
 - When a skill leaves the team, cState shows "Removed from team" and offers Remove. It never deletes on its own.
 
 ### 4.6 Cloud and staff picks
@@ -173,6 +173,13 @@ Size: S is up to 2 days, M up to 4, L up to 7.
 
 Phases 1 and 2 can run at the same time after phase 0. Phase 3 needs phase 1. Phases 4 and 5 need phase 3. Phases 6 and 7 can run at any time.
 
+### Progress, 2026-12-19
+
+- **Phase 3, helper:** built. `cstate _skills-helper` (or `node lib/skills-helper.js`) takes one JSON request with `op` = version, agents, installed, search, add, remove, check or update. The direct Mac build bundles it in `Contents/Resources/cstate-skills` with the pinned packages. Check and update read the CLI text, so their states other than `updated` are approximate.
+- **Phase 2, catalogue:** a skills.sh tab in the Mac Skills pane searches, shows audits and files, and installs through the helper. The App Store build and a Mac without Node 22.20 copy the command. The single merged list with local, team and server results waits for phase 1.
+- **Phase 6, in part:** `cstate skills search` and the MCP tool `cstate_search_skills` ship in the CLI. `cstate-security` moved to `cstate-ai-skills`, and `cstate-cli/skills/` holds only a README that points there. Staff picks as references wait for the labels work in Cloud.
+- **Not started:** phases 1, 4, 5, 7 and 8.
+
 Later, not in this plan: Spotlight items for installed skills, an App Intent "Find a skill", a Cloud search cache if per-IP limits hurt, and a cState Security scan of a skill before install.
 
 ## 6. Risks
@@ -190,7 +197,7 @@ On 2026-12-19 another session adds labels to skills and prompts in `CStateUI` (`
 
 ## 8. Check in phase 0
 
-1. `skills add <local folder>` records a source that `skills check` and `skills update` can read again later, including a path with a space (`Application Support`).
+1. `skills add <local folder>` records a source that `skills check` and `skills update` can read again later, including a path with a space (`Application Support`). **No:** see 4.5.
 2. `/api/download/{owner}/{repo}/{slug}` returns files for any public GitHub repository, not only the fast-path owners.
 3. The per-IP limit of `/api/search` at one request per 250 ms of typing.
 4. `skills update <name> -g -y` updates one skill without prompts, and its exit codes.

@@ -52,7 +52,7 @@ A new pair next to the Mac relay, with the same rules.
 - **Status JSON** (`CSPhoneStatus`): `model`, `modelName`, `kind` (phone or pad), `system`, `appVersion`, `battery` (0–1 or null), `batteryState` (unplugged, charging, full, unknown), `lowPower`, `thermal` (nominal, fair, serious, critical), `storageFree`, `storageTotal`, `network` (wifi, cellular, wired, none), `expensive`, `constrained`, `notifications` (allowed, off), `reportedAt`.
 - **Device id.** A UUID made once and kept in the Keychain, so it survives a reinstall.
 - **When it reports.** On launch and on return to the foreground. When battery level, charging or Low Power Mode changes while the app runs. On the background refresh task. On a `phone.refresh` push. At most once a minute, except on a push.
-- **Setting.** "Show this iPhone on my Macs" in the account section. On by default when signed in. Off deletes the row (`DELETE`).
+- **Setting.** "Show this iPhone on my other devices" on the Devices screen. On by default when signed in. Off deletes the row (`DELETE`).
 - **Answers.** `CS_PHONE_PING` shows a plain alert. `CS_PHONE_SEND` offers Open (for a link) and Copy. A tap on the alert opens the link.
 
 ### 4.3 Mac: Devices pane
@@ -78,6 +78,11 @@ A new pair next to the Mac relay, with the same rules.
 | 4 | iPhone Devices screen | cstate-ios | This iPhone and other phones show |
 | 5 | Without an account: a `PhoneStatus` record in CloudKit for paired devices | cstate-ios, cstate-macos | A paired iPhone shows on a Mac with no account. Needs the CloudKit schema deployed in the CloudKit Console |
 | 6 | Privacy texts, App Store privacy answers, website | cstate-ios, cstate-macos, cstate-web | Texts name the new data: battery, storage, device model |
+
+### Progress, 2026-12-19
+
+- **Phases 1 to 4:** built, and both apps compile. Not yet checked with a real iPhone, a real APNs push or two devices on one account.
+- **Phases 5 and 6:** not started.
 
 ## 6. Risks
 
