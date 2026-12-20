@@ -168,7 +168,7 @@ Size: S is up to 2 days, M up to 4, L up to 7.
 | 4 | Team and server skills through the mirror (4.5) and origin columns (4.6) | cstate-macos, cstate-cloud | M | A team edit makes `npx skills check -g` report an update |
 | 5 | iPhone and iPad search and Install on Mac (4.9) | cstate-ios, cstate-macos | M | A phone install appears in the Mac's `~/.agents/.skill-lock.json` |
 | 6 | Staff picks as references, one cState skills repo, CLI search and MCP tools (4.6, 4.10) | cstate-cloud, cstate-ai-skills, cstate-cli | M | `GET skills/featured` returns catalogue ids. `cstate-cli/skills/` is gone |
-| 7 | Upstream: follow #664 (`check --json`), #958 (`outdated --json`), #1443 (local-folder updates) and #2906 (`checkUpdates`, `updateSkills`). Our own PR adds only `--json` for `remove` and `update` | vercel-labs/skills | S | The helper drops its text parsing |
+| 7 | Upstream: follow #664 (`check --json`), #958 (`outdated --json`), #1443 (local-folder updates) and #2906 (`checkUpdates`, `updateSkills`). Our own PR adds only `--json` for `remove` and `update`: vercel-labs/skills#3220, open  vercel-labs/skills | S | The helper drops its text parsing |
 | 8 | App Store build (4.7), privacy texts, website and docs | cstate-macos, cstate-ios, cstate-web | S | The App Store build writes nothing to the home folder. `skills.astro` describes only what ships |
 
 Phases 1 and 2 can run at the same time after phase 0. Phase 3 needs phase 1. Phases 4 and 5 need phase 3. Phases 6 and 7 can run at any time.
