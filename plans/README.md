@@ -7,7 +7,8 @@
 - [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Built in MonitorBot, the website, the apps, the CLI and cState Cloud. The GitHub App waits for a Cloud deploy.
 - [024 — Backend wiring](024-backend-wiring.md): what cState Cloud has, what is missing for hosted workspaces, and the order of work. Plan only.
 - [025 — Every agent skill in cState](025-skills-catalog.md): one search over local, team, server and skills.sh skills, with install, update and remove through `npx skills`. In progress, 2026-12-19.
-- [026 — iPhones and iPads in Devices](026-iphones-in-devices.md): the Mac's Devices pane lists the account's phones with battery and storage, and can ping them, send a link or text, and ask for a fresh status. In progress, 2026-12-19.
+- [026 — iPhones and iPads in Devices, second version](026-iphones-in-devices.md): why no iPhone shows on the Mac, linking through the cState account as well as iCloud, and what iOS lets the Mac do. The first version is built but not reachable; the second is plan only, 2026-12-22.
+- [027 — Floating Panel, second version](027-floating-panel.md): the Mac's floating panel with calm tab changes, readable notes, paged prompts, compact Mac stats with an attention dot, and full customization. Built 2026-12-22, not released.
 - [028 — Security, second part](028-security-autopilot.md): responses in minutes by agents and named commands (opencode first), server watch, attack surface, suppliers and news, and security tests. Built 2026-12-22, not released.
 
 ## New implementation plan — 2026-10-29
