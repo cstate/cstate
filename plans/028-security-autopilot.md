@@ -106,7 +106,7 @@ Borg sells attack surface, dependency verdicts, PR reviews and pentests ($900 to
 
 1. **Release.** MonitorBot, then `cstate-cli`, then the apps, then the website pages. Cloud must be deployed before the new pushes arrive.
 2. **One real week** on the cState repositories and both servers, in learning mode. Count how many asks were useless.
-3. **Linux.** Run the sandbox and the systemd service on a real server.
+3. **Linux.** Run the sandbox as a normal user, with the AppArmor profile.
 4. **Identity watch.** This is the gap that the Ivanti case shows. Read the list of third-party apps in Microsoft 365, Google Workspace and GitHub, with their permissions. Report a new app, a new permission and a sign-in from a new network. Link each app to its supplier, so a breach already has its block prepared.
 5. **Contain on servers.** Ready recipes with undo: office addresses only, stop a site, block an outgoing address.
 6. **Key rotation.** A leaked secret should end as "replaced", not as a page. Start with GitHub, Cloudflare and AWS keys.
@@ -115,7 +115,7 @@ Borg sells attack surface, dependency verdicts, PR reviews and pentests ($900 to
 
 ## 9. Not tested
 
-- Linux sandbox and `runner service install`.
+- The Linux sandbox for a user other than root on Ubuntu. It needs an AppArmor profile. As root, the sandbox, the jobs and `runner service install` passed on Ubuntu 24.04 on 2026-12-22.
 - pnpm, Yarn, Cargo, Go, uv and Poetry updates.
 - A real pull request on GitHub, real Cloudflare, real Microsoft 365, Copilot, Cursor and a GitHub workflow.
 - Local models in the runner.
