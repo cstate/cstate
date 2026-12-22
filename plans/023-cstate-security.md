@@ -1,6 +1,6 @@
 # cState Security — plan, 2026-12-13
 
-Status: **MonitorBot module and web console built on 2026-12-15 (phases 1 to 3, the fix-diff and hand-off routes of phase 4, reachability and batch mode). Website pages built. Apps, CLI, GitHub App and cState Cloud relay not built.** Build status is in section 18. Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
+Status: **MonitorBot module and web console built on 2026-12-15 (phases 1 to 3, the fix-diff and hand-off routes of phase 4, reachability and batch mode). Website pages built. Apps, CLI, GitHub App and cState Cloud relay built in a second round (section 19).** Build status is in sections 18 and 19. The next part is [plan 028](028-security-autopilot.md). Research date: 2026-12-13. Prices, limits and model names change fast. Check each one again before the phase that uses it.
 
 ## 1. What it is
 

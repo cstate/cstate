@@ -4,10 +4,11 @@
 
 ## Open plans — 2026-12-13
 
-- [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Built in MonitorBot and the website; apps and CLI not built.
+- [023 — cState Security](023-cstate-security.md): advisory and update watch, secrets, and an AI code scan with the customer's own key. Built in MonitorBot, the website, the apps, the CLI and cState Cloud. The GitHub App waits for a Cloud deploy.
 - [024 — Backend wiring](024-backend-wiring.md): what cState Cloud has, what is missing for hosted workspaces, and the order of work. Plan only.
 - [025 — Every agent skill in cState](025-skills-catalog.md): one search over local, team, server and skills.sh skills, with install, update and remove through `npx skills`. In progress, 2026-12-19.
 - [026 — iPhones and iPads in Devices](026-iphones-in-devices.md): the Mac's Devices pane lists the account's phones with battery and storage, and can ping them, send a link or text, and ask for a fresh status. In progress, 2026-12-19.
+- [028 — Security, second part](028-security-autopilot.md): dependency updates that merge themselves, server watch, attack surface and pentests on demand, with what to copy from Borg. Plan only, 2026-12-22.
 
 ## New implementation plan — 2026-10-29
 
