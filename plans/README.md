@@ -13,7 +13,7 @@
 - [029 — Network page in This Mac](029-network-page.md): which apps use the network, which companies are on the other side, and which ports are open. All six steps built, 2026-12-23, not released. Site names wait for permission from Apple.
 - [030 — AI threats in the security center](030-ai-threats.md): a Threats tab with 26 threats, what to do first for each, and what can go offline. Built 2026-12-23, not released.
 - [031 — Agent work](031-agent-work.md): one task queue for many agents and any model (DeepSeek Harness too), plans that you approve, schedules, and events from Sentry, ploi, webhooks and lara. Plan only, 2026-12-23.
-- [032 — The web portal does what the apps do](032-web-portal-parity.md): devices, overview, inbox, monitors, incidents, on call and security on cloud.cstate.app, in six phases. Plan only, 2026-12-23. The state dots in section 7 are built, not released.
+- [032 — The web portal does what the apps do](032-web-portal-parity.md): devices, overview, inbox, monitors, incidents, on call and security on cloud.cstate.app, in six phases. Built and released 2026-12-23.
 
 ## New implementation plan — 2026-10-29
 

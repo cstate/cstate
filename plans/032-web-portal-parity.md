@@ -1,6 +1,6 @@
 # The web portal does what the apps do — plan, 2026-12-23
 
-Status: **plan only**, except section 7 (state dots), which is built and not released.
+Status: **built and released on 2026-12-23.** The last fixes wait for the next deploy. Section 10 lists what differs from this plan and what is not proven yet.
 
 The owner's words: the web portal should do about the same as the Mac and iPhone apps, without the local parts such as AI inference.
 
@@ -167,7 +167,39 @@ One rule on Mac, iPhone and web: **a colored dot comes first, then the word.**
 | Cloud is down, so the web cannot show incidents | The apps and the public page talk to the server directly |
 | A server behind a VPN | Question 1 |
 
-## 9. Questions for the owner
+## 9. Questions for the owner (answered)
 
 1. **Servers that Cloud cannot reach.** Recommended: the web says so and links to the app. The other way is an outgoing connection from MonitorBot to Cloud, which is a larger piece of work.
 2. **Lock, restart and shut down a Mac from the web.** Recommended: allow them, with a fresh sign-in each time.
+
+The owner said yes to both on 2026-12-23.
+
+## 10. What was built, and what differs
+
+All six phases are on cloud.cstate.app. A push to `main` of `cstate-cloud` deploys by itself.
+
+### Order of release
+
+1. MonitorBot `v7` first. An older server does not know the pass of a person, so its log shows the token and not the name.
+2. Then Cloud. Keep `MONITOR_ALLOW_PRIVATE_ADDRESSES` unset in production. It exists for local work only.
+
+### What stays in the apps
+
+- Agent chats of a Mac. The web never shows them.
+- Servers that Cloud cannot reach. The page says so and links to the app.
+- Making or editing security rules, runners and connections. The web turns rules on and off, and pauses runners.
+- Penetration tests, decoys, the backup job, scan budgets and repositories over SSH.
+
+### What works in another way than planned
+
+- Browser notifications need an open cState page. Android has none, because its browsers need a service worker for them.
+- A finding can be dismissed or snoozed on its own page, not from the list. An update cannot be dismissed, because the server has no such action.
+- Red is also used for urgent findings, and amber for a server that stopped reporting, as in the apps.
+
+### Not proven on a real MonitorBot
+
+These ran only against a test server with made-up data:
+
+- A successful approve or deny of a security response.
+- A fix pull request, a suggested fix, and the list of GitHub repositories.
+- An AI key that the provider accepts.

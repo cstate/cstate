@@ -229,7 +229,11 @@ Added on 2026-12-23 after the first build. They show when someone answers yes or
 - **Do:** never give a code, remove unknown devices and numbers, a recovery contact, Advanced Data Protection, two security keys. One order for an account that is taken.
 - **Source:** [Apple on fake calls](https://support.apple.com/en-us/102568), [Malwarebytes](https://www.malwarebytes.com/blog/news/2026/02/apple-pay-phish-uses-fake-support-calls-to-steal-payment-details).
 
-**Missing:** a check in the Mac app that reads FileVault, firewall, updates and screen lock of its own Mac. Not built.
+**This Mac.** The Mac app reads four settings of its own Mac: FileVault, the firewall, macOS updates and the screen lock. They show in the block **This Mac** and in threats 20, 21 and 22, with a button that opens the right page of System Settings.
+
+- The readings stay in the memory of that Mac. They go to no server and never tick a step, because a step counts for the whole team.
+- The App Store version cannot read them. In its sandbox `fdesetup` says "Off" when FileVault is on. That version shows what each setting should be and opens the page.
+- A screen lock counts as slow after more than one minute. A waiting new big macOS is not a missing update.
 
 ### Other devices at work and at home
 
