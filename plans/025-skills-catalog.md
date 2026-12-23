@@ -176,7 +176,7 @@ Phases 1 and 2 can run at the same time after phase 0. Phase 3 needs phase 1. Ph
 ### Progress, 2026-12-19
 
 - **Phase 3, helper:** built. `cstate _skills-helper` (or `node lib/skills-helper.js`) takes one JSON request with `op` = version, agents, installed, search, add, remove, check or update. The direct Mac build bundles it in `Contents/Resources/cstate-skills` with the pinned packages. Check and update read the CLI text, so their states other than `updated` are approximate.
-- **Phase 2, catalogue:** a skills.sh tab in the Mac Skills pane searches, shows audits and files, and installs through the helper. The App Store build and a Mac without Node 22.20 copy the command. The single merged list with local, team and server results waits for phase 1.
+- **Phase 2, catalogue:** the Browse tab in the Mac Skills pane lists popular and trending skills (`/api/skills/all-time/0` and `/api/skills/trending/0`, no token, no documentation), filters them, shows makers (`/api/search?owner=`) and searches, shows audits and files, and installs through the helper. The App Store build and a Mac without Node 22.20 copy the command. The single merged list with local, team and server results waits for phase 1.
 - **Phase 6, in part:** `cstate skills search` and the MCP tool `cstate_search_skills` ship in the CLI. `cstate-security` moved to `cstate-ai-skills`, and `cstate-cli/skills/` holds only a README that points there. Staff picks as references wait for the labels work in Cloud.
 - **Phase 7:** comments of support on #664, #958 and #1443 posted 2026-12-19. A PR for `remove --json` and `update --json` is in preparation.
 - **Not started:** phases 1, 4, 5 and 8.

@@ -203,7 +203,6 @@ Phase 1 comes first and ships alone. Phase 3 starts with finding 9, because it i
 
 ## 6. Steps only the owner can do
 
-- Deploy cState Cloud with its three new migrations. The scheduler must run `phones:check`. Until then production lists no app for passkeys.
 - Make a Developer ID provisioning profile for the direct Mac build. The App IDs have Associated Domains and Time Sensitive Notifications since 2026-12-22, and a development profile exists.
 - Run tests A to D on a real iPhone.
 - Request the `user-assigned-device-name` entitlement. It needs screenshots of Devices, so after phase 2.
@@ -219,6 +218,7 @@ Phase 1 comes first and ships alone. Phase 3 starts with finding 9, because it i
 - A page push decodes in the app's Live Activity types.
 - The shared shortcut opens from its link on iOS 18.6 and runs the cState action.
 - The CloudKit schema is in Development and Production since 2026-12-22. No real record was tested.
+- cState Cloud is live with this work since 2026-12-22 (`a05ac19`), and its passkey file lists both apps. A push to `main` now deploys it.
 - Both apps build in full. Cloud tests for phones, Macs, pushes and passkeys pass.
 
 Not tested: a real iPhone, a real passkey, iCloud records, Live Activity pushes from Apple, the widget report and the Mac screens with a live account. Tests A to D are open.
