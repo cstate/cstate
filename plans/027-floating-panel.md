@@ -63,14 +63,15 @@ Three tabs by default. Notes move into Prompts, because both are text you keep a
 - **Open Prompts** is full width.
 - Drag to reorder favorites is not in this version. Their order comes from the time each was starred and syncs with the account; a new order needs a change in cState Cloud.
 
-## 3. Notes
+## 3. Notes are prompts
 
-- Ink text on the panel's own background, at the normal text size. The only orange is a small dot on the open note.
-- Notes show as a list under the prompts: first line as the title, one line a row, a copy icon on the right. This is the same row component as a prompt.
-- **New note** is a labelled button. A click on a note opens it in the panel with **Back** at the top left.
-- An open note has two labelled buttons: **Copy** and **Done**. The `…` menu holds **Save as prompt** and **Delete**. Delete keeps its Undo.
-- The bare icon row goes away.
-- Existing notes are kept. The saved format (`csNotesV1`) does not change.
+Changed 2026-12-23: a note and a prompt were the same thing with two names, so there is only the prompt.
+
+- **Open all** and **New** stand side by side under the rows. **New** opens an empty prompt in the panel, with **Back**, a title, the text, **Copy** and **Done**.
+- A title is not required. The first line of the text is the title until the person writes one.
+- A right-click on a row has **Copy**, **Add to Favorites**, **Edit…**, **Duplicate**, **Share Text…**, **Open in cState** and **Delete**. Delete keeps its Undo.
+- Saved notes (`csNotesV1`) become prompts at the first start, with their text and ids. They stay on that device until the person presses **Sync**, because notes never left the device before.
+- The server, the web and the command line never had notes, so nothing changes there.
 
 ## 4. Inbox
 
@@ -94,14 +95,14 @@ Tiles in two columns. Each tile has a name, one large number and a small graph o
 | Memory | GB used, pressure in words | history | used exists; pressure is new | on |
 | Swap | GB used | history of the traffic to and from the disk | new: `vm.swapusage` | on |
 | Storage | GB free | bar | exists: `CStateStorageSnapshot` | on |
-| Temperature | °C | history | exists, not on every Mac | off |
-| Fans | RPM | history | exists, not on every Mac | off |
+| Cooling | °C, or fan RPM | history | exists, not on every Mac | off |
 | Battery | percent, watts in use | one line, dots from the charger to the Mac | exists | on for laptops |
 | Network | up and down | history | new: interface counters | off |
 
 - Tile styles: **Graph**, **Ring** or **Number only**, one choice for the whole tab.
+- **Customize** shows the real tiles. Drag one to move it, press its size (**Half**, **Wide**, **Large**) to change it, and × to remove it. The buttons under the tiles add one back.
 - A reading that this Mac does not have hides its tile. cState never shows a made-up zero.
-- Below the tiles: the controls the person picks (keep awake, lid closed, display awake, sleep display, cooling). Default: keep awake and sleep display.
+- Below the tiles: the controls the person picks (keep awake, lid closed, display awake, blackout display, cooling). Default: keep awake and blackout display.
 - A click on a tile opens **This Mac**.
 - Graphs are ink on a grey track. Orange shows only when the tile needs attention, always with words.
 
