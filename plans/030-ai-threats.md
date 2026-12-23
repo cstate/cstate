@@ -1,6 +1,6 @@
 # 030 — AI threats in the security center
 
-Status: reviewed and corrected on 2026-12-23, build started on the same day. Repos: `monitorbot` (data and web console), `cstate-ios` and `cstate-macos` (apps, shared parts in `cstate-ios/Sources/CStateUI`). Builds on [028](028-security-autopilot.md).
+Status: reviewed and corrected on 2026-12-23, built on the same day, not released. Repos: `monitorbot` (data and web console), `cstate-ios` and `cstate-macos` (apps, shared parts in `cstate-ios/Sources/CStateUI`), `cstate-web` (public guide at `/ai-threats/`). Builds on [028](028-security-autopilot.md).
 
 ## Goal
 
@@ -43,7 +43,7 @@ It is not a news page, a course or a score. Plan 028 says that a part that adds 
 | Real warnings must look different from routine notices ([Vance](https://www.usenix.org/conference/soups2019/presentation/vance)) | Red and amber mark open findings only, never advice |
 | Apple says what stops working before you turn on Lockdown Mode ([Apple](https://support.apple.com/en-us/105120)) | Each step has a line "Stops:" before its button |
 
-## 2. The 22 threats
+## 2. The 26 threats
 
 The order is our judgement of harm to a small team, inside five groups. **Proof** has three values: *seen in real attacks*, *shown in tests*, *expected*. **AI's part** is one sentence, and it can say that AI is not the cause.
 
@@ -205,9 +205,35 @@ Each threat has the same six parts: what happens, what to do in order, what not 
 - **Missing:** nothing in this plan.
 - **Source:** [Wikimedia](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/), [Cloudflare](https://blog.cloudflare.com/ddos-threat-report-2026-q3/).
 
-### Devices at work and at home
+### Macs and iPhones
 
-**20. Cameras, TV boxes, fridges and other gadgets** · `gadgets` · seen in real attacks, AI is not the cause
+Added on 2026-12-23 after the first build. They show when someone answers yes or "Not sure" to "Do you or your team use Macs or iPhones?". A person ticks every step, because cState does not look into these devices.
+
+**20. iPhones and Macs that miss updates** · `apple-updates` · seen in real attacks
+- **What happens:** Criminals use ready-made kits against old iPhones. Google described two in March 2026, Coruna and DarkSword. Neither works on the newest iOS. On 21 December 2026 Apple fixed one more hole that attackers may have used.
+- **Do:** (1) Install the newest update. (2) Turn on automatic updates and Background Security Improvements. (3) Replace devices without updates. After a spyware warning from Apple: check it at account.apple.com, then turn on Lockdown Mode.
+- **Source:** [Apple](https://support.apple.com/en-us/150281), [Google on Coruna](https://cloud.google.com/blog/topics/threat-intelligence/coruna-powerful-ios-exploit-kit), [Google on DarkSword](https://cloud.google.com/blog/topics/threat-intelligence/darksword-ios-exploit-chain).
+
+**21. Fake apps and other ways into a Mac** · `mac-fakes` · seen in real attacks
+- **What happens:** Fake pages for ChatGPT and Claude Code give people a command to paste. It copies passwords, browser sign-ins, files and keys.
+- **Do:** apps from the App Store or the maker, start-up items, browser extensions, firewall and sharing, a passphrase for SSH keys. One order for a Mac that is taken.
+- **Source:** [Microsoft](https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/), [Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-macsync-clickfix-macos-ai-tool-infostealer/).
+
+**22. A lost or stolen iPhone or Mac** · `apple-lost` · seen in real attacks, AI is not the cause
+- **What happens:** A thief who saw the passcode can change the Apple Account and lock the owner out.
+- **Do:** Stolen Device Protection, Find My, a backup, a longer passcode, FileVault with a fast screen lock, device management for companies. One order for a device that is gone.
+- **Source:** [Apple on Stolen Device Protection](https://support.apple.com/en-us/120340), [Apple on a stolen iPhone](https://support.apple.com/en-us/120837).
+
+**23. A stolen Apple Account** · `apple-account` · seen in real attacks
+- **What happens:** A caller who says they are from Apple asks for the code that just arrived.
+- **Do:** never give a code, remove unknown devices and numbers, a recovery contact, Advanced Data Protection, two security keys. One order for an account that is taken.
+- **Source:** [Apple on fake calls](https://support.apple.com/en-us/102568), [Malwarebytes](https://www.malwarebytes.com/blog/news/2026/02/apple-pay-phish-uses-fake-support-calls-to-steal-payment-details).
+
+**Missing:** a check in the Mac app that reads FileVault, firewall, updates and screen lock of its own Mac. Not built.
+
+### Other devices at work and at home
+
+**24. Cameras, TV boxes, fridges and other gadgets** · `gadgets` · seen in real attacks, AI is not the cause
 - **What happens:** Old devices join botnets or give a way into the office network. Some cheap TV boxes come infected.
 - **Do:** (1) Ask: does it warn anyone? If not, and it works without Wi-Fi, take it off Wi-Fi. (2) Unplug no-name TV boxes for good. (3) Put the rest on a guest network. (4) On the router, turn off remote access and automatic port opening (UPnP). (5) Replace it when updates end.
 - **Do not:** disconnect a thing that warns or protects people: smoke, gas, carbon monoxide and water alarms, security cameras, lifts, medical devices, heating, door locks, card terminals, freezers and medicine fridges with a temperature alarm. Ask the person who runs them.
@@ -216,7 +242,7 @@ Each threat has the same six parts: what happens, what to do in order, what not 
 
 ### Safety net
 
-**21. Backups that an attacker can delete** · `backups` · seen in real attacks
+**25. Backups that an attacker can delete** · `backups` · seen in real attacks
 - **What happens:** Attackers delete the backups first. With the same account, that takes one command.
 - **Do:** (1) Ask: can the account that runs production delete the backups? If yes, fix this first. (2) Keep one copy offline or locked against changes. (3) Restore one file today, and the whole system once a quarter.
 - **Do not:** count a copy on the same disk or in the same account.
@@ -224,7 +250,7 @@ Each threat has the same six parts: what happens, what to do in order, what not 
 - **Missing:** a button that creates this monitor, and a reminder for the restore test.
 - **Source:** [CISA StopRansomware](https://www.cisa.gov/stopransomware/ransomware-guide), [Sysdig](https://www.sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion).
 
-**22. Traffic saved today, read later** · `quantum` · expected, and the work starts now
+**26. Traffic saved today, read later** · `quantum` · expected, and the work starts now
 - **What happens:** An attacker can store your encrypted traffic now and open it later with a quantum computer. AI brings the date closer: in December 2026 OpenAI and Anthropic each found weaknesses in the mathematics behind some cryptography in use today. The new post-quantum standards are not affected. The NSA asks for immediate work, and Microsoft moved its own target to the end of 2027.
 - **Do:** (1) Start with one important service in the next 30 days. (2) SSH: use a current OpenSSH on both sides and check the key exchange. (3) Websites: TLS 1.3 with `X25519MLKEM768`, at the CDN **and** at your own server. (4) VPN: ask the vendor, or add a pre-shared key to WireGuard. (5) Ask suppliers what works in production today.
 - **Do not:** turn off the classic exchange. Use both together, which is what "hybrid" means.
@@ -248,9 +274,9 @@ This is the picture of the page, like the ribbons in plan 029. Everything that c
 | Fridge, washing machine, oven, kettle. First ask: does it warn anyone about temperature or water? If yes, leave it | Off Wi-Fi | Guest network | App control, alerts, updates |
 | No-name TV box | Unplug it, do not use it again | No good option | The box |
 | Camera without a security job, network storage | View it on your own network only | Own network, in through a VPN | Viewing from outside, cloud copies, updates |
-| Printer, meeting screen, office TV | Own network without internet | Own network | Scan to email, updates |
+| Printer, meeting screen, office TV | Block its internet access in the router | Own network | Scan to email, updates |
 | Computer without updates | Off every network, no accounts on it | Alone on its own network | Mail and web on it |
-| Router or firewall without updates | Replace it. Turn off remote management today | No good option | Nothing, after the change |
+| Router or firewall without updates | Turn off remote management today, then replace it | No good option | The internet, during the change |
 | Card terminal, lift, heating, door lock, medical device, security camera, and every alarm: smoke, gas, water, burglar, freezer | **Leave it.** Ask who runs it | Own network, change it outside working hours | Ask first |
 | Machine or building controller | Remove its direct internet or mobile link, with the operator | VPN with sign-in | Remote service until the VPN works |
 
@@ -306,7 +332,7 @@ Who can reach it                                       Checked 4 min ago  [ Clos
  cState cannot tell  1
    db.example.com                                                    No answer from cState
 
-Threats                                             [ All 22 | Open 3 | To answer 5 | Not for you 4 ]
+Threats                                             [ All 26 | Open 3 | To answer 9 | Not for you 4 ]
  Servers and websites
  ◎  Admin pages and ports open to everyone            2 open                                      ›
  ⟳  Updates that come too late                        Nothing open, checked 4 min ago             ›
@@ -425,10 +451,11 @@ cState asks only what it cannot see. One question at a time, with **Yes**, **No*
 2. Does anyone use AI tools that can run commands or change files?
 3. Do you run AI models or AI tools on your own machines?
 4. Did an AI tool build an app that holds other people's data?
-5. Are there cameras, TV boxes or smart kitchen devices at work?
-6. Do suppliers or apps have access to your Microsoft, Google or GitHub account?
-7. Do you pay invoices by bank transfer?
-8. Do you have backups?
+5. Do you or your team use Macs or iPhones?
+6. Are there cameras, TV boxes or smart kitchen devices at work?
+7. Do suppliers or apps have access to your Microsoft, Google or GitHub account?
+8. Do you pay invoices by bank transfer?
+9. Do you have backups?
 
 Servers, code, domains and public sign-in pages need no question. cState knows them from its own data.
 
@@ -444,7 +471,7 @@ The first state in this table that fits wins.
 | Not for you | in its own filter | The answers say so, or a person hid it |
 | To answer | "Your answer is needed" | Its question has no answer |
 | Not checked | "Not checked. Add a domain" | It has automatic checks, but no domain, server or repository that they can look at |
-| Yours to check | "Nothing open, 2 steps are yours to check" | A step without an automatic check has no tick |
+| Yours to check | "Nothing open, 2 steps for you" | A step without an automatic check has no tick |
 | Done by you | "You said done, 23 Dec" | It has only steps for a person, and all have a tick. After 180 days it asks again |
 | Nothing open | "Nothing open, checked 4 min ago" | Every check that can run did run. The time is the oldest of the last checks |
 
@@ -557,11 +584,13 @@ answers, ticks, accepted, devices ─────┘
 | `GET /v1/security` | `security` | new block `threats {open, first}`. The apps show the area only when it is there |
 | `GET /v1/security/threats` | `security` | `first` (0 to 3), `clear`, `reach {everyone, only_you, off, unknown}`, `threats [{id, group, title, state, open, worst, line}]`, `question`, `answers`, `break` |
 | `GET /v1/security/threats/:id` | `security` | texts, steps with state and proof, its findings |
-| `PATCH /v1/security/threats` | `security` and `admin` | `answers`, `host {name, needed}` |
+| `PATCH /v1/security/threats` | `security` and `admin` | `answers`. "Still needed?" is `PATCH /v1/security/hosts/:name {needed: true}` |
 | `PATCH /v1/security/threats/:id` | `security` and `admin` | `steps` with `done` or `todo`, `accept {reason, until}` or `null`, `hidden` |
 | `POST /v1/security/threats/:id/check` | `security` and `admin` | "Check again" for the domains, hosts and packages of this threat |
 | `POST`, `PATCH`, `DELETE /v1/security/devices` | `security` and `admin` | the device list |
 | `GET /v1/security/hosts/:name/gate` | `security` and `admin` | can cState close this host, why not, which addresses stay in |
+| `POST /v1/security/hosts/:name/check`, `POST /v1/security/servers/:id/check` | `security` and `admin` | looks from outside now, after a step |
+| `POST /v1/security/backup-job` | `security` and `admin` | a heartbeat monitor for the backup job |
 | `POST`, `DELETE /v1/security/decoys`, `POST /v1/security/breaks`, `POST /v1/security/breaks/:id/open` | `security` and `admin` | decoys and breaks |
 | `GET /v1/security/findings?threat=open-door` | `security` | new filter for the existing list |
 
@@ -618,7 +647,7 @@ Ordered by use for the work.
 
 | Step | What | Files | Done when |
 |---|---|---|---|
-| 1 | Catalogue and state: 22 threats, routes, `threat` filter, answers and ticks, last success and failure of each check | `threat-guide.js`, `guide.js`, `routes.js`, `store.js`, `service.js`, `assets.js`, `surface.js`, `docs/security-v7.md` | With the two real servers and cstate.app, each open finding shows under the right threat. A wrong tick is refused |
+| 1 | Catalogue and state: 26 threats, routes, `threat` filter, answers and ticks, last success and failure of each check | `threat-guide.js`, `guide.js`, `routes.js`, `store.js`, `service.js`, `assets.js`, `surface.js`, `docs/security-v7.md` | With the two real servers and cstate.app, each open finding shows under the right threat. A wrong tick is refused |
 | 2 | Web console: Do first, threat list, detail, questions | `security-threats.mjs`, `security-view.mjs`, `style.css` | A person who never saw it closes one hole on a test server without help |
 | 3 | Mac and iPhone: the same three blocks | `CSSecurityWork.swift`, `CSSecurityWorkStore.swift`, `CSSecurityThreats.swift` (new), `CSMacSecurityWork.swift`, `CSSecurityPreviewData.swift` | Works in light, dark, narrow window and with an old server |
 | 4 | Lanes with the device list, shield without an end | `guide.js`, `responses.js`, `connections.js`, `ui.mjs`, the files of 2 and 3 | `admin.example.com` moves to **Only you**, answers 403 from a phone network, and undo brings it back |

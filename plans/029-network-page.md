@@ -1,6 +1,21 @@
 # 029 — Network page in This Mac
 
-Status: plan only, 2026-12-23. The off switches in part 7 are built, not released. Repo: `cstate-macos`. Shared parts live in `cstate-ios/Sources/CStateUI`.
+Status: all six steps built, 2026-12-23, not released. Repo: `cstate-macos`. Site names (step 6) are built but never ran: they need Apple's permission for the App ID and two provisioning profiles. "What the build changed" lists where the app differs from this plan.
+
+## What the build changed
+
+- **One `nettop` that keeps running replaces the reads on a timer.** It costs under 1% of a core, sees root and QUIC traffic, and keeps the bytes of connections that ended. Three details matter:
+  - Its input must be an open pipe that nobody writes to. With a closed input it uses a whole core.
+  - Through a pipe it holds its text back until 32 KB are full. `_STDBUF_O=L` in its environment makes each sample arrive at once. This needs macOS 15. On older systems cState starts it again every 6 seconds.
+  - It ends by itself when cState ends.
+- **Both versions show live companies.** `nettop` gives the address of each connection, also in the App Store sandbox. The private framework adds only the connections that are shorter than about 3 seconds.
+- `nettop -P` with `-L 1`, started again and again, loses the bytes of connections that closed. The first table below says the opposite and is wrong there.
+- `NetworkFlow` and `AppTotal` became `NetworkSample`, `NetworkBook` and `NetworkSnapshot`. The files are `AppOwner`, `NetworkAddress`, `NetworkReader`, `NetworkBook`, `NetworkModel`, `CStateNetworkPage`, `CStateNetworkParts`, `SiteNames`, `SiteNameProtocol` and `CStateSiteNames/`.
+- Open ports group by app, because one agent can hold 40 ports. They come from `nettop` every 30 seconds.
+- The names of the site name extension go to cState over XPC. The extension does not write to the shared folder.
+- Numbers on the page change at once. Rolling digits cost a third of a core here.
+- `NetworkStatistics` must not ask macOS for the name of an interface for each connection. cState keeps the names for 30 seconds.
+- A device in Tailscale shows as "Your VPN". Traffic through an exit node or iCloud Private Relay shows the company of that server, without a note.
 
 ## Goal
 
@@ -21,7 +36,7 @@ Wireshark shows packets. This page shows apps and companies first, and connectio
 |---|---|---|---|
 | `nettop -P -L 1` (totals only) | 0.05 s CPU | Every process, with root and QUIC traffic. Totals keep the bytes of connections that ended | Connections |
 | `nettop -L 1` (with connections) | **1.0 to 1.1 s CPU** | Every open connection, with state and delay | Connections that open and close between two reads |
-| `nettop -L 0 -s 1` (stream) | about 17% of a core, all the time | The same | The same |
+| `nettop -L 0 -s 1` (stream) | about 17% of a core (wrong: its input was closed, see "What the build changed") | The same | The same |
 | `NetworkStatistics.framework` (private) | **3 to 5 ms CPU** | Each socket of this user, with start, end, bytes, delay. It pushes the last count of a connection that lasted 0.4 s | Other users, root, and Network.framework traffic with its own transport (about 22 connections here, QUIC too) |
 | `getifaddrs` (the tile today) | under 1 ms | The whole Mac, up and down | Apps |
 
@@ -178,12 +193,14 @@ The list comes with the app and changes with app updates. cState asks no server 
 
 | | Direct | App Store |
 |---|---|---|
-| Totals by app | `nettop -P` | `nettop -P`. It ran in a sandboxed test app |
-| Connections and companies | `NetworkStatistics` | One full `nettop` read (1 s of CPU) when the person selects an app. Never on a timer |
-| Ribbons | live | after a click on **Look now** |
+| Totals by app | `nettop` | `nettop`. It ran in a sandboxed test app |
+| Connections and companies | `nettop`, plus `NetworkStatistics` for connections under 3 seconds | `nettop`. A connection under 3 seconds often has no address and shows as "Without detail" |
+| Ribbons | live | live |
+| App that started a tool, such as `curl` | yes | no, the sandbox hides the parent process |
+| Site names | with Apple's permission | not possible in this version. The page menu says so |
 | Risk | A macOS update can change the framework | Review could refuse a call to `nettop`. Then this version keeps the tile only |
 
-`NetworkStatistics` is private. Load it with `dlopen`, look up each symbol, and check that a read gives numbers. If one step fails, the page uses the App Store way. Compile it out of the App Store build with `#if !APP_STORE`, so review never sees the name.
+`NetworkStatistics` is private. Load it with `dlopen`, look up each symbol, and check that a read gives numbers. If one step fails, the page uses `nettop` alone. Compile it out of the App Store build with `#if !APP_STORE`, so review never sees the name.
 
 ## 6. Site names, a later choice
 
@@ -201,10 +218,10 @@ A network filter (`NEFilterDataProvider`, always "allow") can name the site for 
 |---|---|---|
 | Turn off network or storage readings | Right click on the tile, or Settings → Data | **Built** |
 | Off drops what is in memory | same | **Built** |
-| Pause | Page | Plan |
-| Do not show this app | Right click on an app row | Plan |
-| Forget everything now | Page menu | Plan |
-| Keep daily totals for each app, 7 or 30 days | Page menu, **off** by default | Plan, step 5 |
+| Pause | Page | **Built** |
+| Do not show this app | Right click on an app row | **Built** |
+| Forget everything now | Page menu | **Built** |
+| Keep daily totals for each app, 7 or 30 days | Page menu, **off** by default | **Built** |
 
 Rules:
 - The page reads by app only while it is open. The tile reads only the two totals of the Mac.
@@ -222,7 +239,7 @@ Rules:
 | 3 | Flows and companies: framework reader, address list, detail column, open ports | `NetworkFlows.swift`, `AddressOwners.swift`, `scripts/build-address-owners.mjs`, `Resources/address-owners.bin` | `curl` of 0.4 s shows with its company. A server on `0.0.0.0` says "Your network" |
 | 4 | Ribbons, drag over the line, Pause, Copy list | `CStateNetworkPage.swift`, `CSMacKit.swift` | A dragged time gives the same totals in all three parts |
 | 5 | Daily totals, "do not show this app" | `HistoryStore.swift` (new table `network_day`: day, app, received, sent) | Off empties the table |
-| 6 | Site names, after the two questions in part 6 | new extension target | Its own plan |
+| 6 | Site names | `CStateSiteNames/`, `SiteNames.swift`, `build.sh` | The person allows the extension, and connections show a site name. **Not checked: no profile yet** |
 
 Steps 1 and 2 are a useful release alone. Step 3 makes it the page you asked for.
 
@@ -230,7 +247,7 @@ Steps 1 and 2 are a useful release alone. Step 3 makes it the page you asked for
 
 | | Limit |
 |---|---|
-| CPU with the page open | under 3% of one core |
+| CPU with the page open | under 3% of one core. Measured 2026-12-23 on a very busy Mac with 1,470 connections: cState 4.6%, `nettop` 6.7%. This Mac cost 13.6% at the same time. Not measured on a quiet Mac |
 | CPU with the page closed | as today: only `getifaddrs` |
 | Memory | under 15 MB for the book, about 10 MB of mapped list |
 | App size | under 10 MB more |
@@ -252,11 +269,11 @@ Steps 1 and 2 are a useful release alone. Step 3 makes it the page you asked for
 - **iCloud Private Relay** hides Safari. The page says so.
 - **Fear.** Many connections are normal. The page has no red, no count of "trackers", and no country names in the first version.
 
-## Decisions to confirm
+## Decisions
 
-1. Private framework in the direct version: yes in this plan. Without it there are no live companies.
-2. Tile and page on by default, with nothing saved: yes in this plan.
-3. Site names later, as a choice: yes in this plan.
+1. Private framework in the direct version: yes, 2026-12-23. The App Store version never loads it.
+2. Tile and page on by default, with nothing saved: built this way.
+3. Site names as a choice: built. To turn them on, add Network Extensions and System Extension to the App ID `com.uncascade.cstate.macos`, make the App ID `com.uncascade.cstate.macos.sitenames` with Network Extensions and the app group, and make both profiles. Then set `CSTATE_SITE_NAMES_PROFILE` for `build.sh`.
 
 ## Sources
 

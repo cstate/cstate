@@ -10,8 +10,10 @@
 - [026 — iPhones and iPads in Devices, second version](026-iphones-in-devices.md): why no iPhone shows on the Mac, linking through the cState account as well as iCloud, and what iOS lets the Mac do. The first version is built but not reachable; the second is plan only, 2026-12-22.
 - [027 — Floating Panel, second version](027-floating-panel.md): the Mac's floating panel with calm tab changes, readable notes, paged prompts, compact Mac stats with an attention dot, and full customization. Built 2026-12-22, not released.
 - [028 — Security, second part](028-security-autopilot.md): responses in minutes by agents and named commands (opencode first), server watch, attack surface, suppliers and news, and security tests. Built 2026-12-22, not released.
-- [029 — Network page in This Mac](029-network-page.md): which apps use the network, which companies are on the other side, and which ports are open. Research with tests, design and order of work. Plan only, 2026-12-23.
-- [030 — AI threats in the security center](030-ai-threats.md): a Threats tab with 22 threats, what to do first for each, and what can go offline. Plan only, 2026-12-23.
+- [029 — Network page in This Mac](029-network-page.md): which apps use the network, which companies are on the other side, and which ports are open. All six steps built, 2026-12-23, not released. Site names wait for permission from Apple.
+- [030 — AI threats in the security center](030-ai-threats.md): a Threats tab with 26 threats, what to do first for each, and what can go offline. Built 2026-12-23, not released.
+- [031 — Agent work](031-agent-work.md): one task queue for many agents and any model (DeepSeek Harness too), plans that you approve, schedules, and events from Sentry, ploi, webhooks and lara. Plan only, 2026-12-23.
+- [032 — The web portal does what the apps do](032-web-portal-parity.md): devices, overview, inbox, monitors, incidents, on call and security on cloud.cstate.app, in six phases. Plan only, 2026-12-23. The state dots in section 7 are built, not released.
 
 ## New implementation plan — 2026-10-29
 
