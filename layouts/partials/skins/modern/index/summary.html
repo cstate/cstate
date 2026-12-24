@@ -1,21 +1,6 @@
-{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
-{{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
-
-{{ $isNotice := where $active "Params.severity" "=" "notice" }}
-{{ $isDisrupted := where $active "Params.severity" "=" "disrupted" }}
-{{ $isDown := where $active "Params.severity" "=" "down" }}
-{{ $statusText := T "isOk" }}
-{{ $statusIcon := "check" }}
-{{ if $isDown }}
-  {{ $statusText = T "isDown" }}
-  {{ $statusIcon = "x" }}
-{{ else if $isDisrupted }}
-  {{ $statusText = T "isDisrupted" }}
-  {{ $statusIcon = "alert-triangle" }}
-{{ else if $isNotice }}
-  {{ $statusText = T "isNotice" }}
-  {{ $statusIcon = "info-mark" }}
-{{ end }}
+{{ $headline := partial "index/headline.html" . }}
+{{ $statusText := $headline.text }}
+{{ $statusIcon := index (dict "ok" "check" "down" "x" "disrupted" "alert-triangle" "notice" "info-mark") $headline.severity }}
 
 <section class="modern-status summary" aria-label="{{ $statusText }}">
   <div class="modern-status__main">
@@ -24,7 +9,7 @@
     </div>
     <div class="modern-status__copy">
       <h1 class="modern-status__title">{{ $statusText }}</h1>
-      <button type="button" class="modern-status__updated relative-time" onclick="location.reload()" title="{{ T "refreshPage" }}" data-time-prefix="{{ T "lastChecked" }} "></button>
+      <button type="button" class="modern-status__updated relative-time" onclick="location.reload()" title="{{ T "refreshPage" }}" data-date="{{ partial "time/iso.html" now }}" data-time-prefix="{{ T "pageGenerated" }} ">{{ T "pageGenerated" }} {{ partial "time/text.html" (dict "site" .Site "date" now.UTC) }}</button>
     </div>
   </div>
 

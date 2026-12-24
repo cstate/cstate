@@ -342,3 +342,30 @@
   translation: "Tyrimo pastaba"
 - id: recordType_research-note_plural
   translation: "Tyrimų pastabos"
+
+- id: pageGenerated
+  translation: "Puslapis sukurtas:"
+
+- id: noUpdateSince
+  translation: "Paskutinė žinia:"
+
+- id: noUpdateFor
+  translation: "Be naujų žinių:"
+
+- id: and
+  translation: "ir"
+
+- id: andMore
+  translation: "ir dar {{ .Count }}"
+
+- id: headline_down
+  translation: "Neveikia: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Sutrikimai: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Priežiūros darbai: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Visa kita veikia."

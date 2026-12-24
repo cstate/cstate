@@ -229,3 +229,30 @@
   translation: "In die Zwischenablage kopieren"
 - id: open
   translation: "Öffnen"
+
+- id: pageGenerated
+  translation: "Seite erstellt:"
+
+- id: noUpdateSince
+  translation: "Letzte Nachricht:"
+
+- id: noUpdateFor
+  translation: "Ohne Neuigkeiten:"
+
+- id: and
+  translation: "und"
+
+- id: andMore
+  translation: "und {{ .Count }} weitere"
+
+- id: headline_down
+  translation: "Ausgefallen: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Gestört: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Wartung: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Alles andere funktioniert."

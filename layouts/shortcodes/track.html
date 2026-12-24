@@ -1,5 +1,2 @@
-{{ if .Site.Params.dateFormat }}
-  <span class="faded">({{ dateFormat .Site.Params.shortDateFormat (.Get 0) }})</span>
-{{ else }}
-  <span class="faded">({{ dateFormat "15:04 — Jan 2" (.Get 0) }})</span>
-{{ end }}
+{{- $date := time.AsTime (.Get 0) -}}
+<time class="faded" data-local="short" datetime="{{ partial "time/iso.html" $date }}">({{ partial "time/text.html" (dict "site" .Site "date" $date "format" (.Site.Params.shortDateFormat | default "15:04 — Jan 2")) }})</time>

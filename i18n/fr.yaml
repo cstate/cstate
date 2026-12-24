@@ -230,3 +230,30 @@
   translation: "Copier dans le presse-papiers"
 - id: open
   translation: "Ouvrir"
+
+- id: pageGenerated
+  translation: "Page générée :"
+
+- id: noUpdateSince
+  translation: "Dernière nouvelle :"
+
+- id: noUpdateFor
+  translation: "Sans nouvelles :"
+
+- id: and
+  translation: "et"
+
+- id: andMore
+  translation: "et {{ .Count }} de plus"
+
+- id: headline_down
+  translation: "En panne : {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Perturbé : {{ .Names }}."
+
+- id: headline_notice
+  translation: "Maintenance : {{ .Names }}."
+
+- id: headline_rest
+  translation: "Tout le reste fonctionne."

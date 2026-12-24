@@ -229,3 +229,30 @@
   translation: "Copiar para a área de transferência"
 - id: open
   translation: "Abrir"
+
+- id: pageGenerated
+  translation: "Página gerada:"
+
+- id: noUpdateSince
+  translation: "Última notícia:"
+
+- id: noUpdateFor
+  translation: "Sem novidades:"
+
+- id: and
+  translation: "e"
+
+- id: andMore
+  translation: "e mais {{ .Count }}"
+
+- id: headline_down
+  translation: "Fora do ar: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Com problemas: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Manutenção: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Todo o resto funciona."

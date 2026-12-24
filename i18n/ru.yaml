@@ -232,3 +232,30 @@
   translation: "Копировать в буфер обмена"
 - id: open
   translation: "Открыть"
+
+- id: pageGenerated
+  translation: "Страница создана:"
+
+- id: noUpdateSince
+  translation: "Последняя новость:"
+
+- id: noUpdateFor
+  translation: "Без новостей:"
+
+- id: and
+  translation: "и"
+
+- id: andMore
+  translation: "и ещё {{ .Count }}"
+
+- id: headline_down
+  translation: "Не работает: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Сбои: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Техработы: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Всё остальное работает."

@@ -52,26 +52,19 @@
         <span class="modern-incident__status modern-incident__status--{{ $statusClass }}">
           {{ $statusText }}
         </span>
+        {{ partial "issues/stale.html" . }}
       {{ end }}
     </span>
-    <time class="date modern-incident__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ .Date.Format "2006-01-02T15:04:05Z" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
-      {{ if .Site.Params.dateFormat }}
-        {{ dateFormat .Site.Params.dateFormat .Params.date }}
-      {{ else }}
-        {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-      {{ end }}
+    <time class="date modern-incident__date {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ partial "time/iso.html" .Date }}" title="{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">
+      {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
     </time>
   </a>
 {{ else }}
 <a href="{{ .Permalink }}" class="issue no-underline">
   {{ if .Params.informational }}
 
-  <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
-      {{ if .Site.Params.dateFormat }}
-        {{ dateFormat .Site.Params.dateFormat .Params.date }}
-      {{ else }}
-        {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-      {{ end }}
+  <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">
+      {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
     </small>
 
     <h3>
@@ -79,12 +72,8 @@
     </h3>
 
   {{ else if .Params.Resolved }}
-    <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
-      {{ if .Site.Params.dateFormat }}
-        {{ dateFormat .Site.Params.dateFormat .Params.date }}
-      {{ else }}
-        {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-      {{ end }}
+    <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">
+      {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
     </small>
 
     <h3>
@@ -120,14 +109,10 @@
 
   {{ else }}
   <!-- If not resolved -->
-    <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ dateFormat .Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
+    <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">
 
       {{ if .Date.Before now }}
-        {{ if .Site.Params.dateFormat }}
-          {{ dateFormat .Site.Params.dateFormat .Params.date }}
-        {{ else }}
-          {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-        {{ end }}
+        {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
       {{ else }}
       {{ end }}
     </small>
@@ -145,11 +130,7 @@
         {{ if .Date.Before now }}
           {{ T "downtimeOngoing" }}
         {{ else }}
-          {{ if .Site.Params.dateFormat }}
-            {{ dateFormat .Site.Params.dateFormat .Params.date }}
-          {{ else }}
-            {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-          {{ end }}
+          {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
         {{ end }}
       </strong>
     {{ else }}
@@ -165,6 +146,7 @@
 		<span class="faded">
 			– {{ T "downtimeOngoing" }}
 		</span>
+		{{ partial "issues/stale.html" . }}
     {{ end }}
 
   {{ end }}

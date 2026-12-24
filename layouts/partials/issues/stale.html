@@ -1,0 +1,14 @@
+{{- /* An open incident says how long nobody wrote about it. The script in js.html keeps the number right after the build. */ -}}
+{{- $closed := or .Params.resolved .Params.informational -}}
+{{- if and (not $closed) (.Date.Before now) -}}
+  {{- $last := .Date -}}
+  {{- $times := slice -}}
+  {{- with .Params.lastmod -}}{{- $times = $times | append . -}}{{- end -}}
+  {{- range findRESubmatch `\{\{[<%]\s*track\s+"([^"]+)"` .RawContent -}}{{- $times = $times | append (index . 1) -}}{{- end -}}
+  {{- range $times -}}
+    {{- $time := try (time.AsTime .) -}}
+    {{- if not $time.Err -}}{{- if and ($time.Value.After $last) ($time.Value.Before now) -}}{{- $last = $time.Value -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  {{- $age := sub now.Unix $last.Unix -}}
+  <span class="incident-stale" data-last-update="{{ partial "time/iso.html" $last }}"{{ if lt $age 86400 }} hidden{{ end }}>{{ T "noUpdateSince" }} {{ partial "time/text.html" (dict "site" .Site "date" $last) }}</span>
+{{- end -}}

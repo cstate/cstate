@@ -231,3 +231,30 @@
   translation: "Copia negli appunti"
 - id: open
   translation: "Apri"
+
+- id: pageGenerated
+  translation: "Pagina generata:"
+
+- id: noUpdateSince
+  translation: "Ultima notizia:"
+
+- id: noUpdateFor
+  translation: "Senza aggiornamenti:"
+
+- id: and
+  translation: "e"
+
+- id: andMore
+  translation: "e altri {{ .Count }}"
+
+- id: headline_down
+  translation: "Non funziona: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Con problemi: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Manutenzione: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Tutto il resto funziona."

@@ -231,3 +231,30 @@
   translation: "Kopiuj do schowka"
 - id: open
   translation: "Otwórz"
+
+- id: pageGenerated
+  translation: "Strona wygenerowana:"
+
+- id: noUpdateSince
+  translation: "Ostatnia wiadomość:"
+
+- id: noUpdateFor
+  translation: "Bez nowych wiadomości:"
+
+- id: and
+  translation: "i"
+
+- id: andMore
+  translation: "i jeszcze {{ .Count }}"
+
+- id: headline_down
+  translation: "Nie działa: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Zakłócenia: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Konserwacja: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Wszystko inne działa."

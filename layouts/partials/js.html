@@ -51,78 +51,64 @@
     el.setAttribute('aria-expanded',String(!closed));
   }
 
-  /**
-   * Returns a relative date string for the given date.
-   */
+  // Times in the language of the page and the zone of the visitor.
+  var cstateLanguage = (function () {
+    var code = '{{ T "languageCode" }}' === 'se' ? 'sv' : '{{ T "languageCode" }}';
+    try { return Intl.getCanonicalLocales(code)[0]; } catch (error) { return undefined; }
+  })();
 
-  function timeSince(date) {
-    var seconds = Math.floor((new Date() - date) / 1000);
-
-    var interval = Math.floor(seconds / 31536000);
-
-    if (interval > 1) {
-      return interval + ' {{ T "yearsAgo" }}';
-    }
-    interval = Math.floor(seconds / 2592000);
-    if (interval > 1) {
-      return interval + ' {{ T "monthsAgo" }}';
-    }
-    interval = Math.floor(seconds / 86400);
-    if (interval > 1) {
-      return interval + '{{ T "daysAgo" }}';
-    }
-    interval = Math.floor(seconds / 3600);
-    if (interval > 1) {
-      return interval + '{{ T "hoursAgo" }}';
-    }
-    interval = Math.floor(seconds / 60);
-    if (interval > 1) {
-      return interval + ' {{ T "minsAgo" }}';
-    }
-
-    // Negative value
-    if(Math.floor(seconds) < 0) {
-      return Math.floor(seconds);
-    }
-
-    // Non-negative seconds
-    {{ if .Site.Params.skipSeconds }}
-      return '<1 {{ T "minsAgo" }}'
-    {{ else }}
-      return Math.floor(seconds) + '{{ T "secondsAgo" }}';
-    {{ end }}
+  function relativeTime(time) {
+    var seconds = Math.floor((Date.now() - time) / 1000);
+    var format = new Intl.RelativeTimeFormat(cstateLanguage, { numeric: 'auto' });
+    if (seconds < 60) return {{ if .Site.Params.skipSeconds }}format.format(0, 'minute'){{ else }}format.format(-seconds, 'second'){{ end }};
+    if (seconds < 3600) return format.format(-Math.floor(seconds / 60), 'minute');
+    // "Yesterday" follows the calendar of the visitor.
+    var then = new Date(time), now = new Date();
+    var days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(then.getFullYear(), then.getMonth(), then.getDate())) / 86400000);
+    if (days < 1 || seconds < 43200) return format.format(-Math.floor(seconds / 3600), 'hour');
+    if (days < 60) return format.format(-days, 'day');
+    if (days < 730) return format.format(-Math.floor(days / 30.44), 'month');
+    return format.format(-Math.floor(days / 365.25), 'year');
   }
 
-  /**
-   * Changes elements with the class 'relative-time' into relative times and
-   * moves the timestamp to a title attribute tooltip.
-   */
+  function localTime(time, short) {
+    var options = { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    if (!short || new Date(time).getFullYear() !== new Date().getFullYear()) options.year = 'numeric';
+    if (!short) options.month = 'long';
+    return new Intl.DateTimeFormat(cstateLanguage, options).format(time);
+  }
 
+  function daysSince(time) {
+    return new Intl.NumberFormat(cstateLanguage, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(Math.floor((Date.now() - time) / 86400000));
+  }
+
+  /** A time that is missing, wrong or in the future keeps the text of the page. */
   function updateRelativeTimes() {
-    var elements = document.querySelectorAll('.relative-time');
-    for (var i = 0; i < elements.length; i++) {
-      var element = elements[i];
+    document.querySelectorAll('.relative-time').forEach(function (element) {
       var time = Date.parse(element.dataset.date);
-      var html = element.getAttribute('data-time-prefix') || '';
-
-
-      if (!time) {
-        time = element.innerText;
-        element.setAttribute('title', time || new Date);
-        html += '{{ T "justNow" }}';
-      } else if (timeSince(time) < 0) {
-        html = element.innerText;
-      } else {
-        html += timeSince(time) + ' {{ T "someTimeAgo" }}';
-      }
-      html += element.getAttribute('data-time-suffix') || '';
-      element.innerHTML = html.trim();
-    }
+      if (!time || time > Date.now()) return;
+      element.title = localTime(time);
+      element.textContent = ((element.dataset.timePrefix || '') + relativeTime(time) + (element.dataset.timeSuffix || '')).trim();
+    });
+    document.querySelectorAll('[data-last-update]').forEach(function (element) {
+      var time = Date.parse(element.dataset.lastUpdate);
+      if (!time) return;
+      element.hidden = Date.now() - time < 86400000;
+      element.title = localTime(time);
+      element.textContent = '{{ T "noUpdateFor" }} ' + daysSince(time);
+    });
   }
+
+  document.querySelectorAll('time[data-local]').forEach(function (element) {
+    var time = Date.parse(element.getAttribute('datetime'));
+    if (!time) return;
+    var short = element.dataset.local === 'short';
+    element.title = element.textContent.trim().replace(/^\(|\)$/g, '');
+    element.textContent = short ? '(' + localTime(time, true) + ')' : localTime(time);
+  });
 
   updateRelativeTimes();
-
-  // Update "time since" feature every 5s
+  // A page can stay open for days.
   setInterval(updateRelativeTimes, 5000);
 </script>
 

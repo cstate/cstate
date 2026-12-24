@@ -12,11 +12,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Data -->
     <meta name="description" content="{{ with .Summary }}{{ . }}{{ else }}{{ .Site.Params.description | markdownify | plainify }}{{ end }}">
-    <title>{{ if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} | {{ end }}{{ .Site.Title }}{{ end }}</title>
+    {{- $headline := dict "severity" "ok" }}
+    {{- if .IsHome }}{{ $headline = partial "index/headline.html" . }}{{ end }}
+    {{- $isTrouble := ne $headline.severity "ok" }}
+    <meta name="cstate-built" content="{{ now.UnixMilli }}">
+    <title>{{ if $isTrouble }}{{ $headline.short }} | {{ .Site.Title }}{{ else if eq  .Title  .Site.Title }}{{ .Site.Title }}{{ else }}{{ with .Title }}{{.}} | {{ end }}{{ .Site.Title }}{{ end }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
-    {{- with .Site.Params.favicon }}
+    {{- if $isTrouble }}
+    {{- /* The icon of the tab shows the state too. A calm page keeps the icon of its owner. */ -}}
+    {{- $color := index (dict "down" $downColor.css "disrupted" $disruptedColor.css "notice" $noticeColor.css) $headline.severity }}
+    {{- $mark := index (dict "down" "M11 11l10 10M21 11l-10 10" "disrupted" "M16 8v10M16 23v.1" "notice" "M16 9v.1M16 14v10") $headline.severity }}
+    {{- $icon := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="%s"/><path d="%s" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>` $color $mark }}
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,{{ $icon | base64Encode }}">
+    {{- else }}{{ with .Site.Params.favicon }}
     <link rel="icon" href="{{ . | absURL }}">
-    {{- end }}
+    {{- end }}{{ end }}
     {{ range .AlternativeOutputFormats -}}
     {{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink ($.Site.Title | htmlEscape) | safeHTML }}
     {{ end -}}

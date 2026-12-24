@@ -227,3 +227,30 @@
   translation: "Kopieer naar klembord"
 - id: open
   translation: "Open"
+
+- id: pageGenerated
+  translation: "Pagina gemaakt:"
+
+- id: noUpdateSince
+  translation: "Laatste bericht:"
+
+- id: noUpdateFor
+  translation: "Zonder nieuws:"
+
+- id: and
+  translation: "en"
+
+- id: andMore
+  translation: "en nog {{ .Count }}"
+
+- id: headline_down
+  translation: "Werkt niet: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Verstoord: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Onderhoud: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Al het andere werkt."

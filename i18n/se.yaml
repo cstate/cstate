@@ -227,3 +227,30 @@
   translation: "Kopiera till urklipp"
 - id: open
   translation: "Öppna"
+
+- id: pageGenerated
+  translation: "Sidan skapades:"
+
+- id: noUpdateSince
+  translation: "Senaste nytt:"
+
+- id: noUpdateFor
+  translation: "Utan nyheter:"
+
+- id: and
+  translation: "och"
+
+- id: andMore
+  translation: "och {{ .Count }} till"
+
+- id: headline_down
+  translation: "Fungerar inte: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Störningar: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Underhåll: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Allt annat fungerar."

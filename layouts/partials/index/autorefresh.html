@@ -1,0 +1,48 @@
+{{/* An open page follows the published one. It reloads only when a new version is there, and never under the hands of a person. */}}
+<script>
+(function () {
+  var own = document.querySelector('meta[name="cstate-built"]');
+  if (!own || !window.fetch || location.protocol === 'file:') return;
+  var key = 'cstate-place', isAsking = false;
+
+  try {
+    var place = JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    if (place && place.path === location.pathname && Date.now() - place.at < 60000) {
+      window.addEventListener('load', function () {
+        window.scrollTo(0, place.y);
+        var element = place.focus && document.querySelector(place.focus);
+        if (element) element.focus({ preventScroll: true });
+      });
+    }
+  } catch (error) {}
+
+  function selector(element) {
+    if (!element || element === document.body) return '';
+    var path = [];
+    while (element && element !== document.documentElement) {
+      if (element.id) { path.unshift('#' + CSS.escape(element.id)); break; }
+      path.unshift(element.localName + ':nth-child(' + (Array.prototype.indexOf.call(element.parentNode.children, element) + 1) + ')');
+      element = element.parentElement;
+    }
+    return path.join('>');
+  }
+  function isBusy() {
+    var element = document.activeElement;
+    return document.body.classList.contains('modal-open') || document.querySelector('.subscribe-dropdown:not([hidden]):not(.hidden)') ||
+      String(window.getSelection()) || element && (/^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName) || element.shadowRoot || element.isContentEditable);
+  }
+  function look() {
+    if (isAsking || document.hidden || isBusy()) return;
+    isAsking = true;
+    fetch(location.pathname, { cache: 'no-cache' }).then(function (response) { return response.ok ? response.text() : ''; }).then(function (text) {
+      var built = /<meta name="?cstate-built"? content="?(\d+)/.exec(text);
+      if (!built || Number(built[1]) <= Number(own.content) || isBusy()) return;
+      try { sessionStorage.setItem(key, JSON.stringify({ path: location.pathname, y: window.scrollY, focus: selector(document.activeElement), at: Date.now() })); } catch (error) {}
+      location.reload();
+    }).catch(function () {}).then(function () { isAsking = false; });
+  }
+  setInterval(look, 60000);
+  document.addEventListener('visibilitychange', look);
+})();
+</script>

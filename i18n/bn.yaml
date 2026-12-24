@@ -229,3 +229,30 @@
   translation: "ক্লিপবোর্ডে কপি করুন"
 - id: open
   translation: "খুলুন"
+
+- id: pageGenerated
+  translation: "পেজ তৈরি:"
+
+- id: noUpdateSince
+  translation: "সর্বশেষ খবর:"
+
+- id: noUpdateFor
+  translation: "কোনো আপডেট নেই:"
+
+- id: and
+  translation: "এবং"
+
+- id: andMore
+  translation: "এবং আরও {{ .Count }}"
+
+- id: headline_down
+  translation: "বন্ধ: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "সমস্যা: {{ .Names }}."
+
+- id: headline_notice
+  translation: "রক্ষণাবেক্ষণ: {{ .Names }}."
+
+- id: headline_rest
+  translation: "বাকি সব চলছে।"

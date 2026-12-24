@@ -225,3 +225,30 @@
   translation: "Copiar al portapapeles"
 - id: open
   translation: "Abrir"
+
+- id: pageGenerated
+  translation: "Página generada:"
+
+- id: noUpdateSince
+  translation: "Última noticia:"
+
+- id: noUpdateFor
+  translation: "Sin novedades:"
+
+- id: and
+  translation: "y"
+
+- id: andMore
+  translation: "y {{ .Count }} más"
+
+- id: headline_down
+  translation: "No funciona: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Con problemas: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Mantenimiento: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Todo lo demás funciona."

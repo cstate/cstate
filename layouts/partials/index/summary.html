@@ -13,18 +13,9 @@
 			<div class="status-copy">
 				<span class="modern-status-eyebrow">Live status</span>
 				<strong>
-					{{ if $isDown }}
-					{{ T "isDown" }}
-					{{ else if $isDisrupted }}
-					{{ T "isDisrupted" }}
-					{{ else if $isNotice }}
-					{{ T "isNotice" }}
-					{{ else }}
-					{{ T "isOk" }}
-					{{ end }}
+					{{ (partial "index/headline.html" .).text }}
 				</strong>
-				<div class="summary__date clicky relative-time" onclick="location.reload()" data-date="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}" data-time-prefix="{{ T "pageGenerated" }} "
-	      ></div>
+				<div class="summary__date clicky relative-time" onclick="location.reload()" data-date="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}" data-time-prefix="{{ T "pageGenerated" }} ">{{ T "pageGenerated" }} {{ partial "time/text.html" (dict "site" .Site "date" now.UTC) }}</div>
 			</div>
     </div>
 		<div class="modern-status-meta" aria-hidden="true">

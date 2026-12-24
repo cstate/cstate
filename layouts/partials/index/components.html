@@ -457,9 +457,10 @@
 	const DAYS = 60;
 
 	function formatUptimePercentage(value) {
-		if (value >= 99.995) return '100%';
-		var precision = value >= 99.9 ? 2 : 1;
-		return value.toFixed(precision).replace(/\.0$/, '') + '%';
+		// Always rounded down. Only a component without downtime gets 100 %.
+		if (value === 100) return '100%';
+		var scale = value >= 99 ? 100 : 10;
+		return String(Math.floor(value * scale) / scale) + '%';
 	}
 
 	// availability-calculation:start

@@ -231,3 +231,30 @@
   translation: "クリップボードにコピー"
 - id: open
   translation: "開く"
+
+- id: pageGenerated
+  translation: "ページ生成:"
+
+- id: noUpdateSince
+  translation: "最終更新:"
+
+- id: noUpdateFor
+  translation: "更新なし:"
+
+- id: and
+  translation: "、"
+
+- id: andMore
+  translation: "、他{{ .Count }}件"
+
+- id: headline_down
+  translation: "停止中: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "障害発生中: {{ .Names }}."
+
+- id: headline_notice
+  translation: "メンテナンス: {{ .Names }}."
+
+- id: headline_rest
+  translation: "その他は正常です。"

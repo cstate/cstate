@@ -63,14 +63,11 @@
 	            <span class="modern-incident__status modern-incident__status--{{ $statusClass }}">
 	              {{ $statusText }}
 	            </span>
+        {{ partial "issues/stale.html" . }}
 	          {{ end }}
 	        </span>
-	        <time class="date modern-incident__date {{ cond $.Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ .Date.Format "2006-01-02T15:04:05Z" }}" title="{{ dateFormat $.Site.Params.dateFormat .Params.date }}" data-date="{{ .Date.Format "2006-01-02T15:04:05Z" }}">
-	          {{ if $.Site.Params.dateFormat }}
-	            {{ dateFormat $.Site.Params.dateFormat .Params.date }}
-	          {{ else }}
-	            {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-	          {{ end }}
+	        <time class="date modern-incident__date {{ cond $.Site.Params.useRelativeTime "relative-time" "" }}" datetime="{{ partial "time/iso.html" .Date }}" title="{{ partial "time/text.html" (dict "site" $.Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">
+	          {{ partial "time/text.html" (dict "site" $.Site "date" .Date) }}
 	        </time>
 	      </a>
     {{ end }}

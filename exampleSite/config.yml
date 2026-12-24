@@ -352,8 +352,6 @@ params:
   footerLinks:
     - name: Documentation
       link: https://github.com/cstate/cstate/wiki
-    - name: Support
-      link: https://github.com/cstate/cstate/discussions
 
   # Tabs on homepage
   # Uncomment to enable.

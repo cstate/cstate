@@ -226,3 +226,30 @@
   translation: "Копіювати в буфер обміну"
 - id: open
   translation: "Відкрити"
+
+- id: pageGenerated
+  translation: "Сторінку створено:"
+
+- id: noUpdateSince
+  translation: "Остання новина:"
+
+- id: noUpdateFor
+  translation: "Без новин:"
+
+- id: and
+  translation: "та"
+
+- id: andMore
+  translation: "та ще {{ .Count }}"
+
+- id: headline_down
+  translation: "Не працює: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Збої: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Технічні роботи: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Усе інше працює."

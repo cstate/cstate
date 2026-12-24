@@ -231,3 +231,30 @@
   translation: "Salin ke clipboard"
 - id: open
   translation: "Buka"
+
+- id: pageGenerated
+  translation: "Halaman dibuat:"
+
+- id: noUpdateSince
+  translation: "Kabar terakhir:"
+
+- id: noUpdateFor
+  translation: "Tanpa kabar:"
+
+- id: and
+  translation: "dan"
+
+- id: andMore
+  translation: "dan {{ .Count }} lainnya"
+
+- id: headline_down
+  translation: "Tidak berfungsi: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Terganggu: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Pemeliharaan: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Yang lain berfungsi."

@@ -162,3 +162,30 @@
   translation: " săptămâni"
 - id: yearAgo
   translation: " ani"
+
+- id: pageGenerated
+  translation: "Pagină generată:"
+
+- id: noUpdateSince
+  translation: "Ultima noutate:"
+
+- id: noUpdateFor
+  translation: "Fără noutăți:"
+
+- id: and
+  translation: "și"
+
+- id: andMore
+  translation: "și încă {{ .Count }}"
+
+- id: headline_down
+  translation: "Nu funcționează: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Cu probleme: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Mentenanță: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Restul funcționează."

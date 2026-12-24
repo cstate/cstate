@@ -1,0 +1,9 @@
+{{- /* A time in words, always with its zone. Input: site, date, and format when it is not the one of the site. */ -}}
+{{- $date := time.AsTime .date -}}
+{{- $format := .format | default .site.Params.dateFormat | default "January 2, 2006 at 3:04 PM" -}}
+{{- $text := time.Format $format $date -}}
+{{- if and (strings.Contains $format "04") (not (findRE `MST|Z07|-07` $format)) -}}
+  {{- $zone := $date.Format "Z07:00" -}}
+  {{- $text = printf "%s %s" $text (cond (eq $zone "Z") "UTC" (printf "UTC%s" $zone)) -}}
+{{- end -}}
+{{- return $text -}}

@@ -230,3 +230,30 @@
   translation: "Копирај во таблата со исечоци"
 - id: open
   translation: "Отвори"
+
+- id: pageGenerated
+  translation: "Страницата е создадена:"
+
+- id: noUpdateSince
+  translation: "Последна вест:"
+
+- id: noUpdateFor
+  translation: "Без новости:"
+
+- id: and
+  translation: "и"
+
+- id: andMore
+  translation: "и уште {{ .Count }}"
+
+- id: headline_down
+  translation: "Не работи: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Пречки: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Одржување: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Сè друго работи."

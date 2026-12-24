@@ -1,0 +1,36 @@
+{{- /* What is broken, in one line. The first names stand there, the rest is a number. Names come from open incidents only. */ -}}
+{{- $issues := where (where .Site.RegularPages "Params.section" "issue") "Params.informational" "!=" true -}}
+{{- $open := slice -}}
+{{- range where $issues "Params.resolved" "!=" true -}}
+  {{- /* Planned work that has not started is not a state of now. */ -}}
+  {{- if or (ne .Params.severity "notice") (.Date.Before now) -}}{{- $open = $open | append . -}}{{- end -}}
+{{- end -}}
+{{- $systems := (partial "components/metadata.html" .).systems -}}
+{{- $severity := "ok" -}}{{- $seen := slice -}}{{- $sentences := slice -}}
+{{- range $level := slice "down" "disrupted" "notice" -}}
+  {{- $pages := where $open "Params.severity" $level -}}
+  {{- if and $pages (eq $severity "ok") -}}{{- $severity = $level -}}{{- end -}}
+  {{- $names := slice -}}
+  {{- range $system := $systems -}}
+    {{- if and (not (in $seen $system.name)) (where $pages "Params.affected" "intersect" (slice $system.name)) -}}
+      {{- $seen = $seen | append $system.name -}}
+      {{- $names = $names | append (default $system.name $system.displayName) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $count := len $names -}}
+  {{- if $count -}}
+    {{- $text := index $names 0 -}}
+    {{- if eq $count 2 -}}{{- $text = printf "%s %s %s" (index $names 0) (T "and") (index $names 1) -}}{{- end -}}
+    {{- if gt $count 2 -}}{{- $text = printf "%s, %s %s" (index $names 0) (index $names 1) (T "andMore" (dict "Count" (sub $count 2))) -}}{{- end -}}
+    {{- $sentences = $sentences | append (T (printf "headline_%s" $level) (dict "Names" $text "Count" $count)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $text := T "isOk" -}}
+{{- if ne $severity "ok" -}}
+  {{- $text = cond (eq $severity "down") (T "isDown") (cond (eq $severity "disrupted") (T "isDisrupted") (T "isNotice")) -}}
+  {{- if $sentences -}}
+    {{- if and (eq (len $sentences) 1) (lt (len $seen) (len $systems)) -}}{{- $sentences = $sentences | append (T "headline_rest") -}}{{- end -}}
+    {{- $text = delimit $sentences " " -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "severity" $severity "text" $text "short" (cond (gt (len $sentences) 0) (strings.TrimSuffix "." (index ($sentences | append "") 0)) $text)) -}}

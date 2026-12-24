@@ -229,3 +229,30 @@
   translation: "Panoya kopyala"
 - id: open
   translation: "Aç"
+
+- id: pageGenerated
+  translation: "Sayfa oluşturuldu:"
+
+- id: noUpdateSince
+  translation: "Son haber:"
+
+- id: noUpdateFor
+  translation: "Haber yok:"
+
+- id: and
+  translation: "ve"
+
+- id: andMore
+  translation: "ve {{ .Count }} tane daha"
+
+- id: headline_down
+  translation: "Çalışmıyor: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "Sorunlu: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Bakım: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Diğer her şey çalışıyor."

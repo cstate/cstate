@@ -469,3 +469,31 @@
   translation: "status for each of the last 60 days. Use the arrow keys to move between days."
 - id: historyShown
   translation: "entries shown"
+
+- id: noUpdateSince
+  translation: "No update since"
+
+- id: noUpdateFor
+  translation: "No update for"
+
+- id: and
+  translation: "and"
+
+- id: andMore
+  translation: "and {{ .Count }} more"
+
+# "Checkout is down. Everything else works."
+- id: headline_down
+  one: "{{ .Names }} is down."
+  other: "{{ .Names }} are down."
+
+- id: headline_disrupted
+  one: "{{ .Names }} has problems."
+  other: "{{ .Names }} have problems."
+
+- id: headline_notice
+  one: "Work on {{ .Names }} is going on."
+  other: "Work on {{ .Names }} is going on."
+
+- id: headline_rest
+  translation: "Everything else works."

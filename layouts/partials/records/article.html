@@ -7,11 +7,7 @@
   </h1>
 
   <small class="date">
-    {{ if .Site.Params.dateFormat }}
-      {{ dateFormat .Site.Params.dateFormat .Params.date }}
-    {{ else }}
-      {{ .Date.Format "January 2, 2006 at 3:04 PM" }}
-    {{ end }}
+    {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
   </small>
 
   {{ partial "records/related.html" . }}

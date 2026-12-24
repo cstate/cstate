@@ -27,11 +27,7 @@
       {{ $resolvedText = printf "%s %s" $resolvedText (T "ofDowntime") }}
     {{ end }}
   {{ end }}
-  {{ if .Site.Params.dateFormat }}
-    {{ $resolvedDate = dateFormat .Site.Params.dateFormat .Params.resolvedWhen }}
-  {{ else }}
-    {{ $resolvedDate = dateFormat "January 2, 2006 at 3:04 PM" .Params.resolvedWhen }}
-  {{ end }}
+  {{ $resolvedDate = partial "time/text.html" (dict "site" .Site "date" .Params.resolvedWhen) }}
 {{ else if not .Params.informational }}
   {{ $resolvedText = T "downtimeOngoing" }}
 {{ end }}
@@ -50,12 +46,8 @@
       <span class="modern-issue-detail__meta-item">
         {{ partial "skins/modern/icon" (dict "name" "clock" "class" "modern-issue-detail__meta-icon") }}
         <span class="sr-only">{{ T "started" }}: </span>
-        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
-        {{- if .Site.Params.dateFormat -}}
-          {{ dateFormat .Site.Params.dateFormat .Params.date }}
-        {{- else -}}
-          {{ .Date.Format "January 2, 2006 at 3:04 PM MST" }}
-        {{- end -}}
+        <time data-local datetime="{{ partial "time/iso.html" .Date }}">
+        {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
         </time>
       </span>
       {{ if $resolvedText }}
@@ -64,6 +56,7 @@
           {{ $resolvedText }}
         </span>
       {{ end }}
+      {{ partial "issues/stale.html" . }}
     </div>
 
     {{ if .Params.Affected }}

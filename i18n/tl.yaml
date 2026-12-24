@@ -230,3 +230,30 @@
   translation: "Kopyahin sa clipboard"
 - id: open
   translation: "Buksan"
+
+- id: pageGenerated
+  translation: "Ginawa ang pahina:"
+
+- id: noUpdateSince
+  translation: "Huling balita:"
+
+- id: noUpdateFor
+  translation: "Walang balita:"
+
+- id: and
+  translation: "at"
+
+- id: andMore
+  translation: "at {{ .Count }} pa"
+
+- id: headline_down
+  translation: "Hindi gumagana: {{ .Names }}."
+
+- id: headline_disrupted
+  translation: "May aberya: {{ .Names }}."
+
+- id: headline_notice
+  translation: "Maintenance: {{ .Names }}."
+
+- id: headline_rest
+  translation: "Gumagana ang lahat ng iba."

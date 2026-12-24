@@ -1,5 +1,15 @@
 # Changelog
 
+## v7 — pages that say what is true, unreleased (2026-12-24)
+
+- The headline names what is broken: "API is down. Media Proxy has problems." It names up to two components, then a number. The title and the icon of the browser tab show the state too.
+- An open page looks for a newer version each minute and loads it. Scroll and focus stay in place.
+- The modern skin shows when the page was built. A time without a date no longer reads "just now".
+- An open incident without news for 24 hours says "No update for 9 days".
+- Uptime is rounded down. A component with downtime never shows 100 %.
+- Times carry their zone and follow the zone of the visitor. Dates with an offset, such as `+03:00`, no longer give a wrong age.
+- Removed the dead Discussions link from the example site.
+
 ## v7 — Mac device icons and resource warnings, unreleased (2026-11-01)
 
 - Added Phosphor Regular icons to Mac navigation, workspace toolbar and device readouts. Added local disk capacity/available-space sampling alongside CPU, memory and battery.
