@@ -32,6 +32,12 @@
 #  - Text with symbols is enclosed in single
 #    or double quotation marks.
 #
+# cState Monitor and cState Cloud can set the design
+# of this page for you. They write
+# config/_default/hugo.json, and Hugo merges it over
+# this file: each key there wins, every other key
+# here stays. Delete that file to go back to this one.
+#
 # If you have problems, create an issue on GitHub:
 # https://github.com/cstate/cstate/issues
 
@@ -328,6 +334,12 @@ params:
   # Recommended: png, bmp, jpg, or gif
   # for best browser support!
   logo: https://uncascade.com/logo.svg
+
+  # Where is the favicon? An address or a path
+  # on this site. Without it, browsers use
+  # /favicon.ico from the theme.
+  # Default: empty
+  # favicon: https://uncascade.com/favicon.png
 
   # This is the description that is shown
   # on the footer and meta tags.
