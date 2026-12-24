@@ -14,6 +14,9 @@
 - [030 — AI threats in the security center](030-ai-threats.md): a Threats tab with 26 threats, what to do first for each, and what can go offline. Built 2026-12-23, not released.
 - [031 — Agent work](031-agent-work.md): one task queue for many agents and any model (DeepSeek Harness too), plans that you approve, schedules, and events from Sentry, ploi, webhooks and lara. Plan only, 2026-12-23.
 - [032 — The web portal does what the apps do](032-web-portal-parity.md): devices, overview, inbox, monitors, incidents, on call and security on cloud.cstate.app, in six phases. Built and released 2026-12-23.
+- [035 — How everything connects, and monitors first](035-connections-and-monitors.md): direct connections with a relay as fallback, a choice of who keeps a copy, monitors that run on a Mac or a server, a Rust core, and hosting last. Plan only, 2026-12-24.
+- [034 — AI usage, quotas and "all agents finished"](034-ai-usage.md): right token counts, limits with a forecast, a planner around resets, and one message when the last agent is done. Built, not released, 2026-12-24.
+- [033 — cState on Apple Watch](033-apple-watch.md): an independent watch app for paid workspaces, with the inbox, monitors and device figures, also on cellular without an iPhone. Built and seen in the simulator 2026-12-24, not released and not run on a real watch.
 
 ## New implementation plan — 2026-10-29
 

@@ -99,6 +99,8 @@ MonitorBot ──signed webhook──► Cloud ──APNs──► iPhone, Mac
 
 ### D. Hosted workspaces (the missing part)
 
+**Replaced 2026-12-24 by [plan 035](035-connections-and-monitors.md): a workspace holds many monitors and status pages, with one container per workspace. The text below is the old decision.**
+
 **Decided 2026-12-13: one status page = one workspace.** A workspace is one status page and the MonitorBot behind it. A team owns as many workspaces as its plan has pages: Starter 1, Team 3, and each extra page (€5) is one more workspace.
 
 **It follows: one container per workspace.** (My reading of the decision. A multi-tenant MonitorBot stays the alternative below.)
