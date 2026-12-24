@@ -1,6 +1,6 @@
 {{- /* The history charts of the components, and the numbers beside them. Everything comes from the posts of this page, and it says so. */ -}}
 {{- $site := .Site -}}
-{{- $disrupted := .Site.Params.disruptedCountsFor | default 50 -}}
+{{- $disrupted := 50 -}}{{- if ne .Site.Params.disruptedCountsFor nil -}}{{- $disrupted = .Site.Params.disruptedCountsFor -}}{{- end -}}
 {{- /* Before this day the page did not exist, so nobody knows how things were. */ -}}
 {{- $first := now -}}
 {{- range last 1 (where .Site.RegularPages "Params.section" "issue").ByDate.Reverse -}}{{- if .Date.Before $first -}}{{- $first = .Date -}}{{- end -}}{{- end -}}

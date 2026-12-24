@@ -1,0 +1,4 @@
+{{- /* A time that a person typed. One that is not a time gives nothing and a warning, so that the post still goes out. */ -}}
+{{- $made := false -}}{{- $page := .page -}}
+{{- with .value -}}{{- $read := try (time.AsTime .) -}}{{- if $read.Err -}}{{- warnf "%s: %v is not a time. Write it as 2026-01-31T14:00:00Z." $page.File.Path . -}}{{- else -}}{{- $made = $read.Value -}}{{- end -}}{{- end -}}
+{{- return $made -}}

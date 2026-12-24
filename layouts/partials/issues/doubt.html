@@ -1,5 +1,5 @@
 {{- /* One line for a post that no person has confirmed, or whose next word is late. */ -}}
 {{- if not (or .Params.resolved .Params.informational) -}}
-{{- if .Params.unconfirmed -}}<span class="incident-doubt">{{ T "checksSeeProblem" (dict "Time" (partial "time/text.html" (dict "site" .Site "date" (.Params.seenAt | default .Date)))) }}{{ with .Params.places }} {{ T "placesSee" (dict "Places" .) }}{{ end }}</span>
-{{- else -}}{{- with .Params.nextUpdate -}}<span class="incident-doubt">{{ T "nextUpdateBy" }} {{ partial "time/text.html" (dict "site" $.Site "date" .) }}{{ if (time.AsTime .).Before now }} ({{ T "updateIsLate" }}){{ end }}</span>{{- end -}}{{- end -}}
+{{- if .Params.unconfirmed -}}<span class="incident-doubt">{{ T "checksSeeProblem" (dict "Time" (partial "time/text.html" (dict "site" .Site "date" (partial "time/valid.html" (dict "page" . "value" .Params.seenAt) | default .Date)))) }}{{ with .Params.places }} {{ T "placesSee" (dict "Places" .) }}{{ end }}</span>
+{{- else -}}{{- with partial "time/valid.html" (dict "page" . "value" .Params.nextUpdate) -}}<span class="incident-doubt">{{ T "nextUpdateBy" }} {{ partial "time/text.html" (dict "site" $.Site "date" .) }}{{ if .Before now }} ({{ T "updateIsLate" }}){{ end }}</span>{{- end -}}{{- end -}}
 {{- end -}}

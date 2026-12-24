@@ -1,7 +1,7 @@
 {{- /* What is broken, in one line. The first names stand there, the rest is a number. Names come from open incidents only. */ -}}
 {{- $issues := where (where .Site.RegularPages "Params.section" "issue") "Params.informational" "!=" true -}}
 {{- $open := slice -}}
-{{- range where $issues "Params.resolved" "!=" true -}}
+{{- range where $issues "Params.resolved" "=" false -}}
   {{- /* Planned work that has not started is not a state of now. */ -}}
   {{- if or (ne .Params.severity "notice") (.Date.Before now) -}}{{- $open = $open | append . -}}{{- end -}}
 {{- end -}}

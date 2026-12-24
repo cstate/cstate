@@ -1,5 +1,5 @@
 {{- /* Planned work, some days before it starts and while it goes on. It is calm: work that somebody planned is not a fault. */ -}}
-{{- $days := .Site.Params.plannedWorkDays | default 7 -}}
+{{- $days := 7 -}}{{- if ne .Site.Params.plannedWorkDays nil -}}{{- $days = .Site.Params.plannedWorkDays -}}{{- end -}}
 {{- $site := .Site -}}{{- $soon := now.Add (time.ParseDuration (printf "%dh" (mul $days 24))) -}}
 {{- $events := slice -}}
 {{- range (partial "maintenance/data.html" .).events -}}{{- if and (ne .state "completed") ((time.AsTime .start).Before $soon) -}}{{- $events = $events | append . -}}{{- end -}}{{- end -}}
