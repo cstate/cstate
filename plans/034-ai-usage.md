@@ -19,8 +19,6 @@ Status: **built, not released**, 2026-12-24. All six steps are in the working co
 ### Still open
 
 - A small limit bar in the menu bar, the floating panel and the widgets.
-- The production schema of the private iCloud database needs the record type `MacNotice`. Without it, messages reach an iPhone only with a cState account.
-- `POST /api/me/alerts` works after the next deploy of `cstate-cloud`.
 - The size of planned work was not compared with finished work yet (step 5).
 - A real "all agents finished" message was not yet seen on an iPhone (step 1).
 

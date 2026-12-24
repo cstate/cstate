@@ -227,4 +227,4 @@ All routes are in the README of `cstate-cloud`, section Apple Watch.
 2. In the Apple developer account, register `com.uncascade.cstate.ios.watchkitapp` and `….watchkitapp.widgets`, with push notifications and the app group `group.com.uncascade.cstate`.
 3. Upload a TestFlight build and prove the list above on a real cellular watch with its iPhone off.
 4. App Store: watch screenshots, the new privacy text, and a line for the reviewer: sign in with the review account on the watch, with the email code.
-5. Then change the website (section 7) and its privacy page.
+5. Then change the website (section 7) and its privacy page. Show "Sign in a watch" on the account page to everybody (`account/show.blade.php` in `cstate-cloud`). Until then only admins, and people with a signed-in watch, see it.
