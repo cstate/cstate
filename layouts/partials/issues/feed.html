@@ -1,0 +1,11 @@
+{{- /* One entry for each update of a post, so a chat that follows the feed shows "Resolved". */ -}}
+{{- $page := . -}}{{- $entries := slice -}}{{- $updates := partial "issues/updates.html" . -}}{{- $last := sub (len $updates) 1 -}}
+{{- $end := false -}}{{- if and .Params.resolved .Params.resolvedWhen (not .Params.informational) -}}{{- $end = time.AsTime .Params.resolvedWhen -}}{{- end -}}
+{{- range $i, $u := $updates -}}
+  {{- $done := false -}}{{- if $end -}}{{- $done = and (eq $i 0) (ge (add $u.at.Unix 120) $end.Unix) -}}{{- end -}}
+  {{- /* The first entry keeps the address that readers know. */ -}}
+  {{- $entries = $entries | append (dict "title" (cond $done (printf "[%s] %s" (T "resolved") $page.Title) $page.Title) "at" $u.at "text" $u.text "id" (cond (eq $i $last) $page.Permalink (printf "%s#%d" $page.Permalink $u.at.Unix)) "first" (eq $i $last)) -}}
+  {{- if $done -}}{{- $end = false -}}{{- end -}}
+{{- end -}}
+{{- if $end -}}{{- $entries = $entries | append (dict "title" (printf "[%s] %s" (T "resolved") $page.Title) "at" $end "text" "" "id" (printf "%s#resolved" $page.Permalink) "first" false) -}}{{- end -}}
+{{- return $entries -}}

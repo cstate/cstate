@@ -369,3 +369,87 @@
 
 - id: headline_rest
   translation: "Visa kita veikia."
+
+- id: checksSeeProblem
+  translation: "Mūsų patikros mato sutrikimą nuo {{ .Time }}. Niekas jo dar nepatvirtino."
+
+- id: seenByChecks
+  translation: "Pastebėjo patikros"
+
+- id: confirmedAt
+  translation: "Patvirtinta"
+
+- id: postedAt
+  translation: "Paskelbta"
+
+- id: headline_unconfirmed
+  translation: "Mūsų patikros mato sutrikimą: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Klaidingas pavojus"
+
+- id: itWorks
+  translation: "Veikia"
+
+- id: doesNotWork
+  translation: "Neveikia"
+
+- id: workaround
+  translation: "Ką galite daryti dabar"
+
+- id: nextUpdateBy
+  translation: "Kita žinia iki"
+
+- id: updateIsLate
+  translation: "vėluoja"
+
+- id: problemStarted
+  translation: "Sutrikimo pradžia"
+
+- id: plannedWork
+  translation: "Suplanuoti darbai"
+
+- id: workGoesOn
+  translation: "Darbai vyksta dabar"
+
+- id: spanDays
+  translation: "Dienų: {{ .Count }}"
+
+- id: historySpan
+  translation: "Laikotarpis"
+
+- id: timeLost
+  translation: "Prarastas laikas"
+
+- id: inWorkingHours
+  translation: "Darbo valandomis"
+
+- id: notMeasured
+  translation: "Nematuota"
+
+- id: noIncidentsRecorded
+  translation: "Incidentų nebuvo"
+
+- id: ruleDisrupted
+  translation: "Sutrikimui skaičiuojama {{ .Share }} % jo trukmės."
+
+- id: foundByChecks
+  translation: "Rado patikros"
+
+- id: postedByPeople
+  translation: "Paskelbė žmonės"
+
+- id: requestsWorked
+  translation: "Sėkmingos užklausos"
+
+- id: rawData
+  translation: "Pirminiai duomenys"
+
+- id: histogramUptimeHint
+  translation: "Laiko dalis be gedimų pagal šio puslapio įrašus."
+
+- id: histogramGroupLabel
+  translation: "būsena laikui bėgant. Tarp dienų judėkite rodyklių klavišais."
+
+- id: placesSee
+  translation: "Vietos, iš kurių matomas sutrikimas: {{ .Places }}."

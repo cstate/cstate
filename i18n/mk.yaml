@@ -257,3 +257,87 @@
 
 - id: headline_rest
   translation: "Сè друго работи."
+
+- id: checksSeeProblem
+  translation: "Нашите проверки гледаат проблем од {{ .Time }}. Сè уште никој не го потврдил."
+
+- id: seenByChecks
+  translation: "Забележано од проверките"
+
+- id: confirmedAt
+  translation: "Потврдено"
+
+- id: postedAt
+  translation: "Објавено"
+
+- id: headline_unconfirmed
+  translation: "Нашите проверки гледаат проблем: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Лажна тревога"
+
+- id: itWorks
+  translation: "Работи"
+
+- id: doesNotWork
+  translation: "Не работи"
+
+- id: workaround
+  translation: "Што можете да направите сега"
+
+- id: nextUpdateBy
+  translation: "Следна вест до"
+
+- id: updateIsLate
+  translation: "доцни"
+
+- id: problemStarted
+  translation: "Почеток на проблемот"
+
+- id: plannedWork
+  translation: "Планирана работа"
+
+- id: workGoesOn
+  translation: "Работата е во тек"
+
+- id: spanDays
+  translation: "{{ .Count }} дена"
+
+- id: historySpan
+  translation: "Период"
+
+- id: timeLost
+  translation: "Изгубено време"
+
+- id: inWorkingHours
+  translation: "Во работно време"
+
+- id: notMeasured
+  translation: "Не е мерено"
+
+- id: noIncidentsRecorded
+  translation: "Нема инциденти"
+
+- id: ruleDisrupted
+  translation: "Прекин се смета со {{ .Share }}% од своето траење."
+
+- id: foundByChecks
+  translation: "Најдени од проверки"
+
+- id: postedByPeople
+  translation: "Објавени од луѓе"
+
+- id: requestsWorked
+  translation: "Успешни барања"
+
+- id: rawData
+  translation: "Изворни податоци"
+
+- id: histogramUptimeHint
+  translation: "Дел од ова време без прекин, според објавите на оваа страница."
+
+- id: histogramGroupLabel
+  translation: "состојба низ времето. Користете ги стрелките за движење меѓу деновите."
+
+- id: placesSee
+  translation: "Места што го гледаат: {{ .Places }}."

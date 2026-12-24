@@ -65,9 +65,9 @@ body.skin-modern .component-records{grid-column:1/-1;display:flex!important;flex
 body.skin-modern .histogram-container{grid-column:1/-1;grid-row:3;display:grid!important;grid-template-columns:1fr 1fr;margin:14px 0 0!important;padding:0!important}
 body.skin-modern .histogram{grid-column:1/-1;grid-row:1;display:flex!important;align-items:stretch;gap:3px!important;height:32px!important;margin:0!important;padding:0!important;font-size:0!important}
 body.skin-modern .histogram-container::before,body.skin-modern .histogram-container::after{margin-top:8px;font-size:13px;line-height:18px;color:var(--muted)}
-body.skin-modern .histogram-container::before{content:"60 {{ T "histogramDaysAgo" }}";grid-column:1;grid-row:2}
+body.skin-modern .histogram-container::before{content:attr(data-from);grid-column:1;grid-row:2}
 body.skin-modern .histogram-container::after{content:"{{ T "histogramToday" }}";grid-column:2;grid-row:2;text-align:right}
-body.skin-modern .component-uptime{grid-column:1/-1;grid-row:3;align-self:end;justify-self:center;font-size:13px!important;line-height:18px;color:var(--muted)!important;font-variant-numeric:tabular-nums}
+body.skin-modern .component-uptime{grid-column:1/-1;grid-row:4;margin-top:4px;align-self:end;justify-self:center;font-size:13px!important;line-height:18px;color:var(--muted)!important;font-variant-numeric:tabular-nums}
 body.skin-modern .component-uptime::after{content:" {{ T "histogramUptime" }}"}
 body.skin-modern .histogram-bar{position:relative;z-index:auto!important;flex:1 1 0;min-width:0;height:auto!important;margin:0!important;border:0!important;border-radius:3px!important;transition:opacity var(--hover) ease,transform var(--hover) var(--ease-out)}
 body.skin-modern .histogram-bar::after{content:"";position:absolute;inset:-6px -2px}
@@ -260,7 +260,6 @@ body.skin-modern :is(.modern-subscribe__button,.modern-issue-detail__calendar-bu
   body.skin-modern .modern-footer__links,body.skin-modern .modern-footer__utilities{justify-content:flex-start!important;flex:none}
   body.skin-modern .component{padding:16px!important}
   body.skin-modern .histogram{gap:2px!important}
-  body.skin-modern .histogram-container::before{content:"40 {{ T "histogramDaysAgo" }}"}
   body.skin-modern .histogram-bar:nth-child(n+21):nth-child(-n+34) .histogram-tooltip{left:0!important;right:auto!important;transform:translate(0,4px)}
   body.skin-modern .histogram-bar:nth-child(n+21):nth-child(-n+34):hover .histogram-tooltip{transform:none}
   body.skin-modern .histogram-bar:nth-last-child(-n+14) .histogram-tooltip{left:auto!important;right:0!important}
@@ -410,9 +409,15 @@ body.skin-modern .component[data-status=disrupted] .component-status::before{bac
 body.skin-modern .component-uptime::after{content:none}
 body.skin-modern .histogram{align-items:flex-end}
 body.skin-modern .histogram-bar{height:100%!important;transform-origin:bottom}
-body.skin-modern .histogram-bar[data-severity=ok]{background:var(--bar-ok)!important}
-body.skin-modern .histogram-bar[data-severity=disrupted]{height:72%!important;background:var(--warn-mark)!important}
-body.skin-modern .histogram-bar[data-severity=down]{height:44%!important;background:var(--bar-down)!important}
+body.skin-modern .histogram-bar{background:linear-gradient(to top,var(--bar-down) var(--down,0%),var(--warn-mark) var(--down,0%) var(--part,0%),var(--bar-ok) var(--part,0%))!important}
+body.skin-modern .histogram-bar[data-severity=unknown]{background:var(--line)!important}
+body.skin-modern .histogram-tooltip__status--unknown .histogram-tooltip__dot{background:#9a9e97}
+body.skin-modern .component-uptime__lost{display:block;text-align:center}
+body.skin-modern .component-requests{grid-column:1/-1;margin-top:8px;color:var(--muted)}
+body.skin-modern .history-span{justify-content:flex-end}
+body.skin-modern .planned-work{background:var(--surface);color:var(--ink)}
+body.skin-modern .incident-facts{padding:20px 24px;border-radius:12px;background:var(--surface)}
+body.skin-modern .incident-facts dt{color:var(--muted);opacity:1}
 body.skin-modern .histogram-bar[data-dismissed] .histogram-tooltip{opacity:0!important;visibility:hidden!important}
 body.skin-modern .modern-issue-detail__meta-item--open{color:var(--ink)!important}
 body.skin-modern .modern-issue-detail__meta-item--open-down svg{color:var(--down)}

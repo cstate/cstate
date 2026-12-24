@@ -1,0 +1,5 @@
+{{- /* How bad a post is for one component. Input: page, and name. "impacts" of the post can say something else for each component. */ -}}
+{{- $severity := .page.Params.severity | default "notice" -}}
+{{- $name := .name -}}
+{{- range $component, $value := .page.Params.impacts -}}{{- if eq (lower $component) (lower $name) -}}{{- $severity = $value -}}{{- end -}}{{- end -}}
+{{- return $severity -}}

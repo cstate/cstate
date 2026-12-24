@@ -256,3 +256,87 @@
 
 - id: headline_rest
   translation: "বাকি সব চলছে।"
+
+- id: checksSeeProblem
+  translation: "আমাদের পরীক্ষা {{ .Time }} থেকে একটি সমস্যা দেখছে। এখনও কেউ এটি নিশ্চিত করেনি।"
+
+- id: seenByChecks
+  translation: "পরীক্ষায় দেখা গেছে"
+
+- id: confirmedAt
+  translation: "নিশ্চিত করা হয়েছে"
+
+- id: postedAt
+  translation: "প্রকাশিত"
+
+- id: headline_unconfirmed
+  translation: "আমাদের পরীক্ষা একটি সমস্যা দেখছে: {{ .Names }}।"
+
+- id: falseAlarm
+  translation: "মিথ্যা সতর্কতা"
+
+- id: itWorks
+  translation: "কাজ করছে"
+
+- id: doesNotWork
+  translation: "কাজ করছে না"
+
+- id: workaround
+  translation: "এখন আপনি যা করতে পারেন"
+
+- id: nextUpdateBy
+  translation: "পরবর্তী খবর এর মধ্যে"
+
+- id: updateIsLate
+  translation: "দেরি হচ্ছে"
+
+- id: problemStarted
+  translation: "সমস্যার শুরু"
+
+- id: plannedWork
+  translation: "পরিকল্পিত কাজ"
+
+- id: workGoesOn
+  translation: "কাজ এখন চলছে"
+
+- id: spanDays
+  translation: "{{ .Count }} দিন"
+
+- id: historySpan
+  translation: "সময়কাল"
+
+- id: timeLost
+  translation: "হারানো সময়"
+
+- id: inWorkingHours
+  translation: "কাজের সময়ে"
+
+- id: notMeasured
+  translation: "পরিমাপ করা হয়নি"
+
+- id: noIncidentsRecorded
+  translation: "কোনো ঘটনা নেই"
+
+- id: ruleDisrupted
+  translation: "আংশিক সমস্যা তার সময়ের {{ .Share }}% হিসাবে গণনা হয়।"
+
+- id: foundByChecks
+  translation: "পরীক্ষায় পাওয়া"
+
+- id: postedByPeople
+  translation: "মানুষ প্রকাশ করেছে"
+
+- id: requestsWorked
+  translation: "সফল অনুরোধ"
+
+- id: rawData
+  translation: "মূল তথ্য"
+
+- id: histogramUptimeHint
+  translation: "এই পৃষ্ঠার পোস্ট অনুযায়ী এই সময়ের বিভ্রাটহীন অংশ।"
+
+- id: histogramGroupLabel
+  translation: "সময়ের সাথে অবস্থা। দিন বদলাতে তীর চিহ্নের কী ব্যবহার করুন।"
+
+- id: placesSee
+  translation: "যেসব স্থান থেকে দেখা যাচ্ছে: {{ .Places }}।"

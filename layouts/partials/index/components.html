@@ -11,6 +11,11 @@
 {{ $hideComponentUptimePercent := .Site.Params.hideComponentUptimePercent | default false }}
 {{ $showComponentUptimePercent := not $hideComponentUptimePercent }}
 
+{{ if $uptimeHistogramEnabled }}
+<div class="history-span hide-without-js" role="group" aria-label="{{ T "historySpan" }}">
+	{{ range slice 30 60 90 365 }}<button type="button" value="{{ . }}" aria-pressed="{{ eq . 60 }}">{{ T "spanDays" (dict "Count" .) }}</button>{{ end }}
+</div>
+{{ end }}
 <!-- The main categories layout -->
 <div class="categories">
 	{{ $componentMetadata := partial "components/metadata.html" . }}
@@ -80,9 +85,10 @@
 			<div class="components" id="category-{{ .name | urlize }}-components">
 				{{ range $system := $categorySystems }}
 				{{ $activeComponentIssues := where $active "Params.affected" "intersect" (slice $system.name) }}
-				{{ $thisIsNotice := where $activeComponentIssues "Params.severity" "=" "notice" }}
-				{{ $thisIsDisrupted := where $activeComponentIssues "Params.severity" "=" "disrupted" }}
-				{{ $thisIsDown := where $activeComponentIssues "Params.severity" "=" "down" }}
+				{{ $status := partial "components/status.html" (dict "active" $active "name" $system.name) }}
+				{{ $thisIsNotice := eq $status "notice" }}
+				{{ $thisIsDisrupted := eq $status "disrupted" }}
+				{{ $thisIsDown := eq $status "down" }}
 				{{ $activeComponentRecords := where $activeRecords "Params.affected" "intersect" (slice $system.name) }}
 				{{ $activeComponentRecords = where $activeComponentRecords "Section" "!=" "experiments" }}
 				{{ $componentPages := where $.Site.RegularPages "Params.affected" "intersect" (slice $system.name) }}
@@ -224,6 +230,7 @@
 					</div>
 					{{ end }}
 
+					{{ partial "index/requests.html" (dict "page" $ "name" $system.name) }}
 					{{ if $hasHistogram }}
 						<div class="histogram-container">
 							<!-- A quick loading text, removed once data is fetched -->
@@ -294,7 +301,6 @@
 		--tooltip-ok: {{ .Site.Params.ok }};
 		--tooltip-disrupted: {{ .Site.Params.disrupted }};
 		--tooltip-down: {{ .Site.Params.down }};
-		/* 50 bars in total. We'll just always build 60. */
 		height: 30px;
 		/* slightly shorter */
 		box-sizing: border-box;
@@ -304,8 +310,10 @@
 	.histogram-bar {
 		flex: 1;
 		/* each bar has equal width */
-		margin: 0 2px;
+		margin: 0 1px;
+		min-width: 0;
 		height: 30px;
+		background: linear-gradient(to top, var(--tooltip-down) var(--down, 0%), var(--tooltip-disrupted) var(--down, 0%) var(--part, 0%), var(--tooltip-ok) var(--part, 0%));
 		border: none;
 		position: relative;
 		cursor: pointer;
@@ -317,6 +325,40 @@
 			filter: brightness(0.96);
 		}
     .categories .histogram-bar:focus-visible{outline:2px solid currentColor;outline-offset:3px;z-index:2}
+
+		.histogram-bar[data-severity=unknown] {
+			background: #c9ccc6;
+		}
+
+		.history-span {
+			display: flex;
+			gap: 4px;
+			margin: 0 0 12px;
+		}
+
+		.history-span button {
+			padding: 5px 10px;
+			border: 0;
+			border-radius: 8px;
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			font-size: 13px;
+			cursor: pointer;
+		}
+
+		.history-span button[aria-pressed=true] {
+			background: rgba(128, 132, 126, 0.22);
+		}
+
+		.component-uptime {
+			text-align: center;
+		}
+
+		.component-uptime__lost, .component-requests {
+			display: block;
+			font-size: 12px;
+		}
 
 		.histogram-tooltip {
 			position: absolute;
@@ -435,341 +477,9 @@
 			}
 		}
 
-		/* Show all 50 on desktop; only 30 on mobile/tablet (max-width: 640px) */
-	@media (max-width: 640px) {
-		/* Hide the oldest 20 bars from the left, keep the newest 30 bars on the right */
-		.histogram-bar:nth-child(-n+20) {
-			display: none;
-		}
-	}
 </style>
 {{ end }}
 
 <!-- HISTOGRAM SCRIPT -->
-<script>
-	// Colors from your site/theme
-	var themeOkColor = '{{ .Site.Params.ok }}';
-	var themeDisruptedColor = '{{ .Site.Params.disrupted }}';
-	var themeDownColor = '{{ .Site.Params.down }}';
-	var showComponentUptimePercent = {{ if $showComponentUptimePercent }}true{{ else }}false{{ end }};
-
-	// We'll always build 60 bars
-	const DAYS = 60;
-
-	function formatUptimePercentage(value) {
-		// Always rounded down. Only a component without downtime gets 100 %.
-		if (value === 100) return '100%';
-		var scale = value >= 99 ? 100 : 10;
-		return String(Math.floor(value * scale) / scale) + '%';
-	}
-
-	// availability-calculation:start
-	function calculateAvailabilityPercentage(incidents, windowStart, windowEnd) {
-		var startMs = windowStart.getTime();
-		var endMs = windowEnd.getTime();
-		var windowDuration = endMs - startMs;
-		if (!(windowDuration > 0)) return 100;
-
-		var outages = (incidents || []).filter(function (incident) {
-			if (incident.informational) return false;
-			var severity = String(incident.severity || '').toLowerCase();
-			return severity === 'down' || severity === 'disrupted';
-		}).map(function (incident) {
-			var incidentStart = new Date(incident.createdAt).getTime();
-			var incidentEnd = incident.resolved ? new Date(incident.resolvedAt).getTime() : endMs;
-			return [Math.max(startMs, incidentStart), Math.min(endMs, incidentEnd)];
-		}).filter(function (interval) {
-			return Number.isFinite(interval[0]) && Number.isFinite(interval[1]) && interval[1] > interval[0];
-		}).sort(function (a, b) {
-			return a[0] - b[0];
-		});
-
-		var downtime = 0;
-		var mergedStart = null;
-		var mergedEnd = null;
-		outages.forEach(function (interval) {
-			if (mergedStart === null) {
-				mergedStart = interval[0];
-				mergedEnd = interval[1];
-			} else if (interval[0] <= mergedEnd) {
-				mergedEnd = Math.max(mergedEnd, interval[1]);
-			} else {
-				downtime += mergedEnd - mergedStart;
-				mergedStart = interval[0];
-				mergedEnd = interval[1];
-			}
-		});
-		if (mergedStart !== null) downtime += mergedEnd - mergedStart;
-
-		return Math.max(0, Math.min(100, ((windowDuration - downtime) / windowDuration) * 100));
-	}
-	// availability-calculation:end
-
-	function renderUptimePercentage(component, incidents) {
-		if (!showComponentUptimePercent) return;
-		var uptimeSpan = component.querySelector('.component-uptime');
-		if (!uptimeSpan) return;
-
-		var windowEnd = new Date();
-		var windowStart = new Date(windowEnd.getTime() - (DAYS * 24 * 60 * 60 * 1000));
-		var uptime = calculateAvailabilityPercentage(incidents, windowStart, windowEnd);
-		var formatted = formatUptimePercentage(uptime);
-		uptimeSpan.textContent = formatted + ' {{ T "histogramUptime" }}';
-		uptimeSpan.title = '{{ T "histogramUptimeHint" }}';
-		uptimeSpan.hidden = false;
-	}
-
-	function buildOkDayStats() {
-		var dayStats = [];
-		for (var i = 0; i < DAYS; i++) {
-			dayStats.push({ worstSeverity: 'ok' });
-		}
-		return dayStats;
-	}
-
-	function formatHistogramDate(dateStr) {
-		var date = new Date(dateStr + 'T00:00:00Z');
-		return date.toLocaleDateString(undefined, {
-			month: 'short',
-			day: 'numeric',
-			year: 'numeric',
-			timeZone: 'UTC'
-		});
-	}
-
-	function getHistogramDetail(severity, incidentTitles) {
-		if (severity === 'ok') return 'No incidents recorded';
-		if (incidentTitles && incidentTitles.length === 1) return incidentTitles[0];
-		if (incidentTitles && incidentTitles.length > 1) {
-			return incidentTitles[0] + ' +' + (incidentTitles.length - 1) + ' more';
-		}
-		return 'Incident activity recorded';
-	}
-
-	function setHistogramTooltip(bar, dateStr, severity, labelText, incidentTitles) {
-		var formattedDate = formatHistogramDate(dateStr);
-		var detailText = getHistogramDetail(severity, incidentTitles || []);
-		var plainLabel = formattedDate + ' — ' + labelText + ' — ' + detailText;
-
-		bar.setAttribute('data-label', plainLabel);
-		bar.setAttribute('data-severity', severity);
-		bar.setAttribute('aria-label', plainLabel);
-
-		var tooltip = document.createElement('span');
-		tooltip.className = 'histogram-tooltip';
-		tooltip.setAttribute('aria-hidden', 'true');
-
-		var date = document.createElement('span');
-		date.className = 'histogram-tooltip__date';
-		date.textContent = formattedDate;
-
-		var status = document.createElement('span');
-		status.className = 'histogram-tooltip__status histogram-tooltip__status--' + severity;
-
-		var dot = document.createElement('span');
-		dot.className = 'histogram-tooltip__dot';
-
-		var statusText = document.createElement('span');
-		statusText.textContent = labelText;
-
-		var detail = document.createElement('span');
-		detail.className = 'histogram-tooltip__detail';
-		detail.textContent = detailText;
-
-		status.appendChild(dot);
-		status.appendChild(statusText);
-		tooltip.appendChild(date);
-		tooltip.appendChild(status);
-		tooltip.appendChild(detail);
-		bar.appendChild(tooltip);
-	}
-
-	function renderOkHistogram(histogramDiv, componentPath) {
-		var now = new Date();
-		for (var i = DAYS - 1; i >= 0; i--) {
-			var d = new Date(now);
-			d.setDate(d.getDate() - i);
-			var y = d.getFullYear();
-			var m = String(d.getMonth() + 1).padStart(2, '0');
-			var dd = String(d.getDate()).padStart(2, '0');
-			var dateStr = y + '-' + m + '-' + dd;
-			var bar = document.createElement('a');
-			bar.href = componentPath;
-			bar.className = 'histogram-bar';
-      bar.tabIndex = -1;
-			setHistogramTooltip(bar, dateStr, 'ok', '{{ T "thisIsOk" }}', []);
-			bar.style.backgroundColor = themeOkColor;
-			histogramDiv.appendChild(bar);
-      if(histogramDiv.children.length===1)bar.tabIndex=0;
-		}
-	}
-
-  document.addEventListener('keydown', function(event){
-    var bar=event.target.closest('.histogram-bar');if(!bar)return;
-    if(event.key==='Escape'){bar.setAttribute('data-dismissed','');return;}
-    var bars=Array.from(bar.parentNode.querySelectorAll('.histogram-bar')),index=bars.indexOf(bar),next=index;
-    if(event.key==='ArrowRight')next=Math.min(bars.length-1,index+1);
-    else if(event.key==='ArrowLeft')next=Math.max(0,index-1);
-    else if(event.key==='Home')next=0;else if(event.key==='End')next=bars.length-1;else return;
-    event.preventDefault();bar.tabIndex=-1;bars[next].tabIndex=0;bars[next].focus();
-  });
-  document.addEventListener('focusout', function(event){
-    var bar=event.target.closest && event.target.closest('.histogram-bar');if(bar)bar.removeAttribute('data-dismissed');
-  });
-  // One tab stop per chart, starting on today.
-  function finishHistogram(histogramDiv, name){
-    var bars=histogramDiv.querySelectorAll('.histogram-bar');
-    bars.forEach(function(bar){bar.tabIndex=-1;});
-    if(bars.length)bars[bars.length-1].tabIndex=0;
-    histogramDiv.setAttribute('role','group');
-    histogramDiv.setAttribute('aria-label',name+': {{ T "histogramGroupLabel" }}');
-  }
-	(function () {
-		var components = document.querySelectorAll('.component');
-		components.forEach(function (component) {
-			var systemName = component.id.replace('system-', '');
-			var histogramDiv = document.getElementById('histogram-' + systemName);
-			var uptimeSpan = component.querySelector('.component-uptime');
-			if (!histogramDiv && !uptimeSpan) return;
-
-			var componentName = (component.querySelector('.component-name') || component).textContent.trim().split('\n')[0];
-			var componentPath = '{{ "affected/" | relURL }}' + systemName + '/';
-			var endpoint = componentPath + 'index.json';
-			if (component.dataset.hasHistory !== 'true') {
-				if (histogramDiv) {
-					histogramDiv.textContent = '';
-					renderOkHistogram(histogramDiv, componentPath);
-					finishHistogram(histogramDiv, componentName);
-				}
-				renderUptimePercentage(component, []);
-				return;
-			}
-			fetch(endpoint)
-				.then(res => {
-					// Handle different HTTP status codes appropriately
-					if (res.status === 404) {
-						// 404 means no incidents for this system - treat as continuous uptime
-						return { pages: [] };
-					} else if (!res.ok) {
-						// Other HTTP errors (500, 503, etc.) should be treated as actual errors
-						throw new Error('HTTP ' + res.status + ': ' + res.statusText);
-					}
-					return res.json();
-				})
-				.then(data => {
-					if (histogramDiv) {
-						histogramDiv.textContent = ''; // Clear "Loading..."
-					}
-
-					// We'll keep track of each day with a "worstSeverity" = "ok" / "disrupted" / "down"
-					var now = new Date();
-					var dayStats = [];
-					for (var i = 0; i < DAYS; i++) {
-						var d = new Date(now);
-						d.setDate(d.getDate() - i);
-						var y = d.getFullYear();
-						var m = String(d.getMonth() + 1).padStart(2, '0');
-						var dd = String(d.getDate()).padStart(2, '0');
-						var dateStr = y + '-' + m + '-' + dd;
-							dayStats.push({
-								dateStr: dateStr,
-								worstSeverity: 'ok',
-								incidentTitles: [],
-								incidentLinks: []
-							});
-						}
-
-					var incidents = (data.pages || []).filter(function (entry) { return entry.is === 'issue' && !entry.informational; });
-					incidents.forEach(incident => {
-						var severity = (incident.severity || '').toLowerCase();
-						// If it's not "down" or "disrupted," no need to color the day as special
-						if (severity !== 'down' && severity !== 'disrupted') return;
-
-						var startTime = new Date(incident.createdAt);
-						var endTime = incident.resolved ? new Date(incident.resolvedAt) : new Date();
-
-						// Overlap each day. If any overlap => mark worstSeverity
-						dayStats.forEach(ds => {
-							var dayStart = new Date(ds.dateStr + 'T00:00:00Z');
-							var dayEnd = new Date(ds.dateStr + 'T23:59:59Z');
-
-							var overlapStart = (startTime > dayStart) ? startTime : dayStart;
-							var overlapEnd = (endTime < dayEnd) ? endTime : dayEnd;
-							if (overlapEnd > overlapStart) {
-								// If it's "down," that's the worst.
-								// If it's "disrupted" and worst is not "down," set to "disrupted."
-								if (severity === 'down') {
-									ds.worstSeverity = 'down';
-								} else if (severity === 'disrupted' && ds.worstSeverity !== 'down') {
-									ds.worstSeverity = 'disrupted';
-								}
-								if (incident.title && ds.incidentTitles.indexOf(incident.title) === -1) {
-									ds.incidentTitles.push(incident.title);
-									if (incident.permalink) ds.incidentLinks.push(incident.permalink);
-								}
-							}
-						});
-					});
-
-					renderUptimePercentage(component, incidents);
-
-					// Now build 60 bars, from oldest on the left to newest on the right
-					if (!histogramDiv) return;
-					for (let i = dayStats.length - 1; i >= 0; i--) {
-						let ds = dayStats[i];
-						let bar = document.createElement('a');
-						// A day with one incident opens that incident.
-						bar.href = ds.incidentLinks.length === 1 ? ds.incidentLinks[0] : componentPath;
-						bar.className = 'histogram-bar';
-      bar.tabIndex = -1;
-
-						// Determine localized label from severity
-						let labelText;
-						if (ds.worstSeverity === 'down') {
-							labelText = '{{ T "thisIsDown" }}';        // e.g. "Down"
-						} else if (ds.worstSeverity === 'disrupted') {
-							labelText = '{{ T "thisIsDisrupted" }}';   // e.g. "Disrupted"
-						} else {
-							labelText = '{{ T "thisIsOk" }}';          // e.g. "Operational"
-						}
-
-						setHistogramTooltip(bar, ds.dateStr, ds.worstSeverity, labelText, ds.incidentTitles);
-
-						// Assign color by worstSeverity
-						if (ds.worstSeverity === 'down') {
-							bar.style.backgroundColor = themeDownColor;
-						} else if (ds.worstSeverity === 'disrupted') {
-							bar.style.backgroundColor = themeDisruptedColor;
-						} else {
-							bar.style.backgroundColor = themeOkColor;
-						}
-
-						histogramDiv.appendChild(bar);
-					}
-					finishHistogram(histogramDiv, componentName);
-				})
-				.catch(err => {
-					// Handle different types of errors appropriately
-					if (err.message && err.message.startsWith('HTTP 404')) {
-						// This shouldn't happen since we handle 404s above, but just in case
-						console.warn('Histogram: 404 for', systemName, '- treating as continuous uptime');
-						if (histogramDiv) {
-							histogramDiv.textContent = ''; // Clear "Loading..."
-							renderOkHistogram(histogramDiv, componentPath);
-							finishHistogram(histogramDiv, componentName);
-						}
-						renderUptimePercentage(component, []);
-					} else {
-						// Network errors, server errors (500, 503), or other actual problems
-						console.error('Histogram load error for', systemName + ':', err);
-						if (histogramDiv) {
-							histogramDiv.textContent = 'Error loading data for ' + systemName;
-							histogramDiv.style.color = '#999';
-							histogramDiv.style.fontSize = '12px';
-						}
-					}
-				});
-		});
-	})();
-</script>
+{{ partial "index/history-script.html" . }}
 {{ end }}

@@ -254,3 +254,87 @@
 
 - id: headline_rest
   translation: "Allt annat fungerar."
+
+- id: checksSeeProblem
+  translation: "Våra kontroller ser ett problem sedan {{ .Time }}. Ingen har bekräftat det ännu."
+
+- id: seenByChecks
+  translation: "Sett av kontroller"
+
+- id: confirmedAt
+  translation: "Bekräftat"
+
+- id: postedAt
+  translation: "Publicerat"
+
+- id: headline_unconfirmed
+  translation: "Våra kontroller ser ett problem: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Falskt larm"
+
+- id: itWorks
+  translation: "Fungerar"
+
+- id: doesNotWork
+  translation: "Fungerar inte"
+
+- id: workaround
+  translation: "Vad du kan göra nu"
+
+- id: nextUpdateBy
+  translation: "Nästa uppdatering senast"
+
+- id: updateIsLate
+  translation: "försenad"
+
+- id: problemStarted
+  translation: "Problemet började"
+
+- id: plannedWork
+  translation: "Planerat arbete"
+
+- id: workGoesOn
+  translation: "Arbetet pågår nu"
+
+- id: spanDays
+  translation: "{{ .Count }} dagar"
+
+- id: historySpan
+  translation: "Tidsperiod"
+
+- id: timeLost
+  translation: "Förlorad tid"
+
+- id: inWorkingHours
+  translation: "Under arbetstid"
+
+- id: notMeasured
+  translation: "Inte mätt"
+
+- id: noIncidentsRecorded
+  translation: "Inga incidenter"
+
+- id: ruleDisrupted
+  translation: "En störning räknas som {{ .Share }} % av sin tid."
+
+- id: foundByChecks
+  translation: "Hittade av kontroller"
+
+- id: postedByPeople
+  translation: "Publicerade av personer"
+
+- id: requestsWorked
+  translation: "Lyckade förfrågningar"
+
+- id: rawData
+  translation: "Rådata"
+
+- id: histogramUptimeHint
+  translation: "Andel av tiden utan avbrott, enligt inläggen på den här sidan."
+
+- id: histogramGroupLabel
+  translation: "status över tid. Använd piltangenterna för att byta dag."
+
+- id: placesSee
+  translation: "Platser som ser det: {{ .Places }}."

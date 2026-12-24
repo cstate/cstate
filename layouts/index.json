@@ -52,8 +52,8 @@
         "name": {{ .name | default "" | jsonify }},{{ if .description }}
         "description": {{ .description | default "" | jsonify }},{{ end }}
         "category": {{ .category | default "" | jsonify }},
-	        {{ $activeComponentIssues := where $active "Params.affected" "intersect" (slice .name) }}{{ $thisIsNotice := where $activeComponentIssues "Params.severity" "=" "notice" }}{{ $thisIsDisrupted := where $activeComponentIssues "Params.severity" "=" "disrupted" }}{{ $thisIsDown := where $activeComponentIssues "Params.severity" "=" "down" }}{{ $activeComponentRecords := where $activeRecords "Params.affected" "intersect" (slice .name) }}{{ $componentExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" (slice .name)) }}
-	        "status": {{ if $thisIsDown }}"down"{{ else }}{{ if $thisIsDisrupted }}"disrupted"{{ else }}{{ if $thisIsNotice }}"notice"{{ else }}"ok"{{ end }}{{ end }}{{ end }},
+	        {{ $activeComponentIssues := where $active "Params.affected" "intersect" (slice .name) }}{{ $activeComponentRecords := where $activeRecords "Params.affected" "intersect" (slice .name) }}{{ $componentExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" (slice .name)) }} {{ $componentStatus := partial "components/status.html" (dict "active" $active "name" .name) }}
+	        "status": {{ $componentStatus | jsonify }},
         {{ if not $activeComponentIssues }}
         "unresolvedIssues": []
         {{ else }}
@@ -73,6 +73,7 @@
               "pin": {{ if .Params.pin }}true{{ else }}false{{ end }},
               "resolvedAt": {{ partial "api/timestamp.html" .Params.resolvedWhen | jsonify }},
               "affected": [{{ range $i, $e := .Params.Affected }}{{ if $i }}, {{ end }}{{ . | default "" | jsonify }}{{ end }}],
+              {{ partial "api/incident-fields.html" . }}
               "filename": {{ .File.LogicalName | default "" | jsonify }}
             }
           {{ end }}

@@ -258,3 +258,87 @@
 
 - id: headline_rest
   translation: "Yang lain berfungsi."
+
+- id: checksSeeProblem
+  translation: "Pemeriksaan kami melihat masalah sejak {{ .Time }}. Belum ada yang mengonfirmasinya."
+
+- id: seenByChecks
+  translation: "Terlihat oleh pemeriksaan"
+
+- id: confirmedAt
+  translation: "Dikonfirmasi"
+
+- id: postedAt
+  translation: "Diterbitkan"
+
+- id: headline_unconfirmed
+  translation: "Pemeriksaan kami melihat masalah: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Alarm palsu"
+
+- id: itWorks
+  translation: "Berfungsi"
+
+- id: doesNotWork
+  translation: "Tidak berfungsi"
+
+- id: workaround
+  translation: "Yang dapat Anda lakukan sekarang"
+
+- id: nextUpdateBy
+  translation: "Kabar berikutnya sebelum"
+
+- id: updateIsLate
+  translation: "terlambat"
+
+- id: problemStarted
+  translation: "Masalah dimulai"
+
+- id: plannedWork
+  translation: "Pekerjaan terencana"
+
+- id: workGoesOn
+  translation: "Pekerjaan sedang berlangsung"
+
+- id: spanDays
+  translation: "{{ .Count }} hari"
+
+- id: historySpan
+  translation: "Rentang waktu"
+
+- id: timeLost
+  translation: "Waktu yang hilang"
+
+- id: inWorkingHours
+  translation: "Pada jam kerja"
+
+- id: notMeasured
+  translation: "Tidak diukur"
+
+- id: noIncidentsRecorded
+  translation: "Tidak ada insiden"
+
+- id: ruleDisrupted
+  translation: "Gangguan dihitung {{ .Share }}% dari durasinya."
+
+- id: foundByChecks
+  translation: "Ditemukan pemeriksaan"
+
+- id: postedByPeople
+  translation: "Diterbitkan orang"
+
+- id: requestsWorked
+  translation: "Permintaan yang berhasil"
+
+- id: rawData
+  translation: "Data mentah"
+
+- id: histogramUptimeHint
+  translation: "Bagian waktu ini tanpa gangguan, menurut kiriman di halaman ini."
+
+- id: histogramGroupLabel
+  translation: "status dari waktu ke waktu. Gunakan tombol panah untuk berpindah hari."
+
+- id: placesSee
+  translation: "Tempat yang melihatnya: {{ .Places }}."

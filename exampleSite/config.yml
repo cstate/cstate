@@ -195,6 +195,27 @@ params:
   # BOOLEAN; `true`, `false`
   hideComponentUptimePercent: false
 
+  # How much of a disruption counts as time lost, in percent.
+  # 100 counts a disruption like an outage.
+  #
+  # Default: `50`
+  # NUMBER; 1 to 100
+  disruptedCountsFor: 50
+
+  # The day since you know how your systems did. Older days are grey.
+  # A system can have its own day with `since`.
+  #
+  # Default: the day of the oldest incident
+  # DATE; for example `2026-01-31`
+  # historySince: 2026-01-31
+
+  # Show planned work this many days before it starts.
+  # Set to `-1` to hide it.
+  #
+  # Default: `7`
+  # NUMBER
+  plannedWorkDays: 7
+
   # Monitor bot
   #
   # If you have a monitor bot, you get access to

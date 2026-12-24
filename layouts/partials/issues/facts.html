@@ -1,0 +1,24 @@
+{{- /* The facts of a post in fixed places: who saw it, what works, what to do now, and when the next word comes. */ -}}
+{{- $page := . -}}{{- $p := .Params -}}{{- $site := .Site -}}
+{{- $open := not (or $p.resolved $p.informational) -}}
+{{- $when := slice -}}
+{{- with $p.impactStart -}}{{- $when = $when | append (dict "name" (T "problemStarted") "at" .) -}}{{- end -}}
+{{- with $p.seenAt -}}{{- $when = $when | append (dict "name" (T "seenByChecks") "at" .) -}}{{- end -}}
+{{- with $p.confirmedAt -}}{{- $when = $when | append (dict "name" (T "confirmedAt") "at" .) -}}{{- end -}}
+{{- if and $when (not $p.unconfirmed) -}}{{- if $p.impactStart -}}{{- $when = $when | append (dict "name" (T "postedAt") "at" .Date) -}}{{- end -}}{{- end -}}
+{{- if or $when $p.falseAlarm $p.unconfirmed $p.works $p.broken $p.workaround $p.impacts (and $open $p.nextUpdate) }}
+<div class="incident-facts">
+  {{ if $p.falseAlarm }}<p class="incident-facts__state"><strong>{{ T "falseAlarm" }}</strong></p>{{ end }}
+  {{ if and $p.unconfirmed $open }}<p class="incident-facts__state"><strong>{{ T "checksSeeProblem" (dict "Time" (partial "time/text.html" (dict "site" $site "date" ($p.seenAt | default .Date)))) }}</strong>{{ with $p.places }} {{ T "placesSee" (dict "Places" .) }}{{ end }}</p>{{ end }}
+  <dl>
+    {{ with $p.broken }}<div><dt>{{ T "doesNotWork" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $p.works }}<div><dt>{{ T "itWorks" }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with $p.workaround }}<div class="incident-facts__wide"><dt>{{ T "workaround" }}</dt><dd>{{ . | $page.RenderString }}</dd></div>{{ end }}
+    {{ if and $open $p.nextUpdate }}<div><dt>{{ T "nextUpdateBy" }}</dt><dd><time class="incident-next" datetime="{{ partial "time/iso.html" (time.AsTime $p.nextUpdate) }}">{{ partial "time/text.html" (dict "site" $site "date" $p.nextUpdate) }}</time> <strong class="incident-late"{{ if (time.AsTime $p.nextUpdate).After now }} hidden{{ end }}>{{ T "updateIsLate" }}</strong></dd></div>{{ end }}
+    {{ range $name, $severity := $p.impacts }}<div><dt>{{ range $page.Params.affected }}{{ if eq (lower .) (lower $name) }}{{ . }}{{ end }}{{ end }}</dt><dd>{{ if eq $severity "down" }}{{ T "thisIsDown" }}{{ else if eq $severity "disrupted" }}{{ T "thisIsDisrupted" }}{{ else if eq $severity "ok" }}{{ T "thisIsOk" }}{{ else }}{{ T "thisIsNotice" }}{{ end }}</dd></div>{{ end }}
+    {{ range $when }}<div><dt>{{ .name }}</dt><dd><time datetime="{{ partial "time/iso.html" (time.AsTime .at) }}">{{ partial "time/text.html" (dict "site" $site "date" .at) }}</time></dd></div>{{ end }}
+  </dl>
+</div>
+<style>.incident-facts{margin:20px 0}.incident-facts__state{margin:0 0 12px}.incident-facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:0}.incident-facts__wide{grid-column:1/-1}.incident-facts dt{font-size:13px;opacity:.72}.incident-facts dd{margin:2px 0 0}.incident-facts dd p{margin:0}</style>
+<script>(function(){document.querySelectorAll('.incident-next').forEach(function(time){var late=time.parentNode.querySelector('.incident-late'),look=function(){if(new Date(time.dateTime)<new Date())late.hidden=false};look();setInterval(look,30000)})})();</script>
+{{- end -}}

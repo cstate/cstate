@@ -1,0 +1,9 @@
+{{- /* The optional fields of a post. An old post has none of them, so its JSON stays as it was. */ -}}
+{{- $p := .Params -}}{{- $made := "" -}}
+{{- range slice "works" "broken" "workaround" "places" -}}{{- $name := . -}}{{- with index $p $name -}}{{- $made = printf "%s%s: %s, " $made (jsonify $name) (jsonify .) -}}{{- end -}}{{- end -}}
+{{- /* Hugo writes the names in small letters. The list of affected components has them as they are. */ -}}
+{{- $impacts := dict -}}{{- range $p.affected -}}{{- $name := . -}}{{- range $key, $value := $p.impacts -}}{{- if eq (lower $key) (lower $name) -}}{{- $impacts = merge $impacts (dict $name $value) -}}{{- end -}}{{- end -}}{{- end -}}
+{{- if $impacts -}}{{- $made = printf "%s\"impacts\": %s, " $made (jsonify $impacts) -}}{{- end -}}
+{{- range slice "nextUpdate" "impactStart" "seenAt" "confirmedAt" -}}{{- $name := . -}}{{- with index $p (lower $name) -}}{{- $made = printf "%s%s: %s, " $made (jsonify $name) (jsonify (partial "api/timestamp.html" .)) -}}{{- end -}}{{- end -}}
+{{- range slice "unconfirmed" "falseAlarm" -}}{{- $name := . -}}{{- if index $p (lower $name) -}}{{- $made = printf "%s%s: true, " $made (jsonify $name) -}}{{- end -}}{{- end -}}
+{{- return $made -}}

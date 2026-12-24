@@ -257,3 +257,87 @@
 
 - id: headline_rest
   translation: "Gumagana ang lahat ng iba."
+
+- id: checksSeeProblem
+  translation: "May nakikitang problema ang aming mga pagsusuri mula {{ .Time }}. Wala pang nagkumpirma nito."
+
+- id: seenByChecks
+  translation: "Nakita ng mga pagsusuri"
+
+- id: confirmedAt
+  translation: "Nakumpirma"
+
+- id: postedAt
+  translation: "Nai-post"
+
+- id: headline_unconfirmed
+  translation: "May nakikitang problema ang aming mga pagsusuri: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Maling alarma"
+
+- id: itWorks
+  translation: "Gumagana"
+
+- id: doesNotWork
+  translation: "Hindi gumagana"
+
+- id: workaround
+  translation: "Ang magagawa mo ngayon"
+
+- id: nextUpdateBy
+  translation: "Susunod na balita bago ang"
+
+- id: updateIsLate
+  translation: "huli na"
+
+- id: problemStarted
+  translation: "Simula ng problema"
+
+- id: plannedWork
+  translation: "Nakaplanong gawain"
+
+- id: workGoesOn
+  translation: "Isinasagawa ngayon ang gawain"
+
+- id: spanDays
+  translation: "{{ .Count }} araw"
+
+- id: historySpan
+  translation: "Haba ng panahon"
+
+- id: timeLost
+  translation: "Nawalang oras"
+
+- id: inWorkingHours
+  translation: "Sa oras ng trabaho"
+
+- id: notMeasured
+  translation: "Hindi nasukat"
+
+- id: noIncidentsRecorded
+  translation: "Walang insidente"
+
+- id: ruleDisrupted
+  translation: "Ang bahagyang aberya ay binibilang na {{ .Share }}% ng tagal nito."
+
+- id: foundByChecks
+  translation: "Nakita ng mga pagsusuri"
+
+- id: postedByPeople
+  translation: "Nai-post ng mga tao"
+
+- id: requestsWorked
+  translation: "Mga matagumpay na kahilingan"
+
+- id: rawData
+  translation: "Hilaw na datos"
+
+- id: histogramUptimeHint
+  translation: "Bahagi ng panahong ito na walang aberya, ayon sa mga post sa pahinang ito."
+
+- id: histogramGroupLabel
+  translation: "katayuan sa paglipas ng panahon. Gamitin ang mga arrow key para lumipat ng araw."
+
+- id: placesSee
+  translation: "Mga lugar na nakakakita nito: {{ .Places }}."

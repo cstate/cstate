@@ -9,7 +9,7 @@ const { chromium, webkit } = createRequire(import.meta.url)(process.env.CSTATE_P
 const root = process.cwd(), temp = fs.mkdtempSync(path.join(os.tmpdir(), 'cstate-timestamps-'));
 const site = path.join(temp, 'site'), output = path.join(temp, 'public');
 const format = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/;
-const source = fs.readFileSync('layouts/partials/index/components.html', 'utf8').match(/\/\/ availability-calculation:start\n([\s\S]*?)\n\s*\/\/ availability-calculation:end/)[1];
+const source = fs.readFileSync('layouts/partials/index/history-script.html', 'utf8').match(/\/\/ availability-calculation:start\n([\s\S]*?)\n\s*\/\/ availability-calculation:end/)[1];
 const files = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
 function checkDates(value) {
   if (Array.isArray(value)) value.forEach(checkDates);

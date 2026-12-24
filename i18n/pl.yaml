@@ -258,3 +258,87 @@
 
 - id: headline_rest
   translation: "Wszystko inne działa."
+
+- id: checksSeeProblem
+  translation: "Nasze testy widzą problem od {{ .Time }}. Nikt go jeszcze nie potwierdził."
+
+- id: seenByChecks
+  translation: "Wykryte przez testy"
+
+- id: confirmedAt
+  translation: "Potwierdzono"
+
+- id: postedAt
+  translation: "Opublikowano"
+
+- id: headline_unconfirmed
+  translation: "Nasze testy widzą problem: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Fałszywy alarm"
+
+- id: itWorks
+  translation: "Działa"
+
+- id: doesNotWork
+  translation: "Nie działa"
+
+- id: workaround
+  translation: "Co możesz teraz zrobić"
+
+- id: nextUpdateBy
+  translation: "Następna informacja do"
+
+- id: updateIsLate
+  translation: "spóźniona"
+
+- id: problemStarted
+  translation: "Początek problemu"
+
+- id: plannedWork
+  translation: "Planowane prace"
+
+- id: workGoesOn
+  translation: "Prace właśnie trwają"
+
+- id: spanDays
+  translation: "Dni: {{ .Count }}"
+
+- id: historySpan
+  translation: "Okres"
+
+- id: timeLost
+  translation: "Stracony czas"
+
+- id: inWorkingHours
+  translation: "W godzinach pracy"
+
+- id: notMeasured
+  translation: "Nie mierzono"
+
+- id: noIncidentsRecorded
+  translation: "Brak incydentów"
+
+- id: ruleDisrupted
+  translation: "Zakłócenie liczy się jako {{ .Share }}% swojego czasu."
+
+- id: foundByChecks
+  translation: "Znalezione przez testy"
+
+- id: postedByPeople
+  translation: "Opublikowane przez ludzi"
+
+- id: requestsWorked
+  translation: "Udane żądania"
+
+- id: rawData
+  translation: "Surowe dane"
+
+- id: histogramUptimeHint
+  translation: "Część tego czasu bez awarii, według wpisów na tej stronie."
+
+- id: histogramGroupLabel
+  translation: "stan w czasie. Użyj strzałek, aby zmieniać dni."
+
+- id: placesSee
+  translation: "Miejsca, które to widzą: {{ .Places }}."

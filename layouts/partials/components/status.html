@@ -1,0 +1,7 @@
+{{- /* The state of one component now: the worst open post about it. Input: active, and name. */ -}}
+{{- $status := "ok" -}}{{- $name := .name -}}
+{{- range where .active "Params.affected" "intersect" (slice $name) -}}
+  {{- $one := partial "issues/severity-for.html" (dict "page" . "name" $name) -}}
+  {{- if or (eq $one "down") (and (eq $one "disrupted") (ne $status "down")) (and (eq $one "notice") (eq $status "ok")) -}}{{- $status = $one -}}{{- end -}}
+{{- end -}}
+{{- return $status -}}

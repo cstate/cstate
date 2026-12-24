@@ -259,3 +259,87 @@
 
 - id: headline_rest
   translation: "Всё остальное работает."
+
+- id: checksSeeProblem
+  translation: "Наши проверки видят проблему с {{ .Time }}. Её пока никто не подтвердил."
+
+- id: seenByChecks
+  translation: "Замечено проверками"
+
+- id: confirmedAt
+  translation: "Подтверждено"
+
+- id: postedAt
+  translation: "Опубликовано"
+
+- id: headline_unconfirmed
+  translation: "Наши проверки видят проблему: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Ложная тревога"
+
+- id: itWorks
+  translation: "Работает"
+
+- id: doesNotWork
+  translation: "Не работает"
+
+- id: workaround
+  translation: "Что можно сделать сейчас"
+
+- id: nextUpdateBy
+  translation: "Следующее сообщение до"
+
+- id: updateIsLate
+  translation: "опаздывает"
+
+- id: problemStarted
+  translation: "Начало проблемы"
+
+- id: plannedWork
+  translation: "Плановые работы"
+
+- id: workGoesOn
+  translation: "Работы идут сейчас"
+
+- id: spanDays
+  translation: "Дней: {{ .Count }}"
+
+- id: historySpan
+  translation: "Период"
+
+- id: timeLost
+  translation: "Потерянное время"
+
+- id: inWorkingHours
+  translation: "В рабочие часы"
+
+- id: notMeasured
+  translation: "Не измерялось"
+
+- id: noIncidentsRecorded
+  translation: "Инцидентов нет"
+
+- id: ruleDisrupted
+  translation: "Сбой учитывается как {{ .Share }}% своей длительности."
+
+- id: foundByChecks
+  translation: "Найдено проверками"
+
+- id: postedByPeople
+  translation: "Опубликовано людьми"
+
+- id: requestsWorked
+  translation: "Успешные запросы"
+
+- id: rawData
+  translation: "Исходные данные"
+
+- id: histogramUptimeHint
+  translation: "Доля этого времени без простоев по записям на этой странице."
+
+- id: histogramGroupLabel
+  translation: "состояние по времени. Переходите между днями стрелками."
+
+- id: placesSee
+  translation: "Точки, которые это видят: {{ .Places }}."

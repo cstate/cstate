@@ -9,6 +9,15 @@
 - Uptime is rounded down. A component with downtime never shows 100 %.
 - Times carry their zone and follow the zone of the visitor. Dates with an offset, such as `+03:00`, no longer give a wrong age.
 - Removed the dead Discussions link from the example site.
+- An incident can say what works, what does not work, what people can do now, when the next news comes and when the problem began. All of these fields are optional: `works`, `broken`, `workaround`, `nextUpdate`, `impactStart`.
+- `impacts` gives each component its own severity, so one post can say that Gateway is down and Website has a small problem.
+- A post from a check says "Our checks see a problem since 14:02. Nobody has confirmed it yet." until a person confirms it. The headline is yellow until then. `falseAlarm` posts do not count.
+- Planned work shows in a calm box 7 days before (`plannedWorkDays`) and while it goes on.
+- The history charts show 30, 60, 90 or 365 days. The red part of a bar is the real part of the day. The time lost stands next to the percentage. Days before the page existed are grey.
+- A disruption counts for half of its time. Set `disruptedCountsFor` to another percentage, or to 100 for the old way.
+- A service can show its own share of successful requests from `data/requests.json`.
+- New files on each page: `/api/v2/summary.json`, `/api/v2/status.json` and `/api/v2/components.json` in the shape that Statuspage readers know, `llms.txt`, and each incident as Markdown (`index.md` beside the page). `disableMachineFiles: true` turns them off.
+- The feeds have one item for each update, so a chat shows "[Resolved]".
 
 ## v7 — Mac device icons and resource warnings, unreleased (2026-11-01)
 

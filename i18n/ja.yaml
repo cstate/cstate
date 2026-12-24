@@ -258,3 +258,87 @@
 
 - id: headline_rest
   translation: "その他は正常です。"
+
+- id: checksSeeProblem
+  translation: "{{ .Time }} から監視が問題を検知しています。まだ誰も確認していません。"
+
+- id: seenByChecks
+  translation: "監視が検知"
+
+- id: confirmedAt
+  translation: "確認"
+
+- id: postedAt
+  translation: "投稿"
+
+- id: headline_unconfirmed
+  translation: "監視が問題を検知しています: {{ .Names }}。"
+
+- id: falseAlarm
+  translation: "誤報"
+
+- id: itWorks
+  translation: "動作しています"
+
+- id: doesNotWork
+  translation: "動作していません"
+
+- id: workaround
+  translation: "今できること"
+
+- id: nextUpdateBy
+  translation: "次の更新予定"
+
+- id: updateIsLate
+  translation: "遅れています"
+
+- id: problemStarted
+  translation: "問題の開始"
+
+- id: plannedWork
+  translation: "計画作業"
+
+- id: workGoesOn
+  translation: "現在作業中です"
+
+- id: spanDays
+  translation: "{{ .Count }}日間"
+
+- id: historySpan
+  translation: "期間"
+
+- id: timeLost
+  translation: "失われた時間"
+
+- id: inWorkingHours
+  translation: "勤務時間内"
+
+- id: notMeasured
+  translation: "未計測"
+
+- id: noIncidentsRecorded
+  translation: "インシデントなし"
+
+- id: ruleDisrupted
+  translation: "一部障害は時間の{{ .Share }}%として数えます。"
+
+- id: foundByChecks
+  translation: "監視が発見"
+
+- id: postedByPeople
+  translation: "人が投稿"
+
+- id: requestsWorked
+  translation: "成功したリクエスト"
+
+- id: rawData
+  translation: "元データ"
+
+- id: histogramUptimeHint
+  translation: "このページの投稿による、停止のなかった時間の割合。"
+
+- id: histogramGroupLabel
+  translation: "期間ごとの状態。矢印キーで日を移動します。"
+
+- id: placesSee
+  translation: "検知した地点: {{ .Places }}。"

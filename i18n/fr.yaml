@@ -257,3 +257,87 @@
 
 - id: headline_rest
   translation: "Tout le reste fonctionne."
+
+- id: checksSeeProblem
+  translation: "Nos contrôles voient un problème depuis {{ .Time }}. Personne ne l'a encore confirmé."
+
+- id: seenByChecks
+  translation: "Vu par les contrôles"
+
+- id: confirmedAt
+  translation: "Confirmé"
+
+- id: postedAt
+  translation: "Publié"
+
+- id: headline_unconfirmed
+  translation: "Nos contrôles voient un problème : {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Fausse alerte"
+
+- id: itWorks
+  translation: "Fonctionne"
+
+- id: doesNotWork
+  translation: "Ne fonctionne pas"
+
+- id: workaround
+  translation: "Ce que vous pouvez faire maintenant"
+
+- id: nextUpdateBy
+  translation: "Prochaine nouvelle avant"
+
+- id: updateIsLate
+  translation: "en retard"
+
+- id: problemStarted
+  translation: "Début du problème"
+
+- id: plannedWork
+  translation: "Travaux prévus"
+
+- id: workGoesOn
+  translation: "Les travaux sont en cours"
+
+- id: spanDays
+  translation: "{{ .Count }} jours"
+
+- id: historySpan
+  translation: "Période"
+
+- id: timeLost
+  translation: "Temps perdu"
+
+- id: inWorkingHours
+  translation: "Pendant les heures de travail"
+
+- id: notMeasured
+  translation: "Non mesuré"
+
+- id: noIncidentsRecorded
+  translation: "Aucun incident"
+
+- id: ruleDisrupted
+  translation: "Une perturbation compte pour {{ .Share }} % de sa durée."
+
+- id: foundByChecks
+  translation: "Trouvés par les contrôles"
+
+- id: postedByPeople
+  translation: "Publiés par des personnes"
+
+- id: requestsWorked
+  translation: "Requêtes réussies"
+
+- id: rawData
+  translation: "Données brutes"
+
+- id: histogramUptimeHint
+  translation: "Part de cette période sans panne, d'après les messages de cette page."
+
+- id: histogramGroupLabel
+  translation: "état dans le temps. Utilisez les flèches pour passer d'un jour à l'autre."
+
+- id: placesSee
+  translation: "Lieux qui le voient : {{ .Places }}."

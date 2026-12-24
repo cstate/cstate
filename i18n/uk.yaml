@@ -253,3 +253,87 @@
 
 - id: headline_rest
   translation: "Усе інше працює."
+
+- id: checksSeeProblem
+  translation: "Наші перевірки бачать проблему з {{ .Time }}. Її ще ніхто не підтвердив."
+
+- id: seenByChecks
+  translation: "Помічено перевірками"
+
+- id: confirmedAt
+  translation: "Підтверджено"
+
+- id: postedAt
+  translation: "Опубліковано"
+
+- id: headline_unconfirmed
+  translation: "Наші перевірки бачать проблему: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Хибна тривога"
+
+- id: itWorks
+  translation: "Працює"
+
+- id: doesNotWork
+  translation: "Не працює"
+
+- id: workaround
+  translation: "Що можна зробити зараз"
+
+- id: nextUpdateBy
+  translation: "Наступне повідомлення до"
+
+- id: updateIsLate
+  translation: "запізнюється"
+
+- id: problemStarted
+  translation: "Початок проблеми"
+
+- id: plannedWork
+  translation: "Планові роботи"
+
+- id: workGoesOn
+  translation: "Роботи тривають зараз"
+
+- id: spanDays
+  translation: "Днів: {{ .Count }}"
+
+- id: historySpan
+  translation: "Період"
+
+- id: timeLost
+  translation: "Втрачений час"
+
+- id: inWorkingHours
+  translation: "У робочі години"
+
+- id: notMeasured
+  translation: "Не вимірювалося"
+
+- id: noIncidentsRecorded
+  translation: "Інцидентів немає"
+
+- id: ruleDisrupted
+  translation: "Збій враховується як {{ .Share }}% своєї тривалості."
+
+- id: foundByChecks
+  translation: "Знайдено перевірками"
+
+- id: postedByPeople
+  translation: "Опубліковано людьми"
+
+- id: requestsWorked
+  translation: "Успішні запити"
+
+- id: rawData
+  translation: "Початкові дані"
+
+- id: histogramUptimeHint
+  translation: "Частка цього часу без простоїв за записами на цій сторінці."
+
+- id: histogramGroupLabel
+  translation: "стан за часом. Переходьте між днями стрілками."
+
+- id: placesSee
+  translation: "Точки, які це бачать: {{ .Places }}."

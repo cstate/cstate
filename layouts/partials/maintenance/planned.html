@@ -1,0 +1,17 @@
+{{- /* Planned work, some days before it starts and while it goes on. It is calm: work that somebody planned is not a fault. */ -}}
+{{- $days := .Site.Params.plannedWorkDays | default 7 -}}
+{{- $site := .Site -}}{{- $soon := now.Add (time.ParseDuration (printf "%dh" (mul $days 24))) -}}
+{{- $events := slice -}}
+{{- range (partial "maintenance/data.html" .).events -}}{{- if and (ne .state "completed") ((time.AsTime .start).Before $soon) -}}{{- $events = $events | append . -}}{{- end -}}{{- end -}}
+{{ if and $events (gt $days 0) }}
+<section class="planned-work" aria-labelledby="planned-work-title">
+  <h2 id="planned-work-title">{{ T "plannedWork" }}</h2>
+  {{ range $events }}
+  <p data-planned data-start="{{ .start }}" data-end="{{ .end }}"><a href="{{ .permalink }}"><strong>{{ .title }}</strong></a><br>
+    <time datetime="{{ .start }}">{{ partial "time/text.html" (dict "site" $site "date" .start) }}</time> – <time datetime="{{ .end }}">{{ partial "time/text.html" (dict "site" $site "date" .end) }}</time>{{ with .affected }}<br><small>{{ delimit . ", " }}</small>{{ end }}
+    <span class="planned-work__now"{{ if ne .state "in_progress" }} hidden{{ end }}><br>{{ T "workGoesOn" }}</span></p>
+  {{ end }}
+</section>
+<style>.planned-work{margin:16px 0;padding:18px 24px;border-radius:12px;background:#f1f1ec;color:#141515}.planned-work h2{margin:0 0 8px;font-size:15px;font-weight:600}.planned-work p{margin:0;padding:8px 0}.planned-work a{color:inherit}.planned-work small{opacity:.72}{{ if not .Site.Params.disableDarkMode }}@media(prefers-color-scheme:dark){.planned-work{background:#242625;color:#f1f1ec}}{{ end }}</style>
+<script>(function(){function look(){document.querySelectorAll('[data-planned]').forEach(function(item){var now=Date.now(),from=Date.parse(item.dataset.start),to=Date.parse(item.dataset.end);item.hidden=now>to;item.querySelector('.planned-work__now').hidden=!(now>=from&&now<=to)});var box=document.querySelector('.planned-work');box.hidden=!box.querySelector('[data-planned]:not([hidden])')}look();setInterval(look,30000)})();</script>
+{{ end }}

@@ -7,16 +7,19 @@
 {{- end -}}
 {{- $systems := (partial "components/metadata.html" .).systems -}}
 {{- $severity := "ok" -}}{{- $seen := slice -}}{{- $sentences := slice -}}
+{{- /* Nobody has confirmed what the checks see, so the page does not say that it is down. */ -}}
+{{- $sure := slice -}}{{- $unsure := slice -}}
+{{- range $open -}}{{- if .Params.unconfirmed -}}{{- $unsure = $unsure | append . -}}{{- else -}}{{- $sure = $sure | append . -}}{{- end -}}{{- end -}}
+{{- $open = $sure -}}
 {{- range $level := slice "down" "disrupted" "notice" -}}
-  {{- $pages := where $open "Params.severity" $level -}}
-  {{- if and $pages (eq $severity "ok") -}}{{- $severity = $level -}}{{- end -}}
   {{- $names := slice -}}
   {{- range $system := $systems -}}
-    {{- if and (not (in $seen $system.name)) (where $pages "Params.affected" "intersect" (slice $system.name)) -}}
+    {{- if and (not (in $seen $system.name)) (eq (partial "components/status.html" (dict "active" $open "name" $system.name)) $level) -}}
       {{- $seen = $seen | append $system.name -}}
       {{- $names = $names | append (default $system.name $system.displayName) -}}
     {{- end -}}
   {{- end -}}
+  {{- if and (eq $severity "ok") (or $names (where $open "Params.severity" $level)) -}}{{- $severity = $level -}}{{- end -}}
   {{- $count := len $names -}}
   {{- if $count -}}
     {{- $text := index $names 0 -}}
@@ -25,6 +28,10 @@
     {{- $sentences = $sentences | append (T (printf "headline_%s" $level) (dict "Names" $text "Count" $count)) -}}
   {{- end -}}
 {{- end -}}
+{{- $doubt := slice -}}
+{{- range $system := $systems -}}{{- if and (not (in $seen $system.name)) (where $unsure "Params.affected" "intersect" (slice $system.name)) -}}{{- $seen = $seen | append $system.name -}}{{- $doubt = $doubt | append (default $system.name $system.displayName) -}}{{- end -}}{{- end -}}
+{{- if $doubt -}}{{- $sentences = $sentences | append (T "headline_unconfirmed" (dict "Names" (delimit $doubt ", "))) -}}{{- end -}}
+{{- if and $unsure (in (slice "ok" "notice") $severity) -}}{{- $severity = "disrupted" -}}{{- end -}}
 {{- $text := T "isOk" -}}
 {{- if ne $severity "ok" -}}
   {{- $text = cond (eq $severity "down") (T "isDown") (cond (eq $severity "disrupted") (T "isDisrupted") (T "isNotice")) -}}

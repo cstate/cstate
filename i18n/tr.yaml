@@ -256,3 +256,87 @@
 
 - id: headline_rest
   translation: "Diğer her şey çalışıyor."
+
+- id: checksSeeProblem
+  translation: "Kontrollerimiz {{ .Time }} tarihinden beri bir sorun görüyor. Henüz kimse doğrulamadı."
+
+- id: seenByChecks
+  translation: "Kontroller gördü"
+
+- id: confirmedAt
+  translation: "Doğrulandı"
+
+- id: postedAt
+  translation: "Yayınlandı"
+
+- id: headline_unconfirmed
+  translation: "Kontrollerimiz bir sorun görüyor: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Yanlış alarm"
+
+- id: itWorks
+  translation: "Çalışıyor"
+
+- id: doesNotWork
+  translation: "Çalışmıyor"
+
+- id: workaround
+  translation: "Şimdi ne yapabilirsiniz"
+
+- id: nextUpdateBy
+  translation: "Sonraki güncelleme en geç"
+
+- id: updateIsLate
+  translation: "gecikti"
+
+- id: problemStarted
+  translation: "Sorunun başlangıcı"
+
+- id: plannedWork
+  translation: "Planlı çalışma"
+
+- id: workGoesOn
+  translation: "Çalışma şu anda sürüyor"
+
+- id: spanDays
+  translation: "{{ .Count }} gün"
+
+- id: historySpan
+  translation: "Dönem"
+
+- id: timeLost
+  translation: "Kaybedilen süre"
+
+- id: inWorkingHours
+  translation: "Çalışma saatlerinde"
+
+- id: notMeasured
+  translation: "Ölçülmedi"
+
+- id: noIncidentsRecorded
+  translation: "Olay yok"
+
+- id: ruleDisrupted
+  translation: "Bir aksama, süresinin %{{ .Share }} kadarı sayılır."
+
+- id: foundByChecks
+  translation: "Kontrollerin buldukları"
+
+- id: postedByPeople
+  translation: "İnsanların yayınladıkları"
+
+- id: requestsWorked
+  translation: "Başarılı istekler"
+
+- id: rawData
+  translation: "Ham veri"
+
+- id: histogramUptimeHint
+  translation: "Bu sayfadaki gönderilere göre bu sürenin kesintisiz kısmı."
+
+- id: histogramGroupLabel
+  translation: "zaman içindeki durum. Günler arasında ok tuşlarıyla geçin."
+
+- id: placesSee
+  translation: "Bunu gören yerler: {{ .Places }}."

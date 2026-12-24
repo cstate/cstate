@@ -254,3 +254,87 @@
 
 - id: headline_rest
   translation: "Al het andere werkt."
+
+- id: checksSeeProblem
+  translation: "Onze controles zien een probleem sinds {{ .Time }}. Nog niemand heeft het bevestigd."
+
+- id: seenByChecks
+  translation: "Gezien door controles"
+
+- id: confirmedAt
+  translation: "Bevestigd"
+
+- id: postedAt
+  translation: "Geplaatst"
+
+- id: headline_unconfirmed
+  translation: "Onze controles zien een probleem: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Vals alarm"
+
+- id: itWorks
+  translation: "Werkt"
+
+- id: doesNotWork
+  translation: "Werkt niet"
+
+- id: workaround
+  translation: "Wat u nu kunt doen"
+
+- id: nextUpdateBy
+  translation: "Volgende bericht vóór"
+
+- id: updateIsLate
+  translation: "te laat"
+
+- id: problemStarted
+  translation: "Begin van het probleem"
+
+- id: plannedWork
+  translation: "Gepland werk"
+
+- id: workGoesOn
+  translation: "Het werk is nu bezig"
+
+- id: spanDays
+  translation: "{{ .Count }} dagen"
+
+- id: historySpan
+  translation: "Periode"
+
+- id: timeLost
+  translation: "Verloren tijd"
+
+- id: inWorkingHours
+  translation: "Tijdens werkuren"
+
+- id: notMeasured
+  translation: "Niet gemeten"
+
+- id: noIncidentsRecorded
+  translation: "Geen incidenten"
+
+- id: ruleDisrupted
+  translation: "Een storing telt voor {{ .Share }}% van de duur."
+
+- id: foundByChecks
+  translation: "Gevonden door controles"
+
+- id: postedByPeople
+  translation: "Geplaatst door mensen"
+
+- id: requestsWorked
+  translation: "Geslaagde verzoeken"
+
+- id: rawData
+  translation: "Ruwe gegevens"
+
+- id: histogramUptimeHint
+  translation: "Deel van deze tijd zonder uitval, volgens de berichten op deze pagina."
+
+- id: histogramGroupLabel
+  translation: "status door de tijd. Gebruik de pijltoetsen om tussen dagen te wisselen."
+
+- id: placesSee
+  translation: "Plaatsen die het zien: {{ .Places }}."

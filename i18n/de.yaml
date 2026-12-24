@@ -256,3 +256,87 @@
 
 - id: headline_rest
   translation: "Alles andere funktioniert."
+
+- id: checksSeeProblem
+  translation: "Unsere Prüfungen sehen seit {{ .Time }} ein Problem. Noch hat es niemand bestätigt."
+
+- id: seenByChecks
+  translation: "Von Prüfungen gesehen"
+
+- id: confirmedAt
+  translation: "Bestätigt"
+
+- id: postedAt
+  translation: "Veröffentlicht"
+
+- id: headline_unconfirmed
+  translation: "Unsere Prüfungen sehen ein Problem: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Fehlalarm"
+
+- id: itWorks
+  translation: "Funktioniert"
+
+- id: doesNotWork
+  translation: "Funktioniert nicht"
+
+- id: workaround
+  translation: "Was Sie jetzt tun können"
+
+- id: nextUpdateBy
+  translation: "Nächste Nachricht bis"
+
+- id: updateIsLate
+  translation: "verspätet"
+
+- id: problemStarted
+  translation: "Beginn des Problems"
+
+- id: plannedWork
+  translation: "Geplante Arbeiten"
+
+- id: workGoesOn
+  translation: "Die Arbeiten laufen gerade"
+
+- id: spanDays
+  translation: "{{ .Count }} Tage"
+
+- id: historySpan
+  translation: "Zeitraum"
+
+- id: timeLost
+  translation: "Verlorene Zeit"
+
+- id: inWorkingHours
+  translation: "In der Arbeitszeit"
+
+- id: notMeasured
+  translation: "Nicht gemessen"
+
+- id: noIncidentsRecorded
+  translation: "Keine Vorfälle"
+
+- id: ruleDisrupted
+  translation: "Eine Störung zählt mit {{ .Share }} % ihrer Dauer."
+
+- id: foundByChecks
+  translation: "Von Prüfungen gefunden"
+
+- id: postedByPeople
+  translation: "Von Personen gemeldet"
+
+- id: requestsWorked
+  translation: "Erfolgreiche Anfragen"
+
+- id: rawData
+  translation: "Rohdaten"
+
+- id: histogramUptimeHint
+  translation: "Anteil dieser Zeit ohne Ausfall, nach den Beiträgen auf dieser Seite."
+
+- id: histogramGroupLabel
+  translation: "Status im Zeitverlauf. Mit den Pfeiltasten wechseln Sie zwischen den Tagen."
+
+- id: placesSee
+  translation: "Orte, die es sehen: {{ .Places }}."

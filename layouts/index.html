@@ -1,4 +1,5 @@
 {{ partial "meta" . }}
+{{ partial "api/machine-files.html" . }}
 
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
 {{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
@@ -26,6 +27,8 @@
 
 
       </div>
+
+      {{ partial "maintenance/planned.html" . }}
 
       <!-- Auto refresh -->
       {{ partial "index/autorefresh" . }}

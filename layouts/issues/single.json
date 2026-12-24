@@ -14,5 +14,6 @@
   "informational": {{ if .Params.informational }}true{{ else }}false{{ end }},
   "resolvedAt": {{ partial "api/timestamp.html" .Params.resolvedWhen | jsonify }},
   "affected": [{{ range $i, $e := .Params.Affected }}{{ if $i }}, {{ end }}{{ . | default "" | jsonify }}{{ end }}],
+  {{ partial "api/incident-fields.html" . }}
   "filename": {{ .File.LogicalName | default "" | jsonify }}
 }

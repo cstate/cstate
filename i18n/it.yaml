@@ -258,3 +258,87 @@
 
 - id: headline_rest
   translation: "Tutto il resto funziona."
+
+- id: checksSeeProblem
+  translation: "I nostri controlli vedono un problema da {{ .Time }}. Nessuno lo ha ancora confermato."
+
+- id: seenByChecks
+  translation: "Visto dai controlli"
+
+- id: confirmedAt
+  translation: "Confermato"
+
+- id: postedAt
+  translation: "Pubblicato"
+
+- id: headline_unconfirmed
+  translation: "I nostri controlli vedono un problema: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Falso allarme"
+
+- id: itWorks
+  translation: "Funziona"
+
+- id: doesNotWork
+  translation: "Non funziona"
+
+- id: workaround
+  translation: "Cosa puoi fare ora"
+
+- id: nextUpdateBy
+  translation: "Prossimo aggiornamento entro"
+
+- id: updateIsLate
+  translation: "in ritardo"
+
+- id: problemStarted
+  translation: "Inizio del problema"
+
+- id: plannedWork
+  translation: "Lavori pianificati"
+
+- id: workGoesOn
+  translation: "I lavori sono in corso"
+
+- id: spanDays
+  translation: "{{ .Count }} giorni"
+
+- id: historySpan
+  translation: "Periodo"
+
+- id: timeLost
+  translation: "Tempo perso"
+
+- id: inWorkingHours
+  translation: "In orario di lavoro"
+
+- id: notMeasured
+  translation: "Non misurato"
+
+- id: noIncidentsRecorded
+  translation: "Nessun incidente"
+
+- id: ruleDisrupted
+  translation: "Un disservizio conta per il {{ .Share }}% della sua durata."
+
+- id: foundByChecks
+  translation: "Trovati dai controlli"
+
+- id: postedByPeople
+  translation: "Pubblicati da persone"
+
+- id: requestsWorked
+  translation: "Richieste riuscite"
+
+- id: rawData
+  translation: "Dati grezzi"
+
+- id: histogramUptimeHint
+  translation: "Parte di questo periodo senza interruzioni, secondo i post di questa pagina."
+
+- id: histogramGroupLabel
+  translation: "stato nel tempo. Usa i tasti freccia per spostarti tra i giorni."
+
+- id: placesSee
+  translation: "Luoghi che lo vedono: {{ .Places }}."

@@ -1,0 +1,10 @@
+{{- /* The updates of a post, newest first. Each text ends with its {{< track "time" >}}. A post without them is one update. */ -}}
+{{- $page := . -}}{{- $made := slice -}}{{- $rest := .RawContent -}}
+{{- range findRESubmatch `(?s)(.*?)\{\{[<%]\s*track\s+"([^"]+)"\s*[>%]\}\}` .RawContent -}}
+  {{- $at := try (time.AsTime (index . 2)) -}}
+  {{- $rest = replace $rest (index . 0) "" 1 -}}
+  {{- if not $at.Err -}}{{- $made = $made | append (dict "at" $at.Value "text" (strings.TrimSpace (index . 1))) -}}{{- end -}}
+{{- end -}}
+{{- if not $made -}}{{- $made = $made | append (dict "at" .Date "text" (strings.TrimSpace $rest)) -}}{{- end -}}
+{{- if and (strings.TrimSpace $rest) (ne $rest .RawContent) -}}{{- $made = $made | append (dict "at" .Date "text" (strings.TrimSpace $rest)) -}}{{- end -}}
+{{- return (sort $made "at" "desc") -}}

@@ -14,6 +14,7 @@
           {{ end }}
         </small></p>
 
+        {{ with partial "issues/doubt.html" . }}<p>{{ . }}</p>{{ end }}
         {{ with partial "issues/stale.html" . }}<p>{{ . }}</p>{{ end }}
         {{ .Content | safeHTML | truncate 500 "…" }}
         <p></p>

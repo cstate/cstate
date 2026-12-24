@@ -1,0 +1,46 @@
+{{- /* Files for programs: the summary in the shape that Statuspage readers know, llms.txt, and each post as Markdown. They need no setting. */ -}}
+{{- $site := .Site -}}{{- $home := . -}}
+{{- if not .Site.Params.disableMachineFiles -}}
+{{- $iso := "2006-01-02T15:04:05.000Z" -}}{{- $id := substr (md5 .Site.BaseURL) 0 12 -}}
+{{- $issues := where .Site.RegularPages "Params.section" "issue" -}}
+{{- $active := where (where $issues "Params.resolved" "=" false) "Params.informational" "!=" true -}}
+{{- $headline := partial "index/headline.html" . -}}{{- $meta := partial "components/metadata.html" . -}}
+{{- $states := dict "ok" "operational" "notice" "under_maintenance" "disrupted" "degraded_performance" "down" "major_outage" -}}
+{{- $impacts := dict "ok" "none" "notice" "maintenance" "disrupted" "minor" "down" "critical" -}}
+{{- $components := slice -}}
+{{- range $i, $c := $meta.categories -}}{{- if not .untitled -}}{{- $components = $components | append (dict "id" (urlize (printf "group-%s" .name)) "name" .name "status" "operational" "position" (add $i 1) "description" (.description | default nil) "group" true "group_id" nil "page_id" $id "showcase" false "only_show_if_degraded" false "created_at" nil "updated_at" nil) -}}{{- end -}}{{- end -}}
+{{- $untitled := slice -}}{{- range $meta.categories -}}{{- if .untitled -}}{{- $untitled = $untitled | append .name -}}{{- end -}}{{- end -}}
+{{- range $i, $s := $meta.systems -}}
+  {{- $state := index $states (partial "components/status.html" (dict "active" $active "name" .name)) -}}
+  {{- $components = $components | append (dict "id" (urlize .name) "name" (default .name .displayName) "status" $state "position" (add $i 1) "description" (.description | default nil) "group" false "group_id" (cond (or (not .category) (in $untitled .category)) nil (urlize (printf "group-%s" .category))) "page_id" $id "showcase" true "only_show_if_degraded" false "created_at" nil "updated_at" nil) -}}
+{{- end -}}
+{{- $incidents := slice -}}
+{{- range $active -}}
+  {{- $page := . -}}{{- $updates := slice -}}{{- $parts := slice -}}
+  {{- range .Params.affected -}}{{- $parts = $parts | append (dict "id" (urlize .) "name" . "status" (index $states (partial "issues/severity-for.html" (dict "page" $page "name" .)))) -}}{{- end -}}
+  {{- $status := cond (.Params.unconfirmed | default false) "investigating" "identified" -}}{{- $key := .File.ContentBaseName -}}
+  {{- range partial "issues/updates.html" . -}}{{- $updates = $updates | append (dict "id" (printf "%s-%d" $key .at.Unix) "incident_id" $key "status" $status "body" .text "created_at" (.at.UTC.Format $iso) "updated_at" (.at.UTC.Format $iso) "display_at" (.at.UTC.Format $iso) "affected_components" $parts) -}}{{- end -}}
+  {{- $start := .Date -}}{{- with .Params.impactStart -}}{{- $start = time.AsTime . -}}{{- end -}}
+  {{- $incidents = $incidents | append (dict "id" $key "name" .Title "status" $status "impact" (index $impacts (.Params.severity | default "notice")) "created_at" (.Date.UTC.Format $iso) "started_at" ($start.UTC.Format $iso) "updated_at" (index $updates 0).updated_at "monitoring_at" nil "resolved_at" nil "shortlink" .Permalink "page_id" $id "incident_updates" $updates "components" $parts) -}}
+{{- end -}}
+{{- $planned := slice -}}
+{{- range (partial "maintenance/data.html" .).events -}}{{- if ne .state "completed" -}}{{- $planned = $planned | append (dict "id" .id "name" .title "status" .state "impact" "maintenance" "scheduled_for" ((time.AsTime .start).UTC.Format $iso) "scheduled_until" ((time.AsTime .end).UTC.Format $iso) "shortlink" .permalink "page_id" $id "incident_updates" slice "components" slice) -}}{{- end -}}{{- end -}}
+{{- $pageData := dict "id" $id "name" .Site.Title "url" .Site.BaseURL "time_zone" "Etc/UTC" "updated_at" (now.UTC.Format $iso) -}}
+{{- $statusData := dict "indicator" (index $impacts $headline.severity) "description" $headline.text -}}
+{{- (resources.FromString "api/v2/summary.json" (jsonify (dict "indent" "  ") (dict "page" $pageData "status" $statusData "components" $components "incidents" $incidents "scheduled_maintenances" $planned))).Publish -}}
+{{- (resources.FromString "api/v2/status.json" (jsonify (dict "indent" "  ") (dict "page" $pageData "status" $statusData))).Publish -}}
+{{- (resources.FromString "api/v2/components.json" (jsonify (dict "indent" "  ") (dict "page" $pageData "components" $components))).Publish -}}
+{{- range $issues -}}
+  {{- $p := .Params -}}{{- $text := printf "# %s\n\n- State: %s\n- Severity: %s\n- Posted: %s\n" .Title (cond (or $p.falseAlarm false) "false alarm" (cond (or $p.informational false) "information" (cond (or $p.resolved false) "resolved" (cond (or $p.unconfirmed false) "seen by checks, not confirmed" "open")))) ($p.severity | default "notice") (.Date.UTC.Format "2006-01-02T15:04:05Z") -}}
+  {{- range $name := slice "impactStart" "seenAt" "confirmedAt" "resolvedWhen" "nextUpdate" "scheduledStart" "scheduledEnd" -}}{{- with index $p (lower $name) -}}{{- $text = printf "%s- %s: %s\n" $text (index (dict "impactStart" "Problem started" "seenAt" "Seen by checks" "confirmedAt" "Confirmed" "resolvedWhen" "Resolved" "nextUpdate" "Next update by" "scheduledStart" "Planned from" "scheduledEnd" "Planned until") $name) ((time.AsTime .).UTC.Format "2006-01-02T15:04:05Z") -}}{{- end -}}{{- end -}}
+  {{- with $p.affected -}}{{- $text = printf "%s- Affected: %s\n" $text (delimit . ", ") -}}{{- end -}}
+  {{- range $name, $title := dict "broken" "Does not work" "works" "Works" "workaround" "What you can do now" -}}{{- with index $p $name -}}{{- $text = printf "%s- %s: %s\n" $text $title . -}}{{- end -}}{{- end -}}
+  {{- $text = printf "%s- Page: %s\n\n%s\n" $text .Permalink (strings.TrimSpace (replaceRE `\{\{[<%]\s*track\s+"([^"]+)"\s*[>%]\}\}` "($1)" .RawContent)) -}}
+  {{- (resources.FromString (printf "%sindex.md" (strings.TrimPrefix "/" (strings.TrimPrefix (strings.TrimSuffix "/" (urls.Parse $site.BaseURL).Path) .RelPermalink))) $text).Publish -}}
+{{- end -}}
+{{- $llms := printf "# %s\n\n> %s\n\nThis is a status page. The state of now is in the first line, and in the JSON files.\n\n## Data\n\n- [Summary](%s): components, open incidents and planned work\n- [Everything](%s): the full public data of this page\n" .Site.Title $headline.text (absURL "api/v2/summary.json") (absURL "index.json") -}}
+{{- with .OutputFormats.Get "rss" -}}{{- $llms = printf "%s- [Feed](%s): one entry for each update\n" $llms .Permalink -}}{{- end -}}
+{{- $llms = printf "%s\n## Components\n\n" $llms -}}{{- range $components -}}{{- if not .group -}}{{- $llms = printf "%s- %s: %s\n" $llms .name (replace .status "_" " ") -}}{{- end -}}{{- end -}}
+{{- $llms = printf "%s\n## Newest posts, as Markdown\n\n" $llms -}}{{- range first 50 $issues -}}{{- $llms = printf "%s- [%s](%sindex.md): %s\n" $llms .Title .Permalink (.Date.Format "2006-01-02") -}}{{- end -}}
+{{- (resources.FromString "llms.txt" $llms).Publish -}}
+{{- end -}}

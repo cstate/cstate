@@ -1,0 +1,4 @@
+{{- /* The share of successful requests that a service counted itself. The page shows both numbers and the raw file. */ -}}
+{{- with index (.page.Site.Data.requests | default dict) .name -}}{{- if gt (.total | default 0) 0 -}}
+<small class="component-requests">{{ T "requestsWorked" }}: {{ lang.FormatNumber 3 (mul 100.0 (div (float .good) (float .total))) }}% = {{ lang.FormatNumber 0 .good }} ÷ {{ lang.FormatNumber 0 .total }}{{ with .period }}, {{ . }}{{ end }}{{ with .file }} · <a href="{{ . | relURL }}">{{ T "rawData" }}</a>{{ end }}</small>
+{{- end -}}{{- end -}}

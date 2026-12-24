@@ -22,6 +22,8 @@
         "informational": {{ if .Params.informational }}true{{ else }}false{{ end }},
         "pin": {{ if .Params.pin }}true{{ else }}false{{ end }},
         "resolvedAt": {{ partial "api/timestamp.html" .Params.resolvedWhen | jsonify }},
+        "componentSeverity": {{ partial "issues/severity-for.html" (dict "page" . "name" $.Title) | jsonify }},
+        {{ partial "api/incident-fields.html" . }}
         "affected": [{{ range $i, $e := .Params.Affected }}{{ if $i }}, {{ end }}{{ . | default "" | jsonify }}{{ end }}],
         "filename": {{ .File.LogicalName | default "" | jsonify }}
       }

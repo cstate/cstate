@@ -464,9 +464,9 @@
 - id: pagination
   translation: "Pages"
 - id: histogramUptimeHint
-  translation: "Share of the last 60 days with no outage or disruption"
+  translation: "Share of this time without an outage, from the posts on this page."
 - id: histogramGroupLabel
-  translation: "status for each of the last 60 days. Use the arrow keys to move between days."
+  translation: "status over time. Use the arrow keys to move between days."
 - id: historyShown
   translation: "entries shown"
 
@@ -497,3 +497,81 @@
 
 - id: headline_rest
   translation: "Everything else works."
+
+- id: checksSeeProblem
+  translation: "Our checks see a problem since {{ .Time }}. Nobody has confirmed it yet."
+
+- id: seenByChecks
+  translation: "Seen by checks"
+
+- id: confirmedAt
+  translation: "Confirmed"
+
+- id: postedAt
+  translation: "Posted"
+
+- id: headline_unconfirmed
+  translation: "Our checks see a problem: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "False alarm"
+
+- id: itWorks
+  translation: "Works"
+
+- id: doesNotWork
+  translation: "Does not work"
+
+- id: workaround
+  translation: "What you can do now"
+
+- id: nextUpdateBy
+  translation: "Next update by"
+
+- id: updateIsLate
+  translation: "late"
+
+- id: problemStarted
+  translation: "Problem started"
+
+- id: plannedWork
+  translation: "Planned work"
+
+- id: workGoesOn
+  translation: "Work is going on now"
+
+- id: spanDays
+  translation: "{{ .Count }} days"
+
+- id: historySpan
+  translation: "Time span"
+
+- id: timeLost
+  translation: "Time lost"
+
+- id: inWorkingHours
+  translation: "In working hours"
+
+- id: notMeasured
+  translation: "Not measured"
+
+- id: noIncidentsRecorded
+  translation: "No incidents"
+
+- id: ruleDisrupted
+  translation: "A disruption counts for {{ .Share }}% of its time."
+
+- id: foundByChecks
+  translation: "Found by checks"
+
+- id: postedByPeople
+  translation: "Posted by people"
+
+- id: requestsWorked
+  translation: "Requests that worked"
+
+- id: rawData
+  translation: "Raw data"
+
+- id: placesSee
+  translation: "Places that see it: {{ .Places }}."

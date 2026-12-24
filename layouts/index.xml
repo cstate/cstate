@@ -19,14 +19,17 @@
       {{ end }}
       {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
       {{ range $incidents }}
+        {{ $page := . }}
+        {{ range partial "issues/feed.html" . }}
         <item>
-          <title>{{ if .Params.resolved }}[{{ T "resolved" }}] {{ end }}{{ .Title }}</title>
-          <link>{{ .Permalink }}</link>
-          <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
-          <guid>{{ .Permalink }}</guid>
-          <category>{{ .Params.resolvedWhen }}</category>
-          <description>{{ .Content | html }}</description>
+          <title>{{ .title }}</title>
+          <link>{{ $page.Permalink }}</link>
+          <pubDate>{{ .at.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+          <guid isPermaLink="{{ .first }}">{{ .id }}</guid>
+          <category>{{ $page.Params.resolvedWhen }}</category>
+          <description>{{ .text | $page.RenderString (dict "display" "block") | html }}</description>
         </item>
+        {{ end }}
       {{ end }}
     </channel>
   </rss>

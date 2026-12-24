@@ -189,3 +189,87 @@
 
 - id: headline_rest
   translation: "Restul funcționează."
+
+- id: checksSeeProblem
+  translation: "Verificările noastre văd o problemă din {{ .Time }}. Nimeni nu a confirmat-o încă."
+
+- id: seenByChecks
+  translation: "Văzută de verificări"
+
+- id: confirmedAt
+  translation: "Confirmat"
+
+- id: postedAt
+  translation: "Publicat"
+
+- id: headline_unconfirmed
+  translation: "Verificările noastre văd o problemă: {{ .Names }}."
+
+- id: falseAlarm
+  translation: "Alarmă falsă"
+
+- id: itWorks
+  translation: "Funcționează"
+
+- id: doesNotWork
+  translation: "Nu funcționează"
+
+- id: workaround
+  translation: "Ce puteți face acum"
+
+- id: nextUpdateBy
+  translation: "Următoarea actualizare până la"
+
+- id: updateIsLate
+  translation: "în întârziere"
+
+- id: problemStarted
+  translation: "Începutul problemei"
+
+- id: plannedWork
+  translation: "Lucrări planificate"
+
+- id: workGoesOn
+  translation: "Lucrările sunt în curs"
+
+- id: spanDays
+  translation: "{{ .Count }} zile"
+
+- id: historySpan
+  translation: "Perioadă"
+
+- id: timeLost
+  translation: "Timp pierdut"
+
+- id: inWorkingHours
+  translation: "În programul de lucru"
+
+- id: notMeasured
+  translation: "Nemăsurat"
+
+- id: noIncidentsRecorded
+  translation: "Niciun incident"
+
+- id: ruleDisrupted
+  translation: "O perturbare contează {{ .Share }}% din durata ei."
+
+- id: foundByChecks
+  translation: "Găsite de verificări"
+
+- id: postedByPeople
+  translation: "Publicate de oameni"
+
+- id: requestsWorked
+  translation: "Cereri reușite"
+
+- id: rawData
+  translation: "Date brute"
+
+- id: histogramUptimeHint
+  translation: "Partea din acest timp fără întreruperi, după postările din această pagină."
+
+- id: histogramGroupLabel
+  translation: "starea în timp. Folosiți săgețile pentru a trece de la o zi la alta."
+
+- id: placesSee
+  translation: "Locuri care o văd: {{ .Places }}."

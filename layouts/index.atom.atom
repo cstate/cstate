@@ -23,16 +23,19 @@
   {{- $entryUpdated := .Lastmod }}
   {{- if $entryUpdated.IsZero }}{{ $entryUpdated = .Date }}{{ end }}
   {{- if $entryUpdated.IsZero }}{{ $entryUpdated = now }}{{ end }}
+  {{- $page := . }}
+  {{ range partial "issues/feed.html" . }}
   <entry>
-    <title>{{ if .Params.resolved }}[{{ T "resolved" }}] {{ end }}{{ .Title }}</title>
-    <id>{{ .Permalink }}</id>
-    <updated>{{ $entryUpdated.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</updated>
-    <published>{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</published>
-    <link href="{{ .Permalink }}" rel="alternate" type="text/html"/>
-    {{ with .Params.resolvedWhen }}<category term="{{ . }}"/>{{ end }}
-    <summary type="html">{{ .Summary | html }}</summary>
-    <content type="html">{{ .Content | html }}</content>
+    <title>{{ .title }}</title>
+    <id>{{ .id }}</id>
+    <updated>{{ (cond .first $entryUpdated .at).Format "2006-01-02T15:04:05-07:00" | safeHTML }}</updated>
+    <published>{{ .at.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</published>
+    <link href="{{ $page.Permalink }}" rel="alternate" type="text/html"/>
+    {{ with $page.Params.resolvedWhen }}<category term="{{ . }}"/>{{ end }}
+    <summary type="html">{{ .text | $page.RenderString (dict "display" "block") | plainify | truncate 300 | html }}</summary>
+    <content type="html">{{ .text | $page.RenderString (dict "display" "block") | html }}</content>
   </entry>
+  {{ end }}
   {{ end }}
 </feed>
 {{ end }}
