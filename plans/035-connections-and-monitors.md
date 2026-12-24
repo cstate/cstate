@@ -246,6 +246,7 @@ Each phase works without the next one.
 **Built**
 
 - `monitorbot/engine`: the Rust program and library. Checks, history, incidents, alerts, backups, connections and merging. Both apps, the CLI and `install.sh` use it.
+- `monitorbot/engine/bot`: MonitorBot in Rust, with the same API and state files as the Node version. It has on-call, response, Security and posts to a status page. The program runs it as `cstate-monitor bot`, and the Mac app uses it. The Node version stays.
 - Both apps: the three-step sheet, **Where monitors run**, pairing with a code or through the account, sharing with a workspace, channels per computer, and the place for prompts.
 - Cloud: `direct_devices`, `locations`, and personal alert keys. See "Direct connections and shared locations" in its README.
 - New, not in the plan: **backups**. A monitor names up to five computers that go on when the first one is silent.
@@ -272,4 +273,4 @@ Each phase works without the next one.
 - A push on a real iPhone, the QR scanner, battery use, and an iPhone on a mobile network.
 - The relay is the public one of iroh. Run our own before many people use this.
 
-**Not built:** hosting at cState, Google Drive, Android, Windows, on-call rotations in the engine, several status pages for one engine, and records of the engine on a public status page.
+**Not built:** hosting at cState, Google Drive, Android, Windows, on-call rotations for the monitors of the engine (MonitorBot has them for its own), several status pages for one engine, and records of the engine on a public status page.
