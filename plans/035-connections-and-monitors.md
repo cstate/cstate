@@ -1,6 +1,6 @@
 # 035 — How everything connects, and monitors first
 
-Status: **plan**, 2026-12-24. Only the prompt badges and the storage filter in section 9 are built.
+Status: **phases 1 to 4 are built**, and most of phase 5, 2026-12-24. Hosting (phase 6) and Android are not. Section 14 says what differs from this plan and what is not proven.
 
 It replaces two decisions of [024](024-backend-wiring.md): "one status page = one workspace" and one container per page.
 
@@ -240,3 +240,36 @@ Each phase works without the next one.
 - iroh in our apps: battery use, app size, and how often a direct path works on mobile networks.
 - The older prices for servers were not checked again.
 - The memory figures cover history only, not a running MonitorBot with real checks.
+
+## 14. What is built, and what differs
+
+**Built**
+
+- `monitorbot/engine`: the Rust program and library. Checks, history, incidents, alerts, backups, connections and merging. Both apps, the CLI and `install.sh` use it.
+- Both apps: the three-step sheet, **Where monitors run**, pairing with a code or through the account, sharing with a workspace, channels per computer, and the place for prompts.
+- Cloud: `direct_devices`, `locations`, and personal alert keys. See "Direct connections and shared locations" in its README.
+- New, not in the plan: **backups**. A monitor names up to five computers that go on when the first one is silent.
+
+**Decided while building**
+
+- One Rust program from the start. The Mac app never shipped the Node version, so phase 1 and phase 5 became one step.
+- Cloud got two new tables. `workspaces` keeps its name, and there is no `storage` column: the place is a setting of the device.
+- `space` in the engine is the id of the Cloud team. A person's own monitors have none. A teammate's device has one space for each computer, and the first workspace wins.
+- Own computers have no monitor limits. Limits are for hosting only.
+- Copies in iCloud and on an own server are not encrypted a second time, so there is no recovery code. An own server can read the prompts that it keeps.
+- The place is chosen for prompts, stars and labels. Workspace prompts stay in Cloud.
+
+**Tested on 2026-12-24**
+
+- On a Linux server over the internet: install, pairing, a check, takeover by the Mac after 45 seconds, hand-back in 5 seconds, the relay with the direct way blocked, and removal. It used 24 MB of memory.
+- With two accounts on a local Cloud: a teammate's iPhone got the shared monitors without a code and lost them when sharing stopped.
+- 100 monitors, a check each minute, 90 days of history: 25 MB of memory, 273 MB on disk, answers in under 6 ms. The goal was 150 MB of memory.
+- Alerts from the engine open and close in Cloud. Prompts moved from Mac to iPhone without an account.
+
+**Not proven**
+
+- iCloud for prompts: it needs a signed app and the record type `PromptLibrary` (fields `library`, `updatedAt`) in the production schema.
+- A push on a real iPhone, the QR scanner, battery use, and an iPhone on a mobile network.
+- The relay is the public one of iroh. Run our own before many people use this.
+
+**Not built:** hosting at cState, Google Drive, Android, Windows, on-call rotations in the engine, several status pages for one engine, and records of the engine on a public status page.
