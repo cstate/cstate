@@ -273,3 +273,12 @@
 
 - id: placesSee
   translation: "Locuri care o văd: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Am observat la {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Furnizorul a anunțat la {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Furnizorul nu a anunțat încă nimic."

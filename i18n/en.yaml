@@ -575,3 +575,12 @@
 
 - id: placesSee
   translation: "Places that see it: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "We saw it at {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "They posted at {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "They have not posted yet."

@@ -342,3 +342,12 @@
 
 - id: placesSee
   translation: "検知した地点: {{ .Places }}。"
+
+- id: upstreamSeen
+  translation: "当方での検知: {{ .Time }}。"
+
+- id: upstreamPosted
+  translation: "提供元の発表: {{ .Time }}。"
+
+- id: upstreamNotPosted
+  translation: "提供元はまだ発表していません。"

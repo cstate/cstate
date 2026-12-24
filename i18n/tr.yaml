@@ -340,3 +340,12 @@
 
 - id: placesSee
   translation: "Bunu gören yerler: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Fark ettiğimiz saat: {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Sağlayıcının duyurduğu saat: {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Sağlayıcı henüz duyuru yapmadı."

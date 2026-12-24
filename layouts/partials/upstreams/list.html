@@ -4,7 +4,7 @@
   <h2 id="upstream-services-title">{{ T "upstreamServices" }}</h2>
   <table><thead><tr><th>{{ T "upstreamService" }}</th><th>{{ T "upstreamStatus" }}</th><th>{{ T "upstreamObserved" }}</th></tr></thead><tbody>
   {{ range $document.components }}<tr>
-    <th scope="row"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a><span class="upstream-services__source">{{ .source }}</span></th>
+    <th scope="row"><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>{{ if ne .source "vendor" }}<span class="upstream-services__source">{{ .source }}</span>{{ end }}{{ if or .seenAt .postedAt }}<span class="upstream-services__source">{{ with .seenAt }}{{ T "upstreamSeen" (dict "Time" ((time.AsTime .).UTC.Format "15:04 UTC")) }} {{ end }}{{ with .postedAt }}{{ T "upstreamPosted" (dict "Time" ((time.AsTime .).UTC.Format "15:04 UTC")) }}{{ else }}{{ T "upstreamNotPosted" }}{{ end }}</span>{{ end }}</th>
     <td><span class="upstream-services__state upstream-services__state--{{ .status }}">{{ if eq .status "unknown" }}{{ T "upstreamUnknown" }}{{ else if eq .status "down" }}{{ T "thisIsDown" }}{{ else if eq .status "disrupted" }}{{ T "thisIsDisrupted" }}{{ else if eq .status "notice" }}{{ T "thisIsNotice" }}{{ else }}{{ T "thisIsOk" }}{{ end }}</span></td>
     <td><time datetime="{{ .observedAt }}">{{ (time.AsTime .observedAt).UTC.Format "Jan 2, 15:04" }} UTC</time></td>
   </tr>{{ end }}

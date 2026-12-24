@@ -343,3 +343,12 @@
 
 - id: placesSee
   translation: "Точки, которые это видят: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Мы заметили это в {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Поставщик сообщил в {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Поставщик пока ничего не сообщил."

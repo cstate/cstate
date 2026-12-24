@@ -338,3 +338,12 @@
 
 - id: placesSee
   translation: "Platser som ser det: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Vi såg det kl. {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Leverantören meddelade det kl. {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Leverantören har inte meddelat något än."

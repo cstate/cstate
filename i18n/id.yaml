@@ -342,3 +342,12 @@
 
 - id: placesSee
   translation: "Tempat yang melihatnya: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Kami melihatnya pukul {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Penyedia mengumumkannya pukul {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Penyedia belum mengumumkan apa pun."

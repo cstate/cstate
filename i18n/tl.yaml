@@ -341,3 +341,12 @@
 
 - id: placesSee
   translation: "Mga lugar na nakakakita nito: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Nakita namin ito nang {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Nag-post ang provider nang {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Wala pang post ang provider."

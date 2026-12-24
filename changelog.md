@@ -17,6 +17,7 @@
 - A disruption counts for half of its time. Set `disruptedCountsFor` to another percentage, or to 100 for the old way.
 - A service can show its own share of successful requests from `data/requests.json`.
 - New files on each page: `/api/v2/summary.json`, `/api/v2/status.json` and `/api/v2/components.json` in the shape that Statuspage readers know, `llms.txt`, and each incident as Markdown (`index.md` beside the page). `disableMachineFiles: true` turns them off.
+- The list of vendors can say when your own check saw a problem and when the vendor posted about it (`seenAt`, `postedAt`).
 - The feeds have one item for each update, so a chat shows "[Resolved]".
 
 ## v7 — Mac device icons and resource warnings, unreleased (2026-11-01)

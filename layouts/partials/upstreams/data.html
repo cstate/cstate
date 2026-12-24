@@ -8,7 +8,7 @@
     {{- $observed := time.AsTime $item.observedAt -}}{{- $maxAge := int ($item.maxAgeSeconds | default 900) -}}
     {{- $fresh := and (ge $maxAge 60) (le (sub now.Unix $observed.Unix) $maxAge) (le $observed.Unix (add now.Unix 60)) -}}
     {{- $status := $item.status -}}{{- if or (not $fresh) (not (in (slice "ok" "notice" "disrupted" "down") $status)) -}}{{- $status = "unknown" -}}{{- end -}}
-    {{- $components = $components | append (dict "id" $id "name" $item.name "source" ($item.source | default "manual") "url" $item.url "status" $status "observedStatus" $item.status "observedAt" ($observed.UTC.Format "2006-01-02T15:04:05Z") "fresh" $fresh "maxAgeSeconds" $maxAge "title" ($item.title | default "")) -}}
+    {{- $components = $components | append (dict "id" $id "name" $item.name "source" ($item.source | default "manual") "url" $item.url "status" $status "observedStatus" $item.status "observedAt" ($observed.UTC.Format "2006-01-02T15:04:05Z") "fresh" $fresh "maxAgeSeconds" $maxAge "title" ($item.title | default "") "seenAt" (cond $fresh ($item.seenAt | default "") "") "postedAt" (cond $fresh ($item.postedAt | default "") "")) -}}
   {{- end -}}{{- end -}}
 {{- end -}}
 {{- return (dict "schemaVersion" 1 "components" $components) -}}

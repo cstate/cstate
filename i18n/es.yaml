@@ -336,3 +336,12 @@
 
 - id: placesSee
   translation: "Lugares que lo ven: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Lo vimos a las {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "El proveedor lo publicó a las {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "El proveedor aún no ha publicado nada."

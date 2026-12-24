@@ -338,3 +338,12 @@
 
 - id: placesSee
   translation: "Plaatsen die het zien: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Wij zagen het om {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "De leverancier meldde het om {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "De leverancier heeft nog niets gemeld."

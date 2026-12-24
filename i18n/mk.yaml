@@ -341,3 +341,12 @@
 
 - id: placesSee
   translation: "Места што го гледаат: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Го забележавме во {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Добавувачот објави во {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Добавувачот сè уште ништо не објавил."

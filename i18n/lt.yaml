@@ -453,3 +453,12 @@
 
 - id: placesSee
   translation: "Vietos, iš kurių matomas sutrikimas: {{ .Places }}."
+
+- id: upstreamSeen
+  translation: "Pastebėjome {{ .Time }}."
+
+- id: upstreamPosted
+  translation: "Jie paskelbė {{ .Time }}."
+
+- id: upstreamNotPosted
+  translation: "Jie dar nieko nepaskelbė."
