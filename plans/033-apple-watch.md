@@ -144,7 +144,7 @@ watchOS has no passkeys for apps, so passkeys are not offered. Each watch shows 
 - One method, `User::mayUseWatch()`: `isAdmin()` or `syncTeams()` is not empty. A trial and a payment in retry count as paid, as in the other apps.
 - Every watch route answers 402 `subscription_required` without it. The app alone never decides.
 - The digest shows only paid workspaces. An admin sees the workspaces that the web shows them.
-- **Locked screen:** "The watch app comes with a paid workspace. This account has none." It has no price, no link and no button to buy, because Apple does not allow a call to buy outside the app. It has "Check again" and "Sign out".
+- **Locked screen:** "The watch app comes with a paid workspace. This account has none." It has "Check again" and "Sign out". Since 2026-12-24, in the US App Store storefront only, it also has **Choose a plan**: it opens the `buy_url` that cState Cloud sends with the 402, and shows that address as text. In other storefronts it has no price, no link and no button to buy.
 - **When access ends:** the watch gets one last notification that says alerts on this watch stopped. Then Cloud sends it nothing. Without this, silence would look like "all is well".
 - Pushes to the iPhone do not change.
 
@@ -199,7 +199,7 @@ Phases 1 to 3 are the first version that is worth a TestFlight build. Phase 1 ca
 | Plan | Now | Why |
 | --- | --- | --- |
 | An acknowledged page is amber with black text | Black, with an amber mark and an orange Resolve button | The clock of the system is white, so it was not readable on amber |
-| Restart and shut down from the watch | Not on the watch | On the web they need a fresh proof of who you are. A watch cannot give one |
+| Restart and shut down from the watch | On the watch since 2026-12-24, with a confirmation and no fresh proof | On the web they need a fresh proof of who you are. A watch cannot give one, so the Watch API sends these buttons without it |
 | Swipe an alert to mark it as read | Swipe resolves it | The server has no "read" |
 | `GET /watch/devices/{id}` and `/commands` | `GET /watch/macs/{id}`, `GET /watch/phones/{id}`, `POST /watch/macs/{id}/commands`, `POST /watch/phones/{id}/ping` | Macs and phones have separate ids |
 | The code of an email is typed on the keyboard | Own number keys | The keyboard of the watch opens with letters |
