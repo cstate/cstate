@@ -4,12 +4,70 @@ Research on 24 December 2026, 17:33 to 18:17 EET. Nine agents read public pages 
 
 ## How to read this
 
-- **Reddit was not read.** Chrome refuses the site, and the paid reader had no credits. The gap was filled with GitHub, Hacker News, Lemmy, Spiceworks, app reviews and forums. This is the largest hole in the evidence.
+- **Reddit: five threads, about 210 comments in total.** Claude is not allowed to open the site, so the owner copied the posts and top comments by hand. Claude did not see the pages. The rest of the gap was filled with GitHub, Hacker News, Lemmy, Spiceworks, app reviews and forums. This is the largest hole in the evidence.
 - X was read in Chrome, signed in: 48 posts opened with their replies. Counts of likes show attention, not need.
 - "+N" is the number of thumbs-up on a GitHub issue. It counts people who asked, not people who will pay.
 - "People" is the number of different voices an agent counted. It is not a survey.
 - **Checked** means that a second look at the source or the code confirmed it. Everything else is one agent's reading.
 - Everything is paraphrased. No usernames are kept.
+
+## Reddit: five threads
+
+The copied text holds 15 to 25 comments for each thread. Counts below are from that text only.
+
+### Agents stop at night
+
+https://www.reddit.com/r/ChatGPTCoding/comments/1wug2e6/ (31 comments, about three months old)
+
+- For three nights the poster's agent stopped at a question or a permission and waited until morning. One run had cost about USD 28 before it stopped. They ask for something that needs no babysitting.
+- Five people say the same first fix: move the run to a machine that is always on.
+- Then come a list of allowed commands, a narrow task with tests, a spend cap, and a Git checkpoint after each step.
+- One person moved approvals out of the run. What needs a person goes to a separate list, and the agent goes on with the rest.
+- One person has a helper that steps in when a session has waited for 10 minutes. It sends a text message only when the step cannot be undone.
+- One stop has nothing to do with questions: the usage limit. The run could wait for the reset by itself.
+- A Windows update ended one night. A keep-awake script saved another.
+- **They disagree about approvals.** Several switch all of them off. One warns that this trades a question for a guess that nobody watches.
+
+### A solo developer hears it from the client
+
+https://www.reddit.com/r/selfhosted/comments/1siq90l/ (38 comments, about nine months old)
+
+- The poster looks after a handful of client and own projects. They learned of downtime hours later, once from the client. Big tools feel like overkill, and free plans feel limited. A cron job that writes to Slack works, but feels weak.
+- Uptime Kuma is the usual answer. Three people prefer Gatus, because its checks are in a file.
+- Somebody asks at once who monitors the monitor. Four people use healthchecks.io as the watcher outside.
+- Some have nothing and notice when they open the site.
+- The post asks what made people pay. **Nobody in the copied text says that they pay.**
+
+### Maintenance windows from scripts
+
+https://www.reddit.com/r/homelab/comments/1ucxunq/ (26 comments, about six months old)
+
+- The poster's update scripts open and close a maintenance window, so that a restart gives no alarm. Three others do the same.
+- One warns about windows that stay open when a script dies halfway. Another says that alerts must come back by themselves and report what is still broken.
+- One person dropped night alerts. They want to know what happened, and they can read it in the morning.
+- Four of 15 use Uptime Kuma. One runs five tools and opens Uptime Kuma nearly every time.
+
+### Waking up for an alert
+
+https://www.reddit.com/r/sysadmin/comments/1qp3ll8/ (41 comments, about a year old)
+
+- A heavy sleeper fears that a page goes past them. Answers: chat first, then a text, then a call, then the next person.
+- People give each level its own sound, and use a loud one only at night. Loud sounds in a meeting are a problem.
+- Three people say that the real fix is fewer alerts. One team went from 80 a week to about 10. Another sends a call only after a fault has lasted for minutes.
+
+### The page that dates its post back
+
+https://www.reddit.com/r/sysadmin/comments/1ucmhpy/ (77 comments, about six months old)
+
+- The poster worked for 40 minutes on a Cloudflare fault before the page said anything. The post then carried the start time of the fault, so the poster looked careless in front of their own team.
+- Commenters say that Cloudflare's page also shows when it was posted. Both times are needed: when it began, and when the vendor told people.
+- Several look at Downdetector first. One takes a screenshot of the green page as proof. One says that Shopify removes solved incidents.
+- Somebody who worked at a vendor says why pages are late: some faults last five minutes, and a review by a person avoids ten or more posts a day.
+
+### What Reddit did not answer
+
+- What solo founders pay for, and if they want one tool for all projects. No thread was copied for this.
+- What people say about cState. One comment links to cstate.se. That is a designer's portfolio and has nothing to do with cState.
 
 ## The ten strongest demands
 
@@ -170,9 +228,28 @@ Passes today: active incident first, not by colour alone, keyboard use, light un
 - Planned work in red.
 - Texts that look machine-made.
 
+## One place for all my projects
+
+The evidence is split: many people build this, and nobody named a price.
+
+- On X nine people built their own and about ten asked for one. Three of these threads were opened again and checked.
+- A well-known solo founder has a private page with revenue, costs and disputes for all projects. It found a map bill of USD 857 a month and a Cloudflare bill that was a mistake and was refunded. 562 likes, 339 bookmarks. https://x.com/i/status/2050344326769590440 (checked)
+- Readers ask how to build it and ask for the code. One says the best part is to catch renewals before they happen. https://x.com/i/status/2044841237820088559 (checked)
+- Another builder asked if people would pay. The visible replies were interest, one question about a lifetime licence, and no price. https://x.com/i/status/2131779585222103521 (checked)
+- Two builders look at money first, then at what the agents did overnight. https://x.com/i/status/2116553485290279180 (checked)
+- Against: one such product had 175 sign-ups and nobody connected a tool.
+- A web search finds many small products near this: [BoxWatch](https://www.indiehackers.com/product/boxwatch/), [Observare](https://www.indiehackers.com/product/observare), [StillOnline](https://peerlist.io/frenkyjuss/project/stillonline), [Helmdash](https://www.indiehackers.com/product/helmdash). Only search results were read, and they are launch texts.
+
+What this means: people do not ask for charts. They want their software to be easier to look after, and they want to hear what they missed. cState has many of the parts: monitors, incidents, agents, AI costs, devices and security.
+
+### Why it is hard to look after
+
+- On X, daily jobs had failed for a week. A fresh AI session fixed them in 40 minutes, because a file in the project described the servers. https://x.com/i/status/2100701205345243315
+- A pharmacy's site, domain and backup all sat in a freelancer's own account. https://x.com/i/status/2105175559563006362
+- Checklists for apps built with AI are saved in very large numbers, one of them 2,265 times. They are written to get attention, but the saves are real. https://x.com/i/status/2134113996659622250
+
 ## What has weak demand
 
-- A ready-made dashboard for all founder numbers. **The evidence is split.** On X nine people built their own and about ten asked for one (https://x.com/i/status/2050344326769590440). Nobody named a price, and one such product had 175 sign-ups with no tool connected. What readers liked most was a forgotten bill that the dashboard found.
 - Another remote terminal for agents. About 20 launches on Hacker News in a year; two got more than 30 points.
 - A plain list of vendor status pages. Several products exist already.
 - Solo founders who pay for a status page alone. USD 29 a month is called too much.
@@ -180,7 +257,7 @@ Passes today: active incident first, not by colour alone, keyboard use, light un
 
 ## Not reached
 
-- reddit.com, as said above. Threads in r/selfhosted, r/sysadmin, r/homelab, r/SaaS and r/msp are the next thing to read.
+- Most of Reddit. Five threads are a small sample. The threads about prices and about one tool for all projects are still missing.
 - Sites with a bot check were left at once: lobste.rs search, WebHostingTalk, EduGeek, lemmy.world, Trustpilot, Capterra and others.
 - Print shops, churches, farms and laundromats gave few recent first-hand threads.
 - X gave almost nothing on on-call stories or on founders without a technical background.
