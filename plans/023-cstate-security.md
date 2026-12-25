@@ -257,6 +257,8 @@ MonitorBot keeps its state in its own store (`api/store.js`). Findings and compo
 
 **iPhone:** no sixth tab. Security is a row on Overview with the open count, a full screen behind it, Inbox items and pushes. Triage works on the phone (dismiss, snooze). Scan now works. Fix actions stay on the Mac.
 
+**Changed on 2026-12-25:** the iPhone has a Security tab. Without a server, it shows the Security of a connected Mac, over the direct connection (`/v1/desk/v1/security` on the Mac's engine, owner's own devices only).
+
 **First run:** Add repository → URL and token → the first advisory result in about a minute, with no AI key. Then one row: "Add an AI key to scan the code".
 
 **Texts must not promise safety.** An empty list reads "No open findings in the last scan", never "Secure".

@@ -274,3 +274,14 @@ Each phase works without the next one.
 - The relay is the public one of iroh. Run our own before many people use this.
 
 **Not built:** hosting at cState, Google Drive, Android, Windows, on-call rotations for the monitors of the engine (MonitorBot has them for its own), several status pages for one engine, and records of the engine on a public status page.
+
+### Added on 2026-12-25: peer to peer for the devices
+
+- **Direct.** The iPhone asks a Mac itself for status, history, commands and files. The program on the Mac carries this under `/v1/mac`.
+- **Through your computers.** A server or Mac of the person keeps sealed items under `/v1/mesh` for a device that is off.
+- **Sealed.** The devices share one key, and computers that keep items cannot open them. A server never gets the key.
+- **What goes this way.** The Mac's status, files from the iPhone to the Mac, and prompts with the place **Only my devices**.
+- **Fallbacks stay.** iCloud and cState Cloud work as before. A command runs one time, whichever way brings it.
+- **Not end to end encrypted.** cState Cloud needs readable data for the web portal and Live Activities. Phone alerts are not sealed.
+
+Tested with an iPhone simulator, a test Mac and a test server on one computer. Not proven: a real iPhone, a mobile network, the relay, or the signed Mac app. Servers need a new Linux build of the engine. The Mac App Store build has no direct link.
