@@ -277,7 +277,7 @@ Good ideas with less evidence. Pick them up when a user asks.
 
 ## What we do not do
 
-- No dashboard of revenue charts, and no new remote terminal for agents.
+- No dashboard of revenue charts, and no new remote terminal for agents. The terminal of [plan 038](038-remote-control-of-the-mac.md) is for the person who owns the Mac.
 - No agent that acts on a server or publishes a post without a person.
 - No price per subscriber, no paid seat only to see who is on call, no subscription only for push from your own server.
 - No free feature moves to a paid plan.
