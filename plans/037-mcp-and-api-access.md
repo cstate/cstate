@@ -1,6 +1,6 @@
 # 037 — MCP everywhere, and API access to the apps and Cloud
 
-Status: **phases 1 to 4 are built, nothing is released**, 2026-12-27. Phase 5 waits for the owner. The questions of section 12 have the recommended answers.
+Status: **phases 1 to 4 and the ideas G to J are built**, 2026-12-28. Cloud and the docs are live. Phase 5 waits for the owner. The questions of section 12 have the recommended answers.
 
 **Different from the plan**
 
@@ -9,21 +9,24 @@ Status: **phases 1 to 4 are built, nothing is released**, 2026-12-27. Phase 5 wa
 - Only monitors are Spotlight entities. Prompts and incidents stay as they were.
 - Siri cannot approve or deny a request. That needs a look at the whole text.
 - `ToolIntent` waits for the 27.3 SDK.
+- G: the monitor type `mcp` is in Node, in the engine and in the apps. It gives one alert when the tools change.
+- H: `cstate-monitor mcp` has 26 tools, and `cstate-monitor connect` adds it to an AI app. Neither needs Node.
+- I: webhooks of a person in Cloud, signed as Standard Webhooks. No security findings, and no text of a request.
+- J: one card, `ui://cstate/card`, for ten Cloud tools. Its buttons only read. Nobody can approve in it.
 
 **Still to prove**
 
 - The look of the new screens: Connections, and Requests in the Inbox. The apps compile, but nobody opened them.
 - A request with Approve and Deny in the notification on a real iPhone.
 - A change through Cloud on a real cState Monitor server, also when somebody changed the post first.
-- The sign-in from the real Claude and ChatGPT. It needs the deploy of Cloud.
+- The sign-in from the real Claude and ChatGPT, and the card in them. The card was tested in a page that acts as the app.
 
-**Release, in this order**
+**Release**
 
-1. Cloud: deploy. The migrations run by themselves, and the scheduler makes the Passport keys.
-2. Monitor: new programs of the engine, because `cstate connect` needs the agent tokens.
-3. CLI: npm version 2.2.0.
+1. Cloud and the docs: live since 2026-12-28.
+2. Monitor 1.2.0 with the engine 0.3.0: the programs on GitHub, 2026-12-28.
+3. CLI 2.2.0: the code is ready. `npm publish` needs the npm account of the owner.
 4. Apps: new builds for iPhone and Mac.
-5. The docs on cstate.app, after 1 to 4.
 
 **The problem.** People work in Claude, ChatGPT, Codex and Siri. cState knows what is broken, but these apps cannot ask it, except through one local command.
 
@@ -76,10 +79,10 @@ I used four lenses: tensions, what changed, combine two parts, and who can misus
 | **D. One-click connect on the Mac** | **Chosen.** Today a person edits JSON and copies a token |
 | **E. Keys with limits, and a public Cloud API** | **Chosen.** C needs the same rights, so they are built once |
 | **F. App Intents as the API of the iPhone** | **Chosen.** iOS stops a background app, so the iPhone cannot be a server |
-| **G. MCP as a kind of monitor**: does it answer, and did its tools change? | **Later, first in line.** It fits maintenance, and a changed tool list can be an attack |
-| H. MCP inside the Rust engine, without Node | Later. The CLI covers it now |
-| I. Webhooks from Cloud | Later. MonitorBot and the engine have channels already |
-| J. Cards and charts inside Claude (MCP Apps) | Later. Text answers first |
+| **G. MCP as a kind of monitor**: does it answer, and did its tools change? | **Built 2026-12-28.** Before: later. It fits maintenance, and a changed tool list can be an attack |
+| H. MCP inside the Rust engine, without Node | **Built 2026-12-28.** Before: later. The CLI covers it now |
+| I. Webhooks from Cloud | **Built 2026-12-28.** Before: later. MonitorBot and the engine have channels already |
+| J. Cards and charts inside Claude (MCP Apps) | **Built 2026-12-28.** Before: later. Text answers first |
 | K. A list of all MCP servers on the Mac, with keys in their files | Belongs to [plan 030](030-ai-threats.md) |
 | L. cState as a client of Sentry, GitHub and others over MCP | Belongs to the sources of [plan 031](031-agent-work.md) |
 | M. A general tool "call any API route" | **No.** Claude's directory rejects it, and nobody can judge what it will do |
