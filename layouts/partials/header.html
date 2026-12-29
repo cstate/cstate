@@ -1,17 +1,20 @@
+{{ $kind := partial "skins/kind.html" . }}
 {{ if .Site.Params.enableCustomHTML }}
   {{ partial "custom/above-header" . }}
 {{ end }}
 
-{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<a href="#main" class="skip-link">{{ T "skipToContent" }}</a>{{ end }}
-{{ if .Site.Params.useLargeHeaderDesign }}
+{{ if eq $kind "modern" }}<a href="#main" class="skip-link">{{ T "skipToContent" }}</a>{{ end }}
+{{ if eq $kind "kit" }}
+{{ partial "skin-partial" (dict "page" . "name" "masthead") }}
+{{ else if .Site.Params.useLargeHeaderDesign }}
 <div class="header header--large">
   <div class="contain contain--more center">
     <a href="{{ .Site.BaseURL }}" class="header__logo">
       {{ if .Site.Params.useLogo }}
-        <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}">
+        <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}"{{ if .Site.Params.logoOneColor }} class="logo-one-color"{{ end }}>
         <span class="header__brand-text">{{ .Site.Title }}</span>
           {{ else }}
-        {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
+        {{ if ne $kind "classic" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
       {{ end }}
     </a>
   </div>
@@ -21,10 +24,10 @@
   <div class="contain">
     <a href="{{ .Site.BaseURL }}" class="header__logo header__logo--small">
       {{ if .Site.Params.useLogo }}
-        <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}">
+        <img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}"{{ if .Site.Params.logoOneColor }} class="logo-one-color"{{ end }}>
         <span class="header__brand-text">{{ .Site.Title }}</span>
           {{ else }}
-        {{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
+        {{ if ne $kind "classic" }}<span class="header__title">{{ .Site.Title }}</span>{{ else }}<h1>{{ .Site.Title }}</h1>{{ end }}
       {{ end }}
     </a>
   </div>

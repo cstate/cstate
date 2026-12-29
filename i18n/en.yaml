@@ -584,3 +584,24 @@
 
 - id: upstreamNotPosted
   translation: "They have not posted yet."
+
+- id: overview
+  translation: "Overview"
+
+- id: appearance
+  translation: "Appearance"
+
+- id: appearanceSystem
+  translation: "System"
+
+- id: appearanceLight
+  translation: "Light"
+
+- id: appearanceDark
+  translation: "Dark"
+
+- id: openIncidents
+  translation: "Open incidents"
+
+- id: servicesWorking
+  translation: "Services working"

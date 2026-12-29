@@ -1,0 +1,7 @@
+{{- if not .Site.Params.disableDarkMode -}}
+{{- $now := partial "skins/appearance.html" . -}}
+{{- partial "skins/kit/ui/segmented.html" (dict "label" (T "appearance") "class" "k-appearance" "attr" "data-appearance-switch" "options" (slice
+  (dict "value" "system" "text" (T "appearanceSystem") "icon" "contrast" "on" (not $now))
+  (dict "value" "light" "text" (T "appearanceLight") "icon" "sun" "on" (eq $now "light"))
+  (dict "value" "dark" "text" (T "appearanceDark") "icon" "moon" "on" (eq $now "dark")))) -}}
+{{- end -}}

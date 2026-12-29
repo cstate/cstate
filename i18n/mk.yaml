@@ -350,3 +350,24 @@
 
 - id: upstreamNotPosted
   translation: "Добавувачот сè уште ништо не објавил."
+
+- id: overview
+  translation: "Преглед"
+
+- id: appearance
+  translation: "Изглед"
+
+- id: appearanceSystem
+  translation: "Според системот"
+
+- id: appearanceLight
+  translation: "Светол"
+
+- id: appearanceDark
+  translation: "Темен"
+
+- id: openIncidents
+  translation: "Отворени инциденти"
+
+- id: servicesWorking
+  translation: "Услуги што работат"

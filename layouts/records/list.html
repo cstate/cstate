@@ -1,6 +1,6 @@
 {{ partial "meta" . }}
   <body class="default list records-list {{ partial "body-class" . }}">
-{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+{{ if ne (partial "skins/kind.html" .) "classic" }}{{ partial "skin-partial" (dict "page" . "name" "page-header") }}{{ end }}
 <main id="main">
     <header>
       <div class="contain center">

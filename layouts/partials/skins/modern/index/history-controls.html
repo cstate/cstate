@@ -1,0 +1,38 @@
+{{- /* The type filter and the time filter of the history. The script in index/history.html reads the data attributes. */ -}}
+{{ $recordSections := partial "records/sections.html" . }}
+{{ $records := where .Site.RegularPages "Section" "in" $recordSections }}
+{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
+<div class="modern-history-controls" data-history-controls>
+  <details class="modern-history-filter" data-history-filter>
+    <summary class="modern-history-filter__summary" id="modern-history-filter-toggle" role="button" aria-expanded="false" aria-controls="modern-history-filter-menu">
+      <span>{{ T "filter" }}</span>
+      <span class="modern-history-filter__count" data-history-filter-count data-history-all-label="{{ T "all" }}" aria-live="polite">{{ T "all" }}</span>
+      {{ partial "skins/modern/icon" (dict "name" "chevron-down" "class" "modern-history-filter__chevron") }}
+    </summary>
+    <div class="modern-history-filter__menu" id="modern-history-filter-menu" role="group" aria-label="{{ T "historyTypes" }}">
+      {{ if $incidents }}
+        <label class="modern-history-filter__option">
+          <input type="checkbox" value="incident" checked data-history-type-filter>
+          <span>{{ T "incidents" }}</span>
+        </label>
+      {{ end }}
+      {{ range partial "records/definitions.html" . }}
+        {{ $sectionRecords := where $records "Section" .section }}
+        {{ if $sectionRecords }}
+          {{ $record := partial "records/normalize.html" (index $sectionRecords 0) }}
+          <label class="modern-history-filter__option">
+            <input type="checkbox" value="{{ $record.type }}" checked data-history-type-filter>
+            <span>{{ $record.label }}</span>
+          </label>
+        {{ end }}
+      {{ end }}
+    </div>
+  </details>
+  <label class="sr-only" for="modern-history-time-filter">{{ T "timeRange" }}</label>
+  <select class="modern-history-time" id="modern-history-time-filter" data-history-time-filter>
+    <option value="all">{{ T "allTime" }}</option>
+    <option value="30">{{ T "last30Days" }}</option>
+    <option value="90">{{ T "last90Days" }}</option>
+    <option value="365">{{ T "lastYear" }}</option>
+  </select>
+</div>

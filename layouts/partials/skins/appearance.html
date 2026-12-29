@@ -1,0 +1,9 @@
+{{- /* "light", "dark" or nothing. Nothing: the page follows the system of the visitor. Only kit skins use it. */ -}}
+{{- $appearance := "" -}}
+{{- if eq (partial "skins/kind.html" .) "kit" -}}
+  {{- $skin := .Site.Params.skin | urlize -}}
+  {{- range where .Site.Data.skins "id" $skin -}}{{- $appearance = .appearance | default "" -}}{{- end -}}
+  {{- with .Site.Params.appearance -}}{{- $appearance = cond (eq . "system") "" . -}}{{- end -}}
+  {{- if .Site.Params.disableDarkMode -}}{{- $appearance = "light" -}}{{- end -}}
+{{- end -}}
+{{- return $appearance -}}

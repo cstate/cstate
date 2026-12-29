@@ -351,3 +351,24 @@
 
 - id: upstreamNotPosted
   translation: "Dostawca jeszcze nic nie opublikował."
+
+- id: overview
+  translation: "Przegląd"
+
+- id: appearance
+  translation: "Wygląd"
+
+- id: appearanceSystem
+  translation: "Systemowy"
+
+- id: appearanceLight
+  translation: "Jasny"
+
+- id: appearanceDark
+  translation: "Ciemny"
+
+- id: openIncidents
+  translation: "Otwarte incydenty"
+
+- id: servicesWorking
+  translation: "Działające usługi"

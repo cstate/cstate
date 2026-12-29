@@ -1,0 +1,14 @@
+{{- /* The heading of the history. The three tabs set the type filter, so one tap answers "what broke?". */ -}}
+{{ $records := where .Site.RegularPages "Section" "in" (partial "records/sections.html" .) }}
+{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
+{{ $combined := eq (.Site.Params.homepageHistoryMode | default "combined" | urlize) "combined" }}
+<div class="k-history__head">
+  <h2 class="k-title" id="incident-history-title">{{ if $combined }}{{ T "history" }}{{ else }}{{ T "incidentHistory" }}{{ end }}</h2>
+  {{ if and $combined (or $incidents $records) }}
+    {{ if and $incidents $records }}
+      {{ partial "skins/kit/ui/segmented.html" (dict "label" (T "historyTypes") "class" "k-tabs" "attr" "data-history-tabs" "options" (slice
+        (dict "value" "all" "text" (T "all") "on" true) (dict "value" "incident" "text" (T "incidents")) (dict "value" "record" "text" (T "records")))) }}
+    {{ end }}
+    {{ partial "skins/modern/index/history-controls.html" . }}
+  {{ end }}
+</div>

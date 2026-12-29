@@ -3,7 +3,7 @@
 
 {{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
 {{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
-{{ $skin := .Site.Params.skin | default "modern" | urlize }}
+{{ $kind := partial "skins/kind.html" . }}
 
 {{ $isNotice := where $active "Params.severity" "=" "notice" }}
 {{ $isDisrupted := where $active "Params.severity" "=" "disrupted" }}
@@ -11,6 +11,9 @@
 
   <body class="status-homepage status-{{ if $isDown }}down{{ else }}{{ if $isDisrupted}}disrupted{{ else }}{{ if $isNotice }}notice{{ else }}ok{{ end }}{{ end }}{{ end }} {{ if not .Site.Params.alwaysKeepBrandColor }}change-header-color{{ end }} {{ partial "body-class" . }}">
     {{ partial "header" . }}
+    {{ if eq $kind "kit" }}
+    {{ partial "skin-partial" (dict "page" . "name" "home") }}
+    {{ else }}
     <main id="main">
 
     <!-- Main -->
@@ -18,7 +21,7 @@
       <!-- Enable JavaScript banner -->
       {{ partial "index/noscript" . }}
 
-      <div{{ if eq $skin "modern" }} class="modern-alert-stack"{{ end }}>
+      <div{{ if eq $kind "modern" }} class="modern-alert-stack"{{ end }}>
         <!-- "All systems operational" (or not) banner -->
         {{ partial "skin-partial" (dict "page" . "name" "index/summary") }}
 
@@ -34,7 +37,7 @@
       {{ partial "index/autorefresh" . }}
 
       <!-- Individual component info -->
-      {{ if eq $skin "modern" }}<h2 class="sr-only">{{ T "services" }}</h2>{{ end }}
+      {{ if eq $kind "modern" }}<h2 class="sr-only">{{ T "services" }}</h2>{{ end }}
       {{ partial "skin-partial" (dict "page" . "name" "index/components") }}
       <!-- Pinned operational context follows the immediate service scan. -->
       {{ partial "skin-partial" (dict "page" . "name" "index/records") }}
@@ -64,6 +67,7 @@
   {{ end }}
 
   </main>
+  {{ end }}
   {{ partial "subscriptions/panel.html" . }}
   {{ partial "js" . }}
   {{ partial "footer" . }}

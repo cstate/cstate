@@ -349,3 +349,24 @@
 
 - id: upstreamNotPosted
   translation: "Sağlayıcı henüz duyuru yapmadı."
+
+- id: overview
+  translation: "Genel bakış"
+
+- id: appearance
+  translation: "Görünüm"
+
+- id: appearanceSystem
+  translation: "Sistem"
+
+- id: appearanceLight
+  translation: "Açık"
+
+- id: appearanceDark
+  translation: "Koyu"
+
+- id: openIncidents
+  translation: "Açık olaylar"
+
+- id: servicesWorking
+  translation: "Çalışan hizmetler"

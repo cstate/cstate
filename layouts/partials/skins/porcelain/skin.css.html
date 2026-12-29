@@ -1,0 +1,86 @@
+{{- partial "skins/kit/font.html" (dict "family" "Figtree" "weight" "300 900" "files" (dict "latin-ext" "figtree-latin-ext-wght-normal" "latin" "figtree-latin-wght-normal")) }}
+{{- $tile := `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56"><g fill="none" stroke="#000" stroke-width="1.6"><path d="M0 14A14 14 0 0 0 14 0M42 0a14 14 0 0 0 14 14M56 42a14 14 0 0 0-14 14M14 56A14 14 0 0 0 0 42"/><path d="M28 0v7M28 49v7M0 28h7M49 28h7"/></g><g id="p"><path d="M28 25c-7-6-7-12 0-19 7 7 7 13 0 19Z"/><path d="M28 31c-7 6-7 12 0 19 7-7 7-13 0-19Z"/><path d="M25 28c-6-7-12-7-19 0 7 7 13 7 19 0Z"/><path d="M31 28c6-7 12-7 19 0-7 7-13 7-19 0Z"/></g><g><circle cx="17.500" cy="17.500" r="2.600"/><circle cx="38.500" cy="17.500" r="2.600"/><circle cx="17.500" cy="38.500" r="2.600"/><circle cx="38.500" cy="38.500" r="2.600"/><path d="M0 0h6a6 6 0 0 1-6 6ZM56 0v6a6 6 0 0 1-6-6ZM56 56h-6a6 6 0 0 1 6-6ZM0 56v-6a6 6 0 0 1 6 6Z"/></g></svg>` }}
+/* Porcelain: white glaze, cobalt paint. A band of painted tiles at the top and the bottom, soft cards between. */
+:root {
+  --tile: url("data:image/svg+xml;base64,{{ $tile | base64Encode | safeHTML }}");
+  --k-font: "Figtree", system-ui, sans-serif;
+  --k-bg: light-dark(#edf1f7, #0c1424);
+  --k-surface: light-dark(#fff, #14203a);
+  --k-hover: light-dark(#e6ecf7, #1e2d4e);
+  --k-ink: light-dark(#13233f, #e9effa);
+  --k-muted: light-dark(#54637d, #a3b2cd);
+  --k-line: light-dark(#dbe3f0, #26365a);
+  --k-accent: light-dark(#1d44b8, #a9c1ff);
+  --k-on-accent: light-dark(#fff, #0c1424);
+  --k-ok: light-dark(#1d44b8, #8fb0ff);
+  --k-disrupted: light-dark(#9c4f06, #f3b268);
+  --k-down: light-dark(#be2b3c, #ff8f9a);
+  --k-notice: light-dark(#54637d, #a3b2cd);
+  --k-unknown: light-dark(#d3dcec, #2c3c61);
+  --k-tip-bg: light-dark(#13233f, #e9effa);
+  --k-tip-ink: light-dark(#fff, #0c1424);
+  --k-title: 700 clamp(1.25rem, 1.1rem + .5vw, 1.5rem)/1.2 var(--k-display);
+  --k-radius: 24px;
+  --k-control: 999px;
+  --k-pad: 20px;
+  --k-bar: 32px;
+  --k-bar-gap: 3px;
+  --k-bar-radius: 99px;
+  --k-width: 780px;
+  --glaze: 0 1px 1px light-dark(rgb(24 48 104 / .06), rgb(0 0 0 / .3)), 0 10px 28px -14px light-dark(rgb(24 48 104 / .28), rgb(0 0 0 / .7));
+}
+body.kit::before, .k-footer::after { content: ""; flex: none; display: block; width: 100%; height: 56px; background: light-dark(#1d44b8, #5f82e0); -webkit-mask: var(--tile) center / 56px 56px repeat-x; mask: var(--tile) center / 56px 56px repeat-x; }
+.k-footer::after { height: 28px; -webkit-mask-size: 28px 28px; mask-size: 28px 28px; }
+.k-brand { font-weight: 800; letter-spacing: -.01em; }
+.k-nav a[aria-current] { background: var(--k-surface); box-shadow: var(--glaze); }
+.subscribe-dropdown, .modern-history-filter__menu { border-radius: 20px; }
+.subscribe-dropdown :is(a, button), .modern-history-filter__option { border-radius: 14px; }
+.histogram-tooltip, .history-icon-tooltip, .component-title-tooltip__text { border-radius: 14px; }
+.tag { border-radius: 99px; }
+.tag:not(.record-card .tag) { padding-inline: 11px; }
+
+.k-hero { --mark: 76px; text-align: center; }
+.k-hero__inner { display: grid; justify-items: center; }
+.k-hero__title { margin-top: 24px; max-width: 18ch; font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.5rem); font-weight: 700; letter-spacing: -.03em; }
+.k-hero:not([data-status="ok"]) .k-hero__title { max-width: 26ch; font-size: clamp(1.875rem, 1.3rem + 2.2vw, 2.75rem); }
+.k-mark { background: var(--state); color: light-dark(#fff, #0c1424); box-shadow: inset 0 2px 3px rgb(255 255 255 / .35), inset 0 -6px 12px rgb(0 0 0 / .16), 0 0 0 7px var(--k-surface), 0 14px 30px -10px color-mix(in srgb, var(--state) 60%, transparent); animation: glaze-in .7s var(--k-out); }
+.k-mark .k-icon path { stroke-dasharray: 40; animation: draw .7s .15s var(--k-out) backwards; }
+@keyframes glaze-in { from { transform: scale(.9); opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 40; } }
+
+.components, .modern-incident-list, body.default #records, body.default #incidents, .announcement-box, .record-announcement-box .announcement-item, .kit .planned-work, .kit .incident-facts, .modern-issue-detail__calendar { border: 0; border-radius: var(--k-radius); background: var(--k-surface); box-shadow: var(--glaze); }
+.components { padding-inline: var(--k-pad); }
+.component:last-child { border-bottom: 0; }
+.component:not([data-status="ok"]) .component-status { padding: 3px 12px 3px 10px; border-radius: 99px; background: color-mix(in srgb, var(--state) 12%, transparent); }
+.histogram-bar::before { transition: transform .26s var(--k-out); }
+.announcement-box .announcement-item { position: relative; }
+.announcement-severity { color: light-dark(#fff, #0c1424); }
+.segmented { background: light-dark(#dde5f2, #0c1424); }
+.segmented::before { box-shadow: var(--glaze); }
+.k-services > .history-span { background: light-dark(#dde5f2, #14203a); }
+.k-services > .history-span::before { background: light-dark(#fff, #2a3d68); }
+.modern-incident-list { padding: 8px; }
+.issue { padding: 14px; border: 0; border-radius: 16px; }
+.issue + .issue::before { content: ""; position: absolute; top: 0; left: 68px; right: 14px; height: 1px; background: var(--k-line); transition: opacity .16s; }
+.modern-history-filter__summary, .modern-history-time { border-color: transparent; box-shadow: var(--glaze); }
+.record-card__icon { color: var(--k-accent); }
+body.default #records, body.default #incidents { max-width: var(--k-width); padding: 20px 12px; }
+#records > small { display: block; padding: 4px 14px 12px; }
+p.archive__head { padding-inline: 14px; }
+body.default #incidents > .modern-incident-list { padding: 0; box-shadow: none; }
+.modern-pager { padding-inline: 14px; }
+.modern-empty-history, .modern-history-empty { border: 0; background: var(--k-surface); box-shadow: var(--glaze); }
+.k-footer { border: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .subscribe-button:hover, .btn:hover, .modern-issue-detail__calendar-button:hover, .modern-notfound__home:hover { box-shadow: 0 10px 20px -10px var(--k-accent); transform: translateY(-1px); }
+  .issue:hover { background: var(--k-hover); }
+  .issue:hover::before, .issue:hover + .issue::before { opacity: 0; }
+  .histogram:hover .histogram-bar:not(:hover)::before { opacity: 1; }
+  .histogram-bar:hover::before { transform: scaleY(1.42); }
+  .histogram-bar:hover + .histogram-bar::before, .histogram-bar:has(+ .histogram-bar:hover)::before { transform: scaleY(1.24); }
+  .histogram-bar:hover + .histogram-bar + .histogram-bar::before, .histogram-bar:has(+ .histogram-bar + .histogram-bar:hover)::before { transform: scaleY(1.1); }
+}
+.subscribe-button:active { transform: scale(.96); }
+.issue:active { background: var(--k-line); }
+@media (max-width: 720px) { .issue + .issue::before { left: 14px; } }
+@media (max-width: 720px) { .k-nav { margin-inline: 0; } }

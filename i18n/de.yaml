@@ -349,3 +349,24 @@
 
 - id: upstreamNotPosted
   translation: "Der Anbieter hat noch nichts gemeldet."
+
+- id: overview
+  translation: "Übersicht"
+
+- id: appearance
+  translation: "Darstellung"
+
+- id: appearanceSystem
+  translation: "System"
+
+- id: appearanceLight
+  translation: "Hell"
+
+- id: appearanceDark
+  translation: "Dunkel"
+
+- id: openIncidents
+  translation: "Offene Störungen"
+
+- id: servicesWorking
+  translation: "Dienste in Betrieb"

@@ -351,3 +351,24 @@
 
 - id: upstreamNotPosted
   translation: "提供元はまだ発表していません。"
+
+- id: overview
+  translation: "概要"
+
+- id: appearance
+  translation: "外観"
+
+- id: appearanceSystem
+  translation: "システム"
+
+- id: appearanceLight
+  translation: "ライト"
+
+- id: appearanceDark
+  translation: "ダーク"
+
+- id: openIncidents
+  translation: "未解決のインシデント"
+
+- id: servicesWorking
+  translation: "稼働中のサービス"

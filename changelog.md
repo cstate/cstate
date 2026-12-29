@@ -1,5 +1,17 @@
 # Changelog
 
+## v7 — eight skins, unreleased (2026-12-29)
+
+- Six new skins: `signal`, `aspirational`, `geometric`, `editorial`, `porcelain` and `uncascade`. Set one with `params.skin`. `modern` stays the default.
+- The new skins share one set of parts, so a site can add its own skin in one CSS file. See "Skins" in documentation.md.
+- The new skins have a light and dark switch in the footer. `params.appearance` sets the start.
+- `params.logoOneColor` draws a logo of one colour in black or white to suit the background. Not in `classic`.
+- The footer of each skin shows the cState logo.
+- `classic` has the v6 layout again: uptime under each chart, readable text in dark mode, icons in place of "[exp]" and "ℹ".
+- `modern` shows the names of component groups again. They were hidden, so a closed group could not be opened.
+- `modern` shows the site name in the header on a light page. It was white on white with `headerTextColor: white`.
+- The history buttons (30, 60, 90 and 365 days) are hidden when no component has a chart.
+
 ## v7 — pages that say what is true, unreleased (2026-12-24)
 
 - The headline names what is broken: "API is down. Media Proxy has problems." It names up to two components, then a number. The title and the icon of the browser tab show the state too.

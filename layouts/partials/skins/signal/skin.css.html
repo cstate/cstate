@@ -1,0 +1,110 @@
+{{- partial "skins/kit/font.html" (dict "family" "Acari Sans" "weight" "400" "files" (dict "all" "AcariSans-Regular")) -}}
+{{- partial "skins/kit/font.html" (dict "family" "Acari Sans" "weight" "500 600" "files" (dict "all" "AcariSans-Medium")) -}}
+{{- partial "skins/kit/font.html" (dict "family" "Acari Sans" "weight" "700" "files" (dict "all" "AcariSans-Bold")) }}
+/* Signal: one flat orange field that says it, then ink on paper. State is shape and fill, never coloured text. */
+:root {
+  --signal: #f36b32;
+  --k-font: "Acari Sans", system-ui, sans-serif;
+  --k-bg: light-dark(#fffdf9, #141515);
+  --k-surface: light-dark(#f4f0e7, #212221);
+  --k-hover: light-dark(#ece7db, #2c2d2b);
+  --k-ink: light-dark(#141515, #fffdf9);
+  --k-muted: light-dark(#5d5a53, #aeaaa0);
+  --k-line: light-dark(#d5d0c4, #3a3935);
+  --k-accent: var(--k-ink);
+  --k-on-accent: var(--k-bg);
+  --k-ok: light-dark(#141515, #fffdf9);
+  --k-disrupted: #f36b32;
+  --k-down: light-dark(#b3140a, #ff5a4c);
+  --k-notice: light-dark(#5d5a53, #aeaaa0);
+  --k-unknown: light-dark(#d5d0c4, #3a3935);
+  --k-title: 700 clamp(1.5rem, 1.25rem + 1vw, 2rem)/1.15 var(--k-display);
+  --k-radius: 0px;
+  --k-control: 0px;
+  --k-bar: 40px;
+  --k-bar-radius: 0;
+  --k-width: 1080px;
+}
+.k-masthead, .k-hero { --k-dark: 0; background: var(--signal); color: #141515; --k-ink: #141515; --k-muted: #141515; --k-accent: #141515; --k-on-accent: #fff; --k-focus: #141515; --k-hover: rgb(0 0 0 / .1); }
+.subscribe-dropdown { --k-ink: light-dark(#141515, #fffdf9); --k-hover: light-dark(#e9e5dc, #2b2b28); box-shadow: none; }
+.k-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .45em; }
+.k-hero { padding-block: clamp(28px, 6vw, 72px) clamp(28px, 4vw, 44px); }
+.k-hero__title { max-width: 14ch; font-size: clamp(2.75rem, 1rem + 8vw, 6rem); line-height: .94; letter-spacing: -.035em; }
+.k-hero:not([data-status="ok"]) .k-hero__title { max-width: 20ch; font-size: clamp(2.25rem, 1rem + 5vw, 4.25rem); line-height: 1; }
+.k-updated { margin-top: 28px; }
+
+/* The line */
+.k-line { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 0; margin: clamp(36px, 6vw, 68px) 0 0; padding: 0; list-style: none; }
+.k-line li { position: relative; }
+.k-line li::before { content: ""; position: absolute; z-index: -2; top: 12px; left: 0; right: 0; height: 4px; background: #141515; }
+.k-line li:last-child::before { right: auto; width: 26px; }
+.k-line a { position: relative; display: grid; justify-items: start; padding-inline-end: 16px; text-decoration: none; }
+.k-line__node { width: 28px; height: 28px; margin-bottom: 12px; border: 4px solid #141515; border-radius: 50%; background: #141515; box-shadow: 0 0 0 5px var(--signal); transition: transform .22s var(--k-out), background-color .16s; }
+li:not([data-status="ok"]) .k-line__node { border: 0; border-radius: 0; clip-path: var(--shape); box-shadow: none; }
+li:not([data-status="ok"]) a::before { content: ""; position: absolute; top: -5px; left: -5px; width: 38px; height: 38px; background: var(--signal); z-index: -1; }
+.k-line li { isolation: isolate; }
+.component-title-row, .modern-incident__title, .record-card__title, .announcement-item__title { font-weight: 700; }
+.k-line__name { font-size: 1.125rem; font-weight: 700; text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: .2em; transition: text-decoration-color .16s; }
+.k-line a:active .k-line__node { transform: scale(.86); }
+.k-line--calm .k-line__node { animation: signal-beat calc(var(--count) * 1.1s) calc(var(--i) * 1.1s) var(--k-out) 3; }
+@keyframes signal-beat { 0% { transform: scale(1); } 5% { transform: scale(1.3); } 22%, 100% { transform: scale(1); } }
+.k-line--calm li:not(:last-child)::after { content: ""; position: absolute; top: 12px; left: 28px; width: 34px; height: 4px; background: var(--signal); opacity: 0; animation: signal-run calc(var(--count) * 1.1s) calc(var(--i) * 1.1s) linear 3; }
+.k-line--calm li { container-type: inline-size; }
+@keyframes signal-run { 0%, 6% { transform: none; opacity: 0; } 8% { opacity: 1; } 30% { transform: translateX(calc(100cqw - 62px)); opacity: 1; } 32%, 100% { transform: translateX(calc(100cqw - 62px)); opacity: 0; } }
+
+/* Ink on paper */
+.k-columns { padding-top: clamp(40px, 6vw, 72px); }
+.k-alerts { padding-top: clamp(28px, 4vw, 44px); }
+.k-alerts + .k-columns { margin-top: 0; }
+.component-status-text, .modern-incident__status, .modern-issue-detail__status span, .modern-component-page__status span, .category__head .category-status { color: var(--k-ink); }
+.components { border-top: 4px solid var(--k-ink); }
+.component-status::before { width: 13px; height: 13px; }
+.histogram-bar::before { transition: transform .18s var(--k-out), opacity .16s; }
+.announcement-box { border: 0; background: var(--k-surface); }
+.announcement-severity { color: light-dark(#fff, #141515); }
+.announcement-severity--disrupted { color: #141515; }
+.announcement-severity--notice, .announcement-severity--informational { background: var(--k-ink); color: var(--k-bg); }
+.tag { border-radius: 0; }
+.record-announcement-box .announcement-item, .kit .planned-work, .kit .incident-facts, .modern-issue-detail__calendar { border: 0; }
+.modern-history-filter__menu { box-shadow: none; border: 2px solid var(--k-ink); }
+.modern-history-filter__summary, .modern-history-time { border: 2px solid var(--k-ink); }
+.modern-history-list, .modern-incident-list { border-top: 4px solid var(--k-ink); }
+.issue { margin-inline: -16px; padding-inline: 16px; border-bottom: 0; }
+.issue::after { content: ""; position: absolute; inset: auto 16px 0; height: 1px; background: var(--k-line); }
+.modern-incident__mark { background: none; }
+.modern-incident__mark::before { content: ""; position: absolute; z-index: -1; inset: 3px; background: var(--state, var(--k-notice)); clip-path: var(--shape, circle(50%)); }
+.modern-incident__mark, .record-card__icon { isolation: isolate; }
+.modern-incident__mark { color: var(--k-bg); }
+.modern-incident__mark--disrupted { color: #141515; }
+.modern-incident__mark-icon { width: 17px; height: 17px; stroke-width: 3; }
+.modern-incident__mark--disrupted .modern-incident__mark-icon { display: none; }
+.segmented::before { background: var(--k-ink); }
+.segmented button[aria-pressed="true"] { color: var(--k-bg); }
+.k-footer { border: 0; background: #141515; color: #fffdf9; color-scheme: dark; --k-line: #3a3935; }
+@media (min-width: 1000px) {
+  .status-homepage .k-columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .k-services { position: sticky; top: 24px; align-self: start; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .k-masthead .subscribe-button:hover { background: transparent; color: #141515; box-shadow: inset 0 0 0 3px #141515; }
+  .k-masthead .k-nav a:hover { background: var(--k-hover); }
+  .k-line a:hover .k-line__node { transform: scale(1.25); }
+  .k-line a:hover .k-line__name { text-decoration-color: currentColor; }
+  .issue:hover { background: var(--signal); color: #141515; --k-line: transparent; --k-muted: #141515; --k-notice: #141515; --k-ink: #141515; }
+  .issue:hover .record-card__icon { background: #141515; color: #fff; }
+  .issue:hover .modern-incident__mark--disrupted::before { background: #141515; }
+  .histogram-bar:hover::before { transform: scaleY(1.22); }
+}
+.issue:active { background: #141515; color: #fff; --k-muted: #fff; --k-ink: #fff; }
+@media (max-width: 480px) {
+  .k-line { grid-template-columns: 1fr; gap: 0; }
+  .k-line li { container-type: normal; }
+  .k-line li::before { top: 0; bottom: 0; left: 12px; right: auto; width: 4px; height: auto; }
+  .k-line li:first-child::before { top: 26px; }
+  .k-line li:last-child::before { bottom: auto; width: 4px; height: 26px; }
+  .k-line li:only-child::before { content: none; }
+  .k-line li::after { display: none; }
+  .k-line a { grid-template-columns: 28px 1fr auto; align-items: center; gap: 14px; min-height: 52px; padding: 0; }
+  .k-line__node { margin: 0; }
+  li:not([data-status="ok"]) a::before { top: 7px; }
+}

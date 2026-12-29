@@ -54,11 +54,11 @@
 	{{ else }}
 	<strong>
 		{{ if eq .Params.severity "down" }}
-		<span style="color: {{ .Site.Params.down }}">■ {{ T "thisIsDown" }}</span>
+		<span class="state-down">■ {{ T "thisIsDown" }}</span>
 		{{ else if eq .Params.severity "disrupted" }}
-		<span style="color: {{ .Site.Params.disrupted }}">▲ {{ T "thisIsDisrupted" }}</span>
+		<span class="state-disrupted">▲ {{ T "thisIsDisrupted" }}</span>
 		{{ else }}
-		<span style="color: {{ .Site.Params.notice }}">◆ {{ T "thisIsNotice" }}</span>
+		<span class="state-notice">◆ {{ T "thisIsNotice" }}</span>
 		{{ end }}
 		<br />
 		{{ T "downtimeOngoing" }}

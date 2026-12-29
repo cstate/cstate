@@ -349,3 +349,24 @@
 
 - id: upstreamNotPosted
   translation: "সরবরাহকারী এখনও কিছু জানায়নি।"
+
+- id: overview
+  translation: "সংক্ষিপ্ত বিবরণ"
+
+- id: appearance
+  translation: "চেহারা"
+
+- id: appearanceSystem
+  translation: "সিস্টেম"
+
+- id: appearanceLight
+  translation: "হালকা"
+
+- id: appearanceDark
+  translation: "গাঢ়"
+
+- id: openIncidents
+  translation: "চলমান ঘটনা"
+
+- id: servicesWorking
+  translation: "সচল সেবা"

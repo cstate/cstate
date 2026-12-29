@@ -1,0 +1,11 @@
+{{- /* The path of a part for the skin of this site, or an empty string when only the base part exists.
+     A kit skin looks in its own folder, then in the kit, then in the modern skin. Input: page, and name. */ -}}
+{{- $skin := .page.Site.Params.skin | default "modern" | urlize -}}
+{{- $places := slice $skin -}}
+{{- if eq (partial "skins/kind.html" .page) "kit" -}}{{- $places = slice $skin "kit" "modern" -}}{{- end -}}
+{{- $found := "" -}}{{- $name := .name -}}
+{{- range $places -}}
+  {{- $path := printf "skins/%s/%s.html" . $name -}}
+  {{- if and (not $found) (templates.Exists (printf "partials/%s" $path)) -}}{{- $found = $path -}}{{- end -}}
+{{- end -}}
+{{- return $found -}}

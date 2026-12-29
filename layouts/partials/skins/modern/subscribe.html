@@ -1,0 +1,18 @@
+{{- /* The Subscribe button and its menu. The dialog and the script are in subscribe-dialog.html. */ -}}
+<div class="subscribe-wrapper modern-subscribe">
+  <button type="button" class="subscribe-button modern-subscribe__button" id="modern-subscribe-toggle" aria-expanded="false" aria-controls="modern-subscribe-options">
+    {{ T "subscribe" }}
+  </button>
+  <div class="subscribe-dropdown modern-subscribe__dropdown" id="modern-subscribe-options" role="group" aria-labelledby="modern-subscribe-toggle" hidden>
+    <ul>
+      {{ with .Site.Home.OutputFormats.Get "rss" }}
+        <li><a href="{{ .RelPermalink }}">{{ T "rss" }}</a></li>
+      {{ end }}
+      {{ with .Site.Home.OutputFormats.Get "atom" }}
+        <li><a href="{{ .RelPermalink }}">{{ T "atom" }}</a></li>
+      {{ end }}
+      {{ partial "subscriptions/options.html" . }}
+      <li><button type="button" data-option="api">{{ T "API" }}</button></li>
+    </ul>
+  </div>
+</div>

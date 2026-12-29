@@ -130,6 +130,69 @@ CSTATE_ADMIN_TEST_MODULES="$admin_tools" node scripts/verify-admin-records.mjs
 
 `scripts/verify-admin-browser.mjs` exercises the actual Decap bundle through list/edit/Publish with every request intercepted and writes limited to an in-memory repository. Supply `CSTATE_PLAYWRIGHT_MODULE`, `CSTATE_ADMIN_TEST_MODULES`, `CSTATE_ADMIN_CMS_BUNDLE` (a cached `decap-cms.js`), and `CSTATE_ADMIN_YAML_BROWSER` (the pinned YAML browser build). CI downloads the same Decap major version used by the admin and runs this proof. Set `CSTATE_ADMIN_SCREENSHOT` to save its final editor screenshot.
 
+## Skins
+
+Set `params.skin`. The list is in `data/skins.yml`.
+
+| `skin` | Look | Demo |
+|---|---|---|
+| `modern` | The default. One calm column, ink on warm paper. | [Open](https://cstate.app/demos/v7/) |
+| `signal` | A flat orange poster with every service on one line. | [Open](https://cstate.app/demos/signal/) |
+| `aspirational` | A dashboard of tiles with live counts, side by side. | [Open](https://cstate.app/demos/aspirational/) |
+| `geometric` | Strict modules, thick rules and primary colours. | [Open](https://cstate.app/demos/geometric/) |
+| `editorial` | A printed ledger. Serif type, dates in the margin, no icons. | [Open](https://cstate.app/demos/editorial/) |
+| `porcelain` | White glaze and cobalt. Soft cards with quiet depth. | [Open](https://cstate.app/demos/porcelain/) |
+| `uncascade` | Dark and sharp. Large type, thin rules, a wide table. | [Open](https://cstate.app/demos/uncascade/) |
+| `classic` | The look of cState v6 and before. | [Open](https://cstate.app/demos/classic/) |
+
+The other skins have their own state colours. They do not read `ok`, `disrupted`, `down` and `notice` from the configuration. Badges still do.
+
+To change a colour or a font, set `enableCustomHTML: true` and put CSS variables in `layouts/partials/custom/meta.html`:
+
+```html
+<style>
+  :root {
+    --k-ok: light-dark(#0a7d3c, #5fcf8f);
+    --k-down: light-dark(#b3261e, #ff8a80);
+    --k-accent: light-dark(#5b21b6, #c4b5fd);
+    --k-font: "Inter", sans-serif;
+  }
+</style>
+```
+
+`light-dark()` takes the light value first. The variables are `--k-bg`, `--k-surface`, `--k-ink`, `--k-muted`, `--k-line`, `--k-accent`, `--k-ok`, `--k-disrupted`, `--k-down`, `--k-notice`, `--k-font`, `--k-display`, `--k-width` and `--k-radius`. `modern` and `classic` do not use them.
+
+### Light, dark or the choice of the visitor
+
+A page follows the system of the visitor. `uncascade` starts dark. Six skins have a switch in the footer, and the browser remembers the choice. `modern` and `classic` always follow the system.
+
+```yml
+params:
+  appearance: light   # light, dark or system
+```
+
+### A logo in one colour
+
+A white logo is hard to see on a light page. If your logo is one flat colour, the skin can draw it in black or white to suit the background. `classic` shows the file as it is.
+
+```yml
+params:
+  logoOneColor: true
+```
+
+### How a skin is built
+
+`modern` and `classic` have their own templates. Every other skin sits on the kit in `layouts/partials/skins/kit/`: shared parts (masthead, tabs, segmented controls, service rows, history, footer) and base CSS in the layer `kit`. The CSS of a skin is outside a layer, so it always wins over the kit.
+
+To make your own skin, no edit in the theme is necessary:
+
+1. Create `layouts/partials/skins/<name>/skin.css.html` in your site. This file makes `<name>` a kit skin.
+2. Set the `--k-*` variables in it, then add only the rules that differ.
+3. To replace a part, add a file with the same path as in the kit, such as `skins/<name>/hero.html`. `layouts/partials/skins/find.html` looks in your folder first, then in the kit, then in `modern`.
+4. Set `params.skin: <name>`.
+
+Fonts are in `assets/skins/fonts/` under the SIL Open Font License. A build copies only the files that its skin uses.
+
 ## Ecosystem verification
 
 Run the package-defined tests from each sibling repository root. Each v7 compatibility verifier reads `cstate/test/fixtures/v7-index.json` by default and may be pointed elsewhere with `CSTATE_V7_FIXTURE`.
@@ -151,7 +214,7 @@ Run `npm ci --ignore-scripts` before the CLI and MonitorBot suites. Their CI mat
 - A future-dated experiment is treated as starting soon until its date, even when authored with `state: active`.
 - `pin: true` creates a contextual homepage notice above components in every history mode but never changes operational status.
 - Component availability is calculated from the merged duration of published `down` intervals in the displayed 60-day window. It is not active monitoring or an SLA claim.
-- The default modern skin uses system fonts and performs no Google Fonts request.
+- No skin loads a font from another site. `modern` and `classic` use system fonts, the other skins bring their own files.
 - Consumers must tolerate additional record kinds and fields while preserving the v7.0/API 2.1 required fields.
 
 ## MonitorBot deployment contract

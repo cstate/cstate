@@ -12,7 +12,7 @@
 {{ $showComponentUptimePercent := not $hideComponentUptimePercent }}
 
 {{ if $uptimeHistogramEnabled }}
-<div class="history-span hide-without-js" role="group" aria-label="{{ T "historySpan" }}">
+<div class="history-span segmented hide-without-js" role="group" aria-label="{{ T "historySpan" }}">
 	{{ range slice 30 60 90 365 }}<button type="button" value="{{ . }}" aria-pressed="{{ eq . 60 }}">{{ T "spanDays" (dict "Count" .) }}</button>{{ end }}
 </div>
 {{ end }}
@@ -31,7 +31,7 @@
 			{{ $categoryAffected = $categoryAffected | append .name }}
 		{{ end }}
 		{{ $categoryExperiments := partial "experiments/for-affected.html" (dict "page" $ "affected" $categoryAffected) }}
-		{{ $skin := $.Site.Params.skin | default "modern" | urlize }}
+		{{ $skin := cond (eq (partial "skins/kind.html" $) "classic") "classic" "modern" }}
 		{{ if not .untitled }}
 		<div class="bold padding category__head"><button type="button" class="category__toggle" aria-expanded="{{ if .closed }}false{{ else }}true{{ end }}" aria-controls="category-{{ .name | urlize }}-components" onclick="toggleCategoryHead(this)">
 			<span class="hide-without-js">
@@ -73,7 +73,7 @@
 					{{ if eq $skin "modern" }}
 						{{ partial "skins/modern/icon" (dict "name" "flask" "class" "category-experiment__icon" "label" $categoryExperiments.label) }}
 					{{ else }}
-						<span aria-hidden="true">[exp]</span>
+						{{ partial "skins/modern/icon" (dict "name" "flask" "class" "component-experiment__icon") }}
 					{{ end }}
 				</a>
 			{{ end }}
@@ -213,7 +213,7 @@
 							{{ if eq $skin "modern" }}
 								{{ partial "skins/modern/icon" (dict "name" "flask" "class" "component-experiment__icon" "label" $componentExperiments.label) }}
 							{{ else }}
-								<span aria-hidden="true">[exp]</span>
+								{{ partial "skins/modern/icon" (dict "name" "flask" "class" "component-experiment__icon") }}
 							{{ end }}
 						</a>
 						{{ end }}
@@ -287,7 +287,7 @@
 
 {{ if or $uptimeHistogramEnabled $showComponentUptimePercent }}
 <!-- HISTOGRAM STYLES -->
-{{ if $uptimeHistogramEnabled }}
+{{ if and $uptimeHistogramEnabled (ne (partial "skins/kind.html" .) "kit") }}
 <style>
 	.histogram-container {
 		width: 100%;

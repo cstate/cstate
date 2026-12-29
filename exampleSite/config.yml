@@ -331,13 +331,26 @@ params:
 
   # Which visual skin should cState use?
   #
-  # `modern` is the redesigned default skin with softer surfaces,
-  # rounded corners, subtle shadows, and newer CSS effects.
-  # `classic` keeps the original minimal style.
+  # `modern`        the default: one calm column, ink on warm paper
+  # `signal`        a flat orange poster, every service on one line
+  # `aspirational`  bright tiles in an orange frame
+  # `geometric`     circle, triangle, square and heavy black rules
+  # `editorial`     the front page of a newspaper, in serif type
+  # `porcelain`     blue glaze on white tiles
+  # `uncascade`     dark, light type, wide rows
+  # `classic`       cState v6 and before
   #
   # Default: `modern`
-  # STRING; `classic`, `modern`
+  # STRING; a name from the list above
   skin: modern
+
+  # Which look should visitors see first? Without this line, the page
+  # follows the visitor's system. Visitors can switch it in the footer.
+  # `modern` and `classic` always follow the system.
+  #
+  # Default: the system, or the choice of the skin (`uncascade`: `dark`)
+  # STRING; `light`, `dark`, `system`
+  # appearance: system
 
   # Should we show the logo or the title
   # of the status page?
@@ -355,6 +368,14 @@ params:
   # Recommended: png, bmp, jpg, or gif
   # for best browser support!
   logo: https://uncascade.com/logo.svg
+
+  # Is the logo one flat colour? Then the skin draws it in black on
+  # light backgrounds and in white on dark ones. `classic` shows the
+  # file as it is, on the brand colour.
+  #
+  # Default: `false`
+  # BOOLEAN; `true`, `false`
+  logoOneColor: true
 
   # Where is the favicon? An address or a path
   # on this site. Without it, browsers use

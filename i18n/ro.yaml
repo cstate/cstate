@@ -282,3 +282,24 @@
 
 - id: upstreamNotPosted
   translation: "Furnizorul nu a anunțat încă nimic."
+
+- id: overview
+  translation: "Prezentare generală"
+
+- id: appearance
+  translation: "Aspect"
+
+- id: appearanceSystem
+  translation: "Sistem"
+
+- id: appearanceLight
+  translation: "Luminos"
+
+- id: appearanceDark
+  translation: "Întunecat"
+
+- id: openIncidents
+  translation: "Incidente deschise"
+
+- id: servicesWorking
+  translation: "Servicii funcționale"

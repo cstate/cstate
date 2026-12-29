@@ -1,0 +1,56 @@
+<script>
+  (function () {
+    // The marker behind the pressed button of every segmented control.
+    document.querySelectorAll('.segmented').forEach(function (group) {
+      function place() {
+        var on = group.querySelector('[aria-pressed="true"]');
+        group.toggleAttribute('data-none', !on);
+        if (!on || !on.offsetWidth) return;
+        group.style.setProperty('--at', on.offsetLeft + 'px');
+        group.style.setProperty('--size', on.offsetWidth + 'px');
+      }
+      new MutationObserver(place).observe(group, { subtree: true, attributeFilter: ['aria-pressed'] });
+      if (window.ResizeObserver) new ResizeObserver(place).observe(group);
+      place();
+      // The first position is not a movement.
+      requestAnimationFrame(function () { requestAnimationFrame(function () { group.setAttribute('data-ready', ''); }); });
+      // Arrow keys go from choice to choice.
+      group.addEventListener('keydown', function (event) {
+        var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (!step) return;
+        var buttons = Array.from(group.querySelectorAll('button')), next = buttons[buttons.indexOf(document.activeElement) + step];
+        if (next) { event.preventDefault(); next.focus(); }
+      });
+    });
+    function press(group, value) {
+      group.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.value === value)); });
+    }
+
+    // Light, dark, or like the system.
+    var appearance = document.querySelector('[data-appearance-switch]'), root = document.documentElement;
+    if (appearance) {
+      press(appearance, root.dataset.appearance || 'system');
+      appearance.addEventListener('click', function (event) {
+        var button = event.target.closest('button'); if (!button) return;
+        if (button.value === 'system') delete root.dataset.appearance; else root.dataset.appearance = button.value;
+        try { localStorage.setItem('cstate-appearance', button.value); } catch (error) { /* It counts for this page. */ }
+        press(appearance, button.value);
+      });
+    }
+
+    // The history tabs set the type filter, and the type filter sets the tabs.
+    var tabs = document.querySelector('[data-history-tabs]');
+    if (tabs) {
+      var boxes = Array.from(document.querySelectorAll('[data-history-type-filter]'));
+      var fits = function (box, value) { return value === 'all' || (box.value === 'incident') === (value === 'incident'); };
+      tabs.addEventListener('click', function (event) {
+        var button = event.target.closest('button'); if (!button) return;
+        boxes.forEach(function (box) { box.checked = fits(box, button.value); });
+        boxes[0].dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      document.addEventListener('change', function (event) {
+        if (!event.target.matches('[data-history-type-filter]')) return;
+        press(tabs, ['all', 'incident', 'record'].find(function (value) { return boxes.every(function (box) { return box.checked === fits(box, value); }); }) || '');
+      });
+    }
+  })();
+</script>

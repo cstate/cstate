@@ -350,3 +350,24 @@
 
 - id: upstreamNotPosted
   translation: "Wala pang post ang provider."
+
+- id: overview
+  translation: "Pangkalahatan"
+
+- id: appearance
+  translation: "Hitsura"
+
+- id: appearanceSystem
+  translation: "System"
+
+- id: appearanceLight
+  translation: "Maliwanag"
+
+- id: appearanceDark
+  translation: "Madilim"
+
+- id: openIncidents
+  translation: "Mga bukas na insidente"
+
+- id: servicesWorking
+  translation: "Mga gumaganang serbisyo"

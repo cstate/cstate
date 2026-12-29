@@ -1,0 +1,8 @@
+{{ $headline := partial "index/headline.html" . }}
+<section class="k-hero" data-status="{{ $headline.severity }}" aria-label="{{ $headline.text }}">
+  <div class="k-wrap k-hero__inner">
+    <h1 class="k-hero__title">{{ $headline.text }}</h1>
+    {{ partial "skins/kit/ui/service-line.html" . }}
+    {{ partial "skins/kit/ui/updated.html" . }}
+  </div>
+</section>

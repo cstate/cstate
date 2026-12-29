@@ -1,0 +1,2 @@
+{{- $icon := index (dict "ok" "check" "down" "x" "disrupted" "alert-triangle" "notice" "info-mark") . -}}
+<span class="k-mark" data-status="{{ . }}" aria-hidden="true">{{ partial "skins/modern/icon" (dict "name" $icon "class" "k-icon") }}</span>

@@ -4,7 +4,8 @@
 {{- $downColor := partial "color/normalize.html" (dict "color" .Site.Params.down "fallback" "#e60000") -}}
 {{- $noticeColor := partial "color/normalize.html" (dict "color" .Site.Params.notice "fallback" "#24478f") -}}
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale }}" class="no-js">
+{{- $appearance := partial "skins/appearance.html" . }}
+<html lang="{{ .Site.Language.Locale }}" class="no-js" {{ if in (slice "light" "dark") $appearance }}{{ printf `data-appearance="%s"` $appearance | safeHTMLAttr }}{{ end }}>
   <head>
     <!-- Basics -->
     <meta charset="utf-8">
@@ -43,8 +44,10 @@
     </script>
     <!-- Sources -->
     {{- $skin := .Site.Params.skin | default "modern" | urlize -}}
-    {{ if eq $skin "modern" }}
-    {{ end }}
+    {{- $kind := partial "skins/kind.html" . -}}
+    {{ if eq $kind "kit" }}
+    {{ partial "skins/kit/head.html" . }}
+    {{ else }}
     <style>
     html, body {
       margin: 0;
@@ -4118,7 +4121,6 @@
     .subscribe-dropdown button[data-option]:focus-visible{outline:2px solid #315dcc;outline-offset:-2px}
     .skin-modern .component[data-status="down"] .component-status,.skin-modern .category__head[data-status="down"] .category-status,.skin-modern .modern-incident__status--down,.skin-modern .announcement-box--down .announcement-severity{color:#b42339}
     .skin-modern .modern-incident__status--disrupted,.skin-modern .announcement-box--disrupted .announcement-severity{color:#9a4400}
-    body:not(.skin-modern) .subscribe-button{background:#b42339;color:#fff}
 
     {{ if not .Site.Params.disableDarkMode }}
       /**
@@ -4330,7 +4332,9 @@
     .skin-modern .announcement-box[data-announcement-severity] .announcement-item { border-left-color: var(--announcement-color); }
     .announcement-severity { color: var(--announcement-color); font-weight: 700; }
     {{ if eq $skin "modern" }}{{ partial "skins/modern/look.css.html" . | safeCSS }}{{ end }}
+    {{ if eq $kind "classic" }}{{ partial "skins/classic/look.css.html" . | safeCSS }}{{ end }}
     </style>
+    {{ end }}
     {{ if .Site.Params.enableCustomHTML }}
       {{ partial "custom/meta" . }}
     {{ end }}

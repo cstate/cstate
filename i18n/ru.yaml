@@ -352,3 +352,24 @@
 
 - id: upstreamNotPosted
   translation: "Поставщик пока ничего не сообщил."
+
+- id: overview
+  translation: "Обзор"
+
+- id: appearance
+  translation: "Оформление"
+
+- id: appearanceSystem
+  translation: "Как в системе"
+
+- id: appearanceLight
+  translation: "Светлое"
+
+- id: appearanceDark
+  translation: "Тёмное"
+
+- id: openIncidents
+  translation: "Открытые инциденты"
+
+- id: servicesWorking
+  translation: "Работающие сервисы"

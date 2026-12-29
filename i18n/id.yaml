@@ -351,3 +351,24 @@
 
 - id: upstreamNotPosted
   translation: "Penyedia belum mengumumkan apa pun."
+
+- id: overview
+  translation: "Ringkasan"
+
+- id: appearance
+  translation: "Tampilan"
+
+- id: appearanceSystem
+  translation: "Sistem"
+
+- id: appearanceLight
+  translation: "Terang"
+
+- id: appearanceDark
+  translation: "Gelap"
+
+- id: openIncidents
+  translation: "Insiden terbuka"
+
+- id: servicesWorking
+  translation: "Layanan berjalan"

@@ -1,0 +1,9 @@
+{{- /* What works now, in one sentence. A skin can replace this part to say it in its own way. */ -}}
+{{ $headline := partial "index/headline.html" . }}
+<section class="k-hero" data-status="{{ $headline.severity }}" aria-label="{{ $headline.text }}">
+  <div class="k-wrap k-hero__inner">
+    {{ partial "skins/kit/ui/mark.html" $headline.severity }}
+    <h1 class="k-hero__title">{{ $headline.text }}</h1>
+    {{ partial "skins/kit/ui/updated.html" . }}
+  </div>
+</section>

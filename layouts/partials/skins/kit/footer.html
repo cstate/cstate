@@ -1,0 +1,38 @@
+{{ if .Site.Params.enableCustomHTML }}{{ partial "custom/above-footer" . }}{{ end }}
+{{ $records := where .Site.RegularPages "Section" "in" (partial "records/sections.html" .) }}
+<footer class="k-footer">
+  <div class="k-wrap k-footer__inner">
+    <div class="k-footer__about">
+      <p class="k-footer__title">{{ .Site.Title }}</p>
+      {{ with .Site.Params.description }}<p class="k-footer__description">{{ . | markdownify }}</p>{{ end }}
+    </div>
+    <div class="k-footer__groups">
+      {{ if and (not .Site.Params.disableIncidentHistory) (ne .Site.Params.footer "compact") }}
+        <nav aria-labelledby="footer-history"><h2 id="footer-history">{{ T "history" }}</h2>
+          <a href="{{ "issues/" | relURL }}">{{ T "incidents" }}</a>
+          {{ if $records }}<a href="{{ "records/" | relURL }}">{{ T "records" }}</a>{{ end }}
+        </nav>
+        <nav aria-labelledby="footer-subscribe"><h2 id="footer-subscribe">{{ T "subscribe" }}</h2>
+          {{ $feed := cond (and (not .IsHome) (ne (.OutputFormats.Get "rss") nil)) . .Site.Home }}
+          {{ with $feed.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}{{ if not $.IsHome }}{{ if ne $feed $.Site.Home }} ({{ $.Title }}){{ end }}{{ end }}</a>{{ end }}
+          {{ with .Site.Home.OutputFormats.Get "atom" }}<a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
+          {{ with .Site.Home.OutputFormats.Get "calendar" }}<a href="{{ "maintenance.ics" | relURL }}">{{ T "maintenanceCalendar" }}</a>{{ end }}
+          {{ with .Site.Home.OutputFormats.Get "json" }}<a href="{{ .Permalink }}">{{ T "API" }}</a>{{ end }}
+        </nav>
+      {{ end }}
+      {{ with .Site.Params.footerLinks }}
+        <nav aria-labelledby="footer-links"><h2 id="footer-links">{{ T "footerResources" }}</h2>
+          {{ range . }}{{ if and .name .link }}<a href="{{ .link | safeURL }}">{{ .name }}</a>{{ end }}{{ end }}
+        </nav>
+      {{ end }}
+    </div>
+    <div class="k-footer__bar">
+      {{ partial "skins/kit/ui/powered-by.html" . }}
+      <small>&copy; {{ .Site.Title }}, {{ now.Year }}</small>
+      {{ partial "skins/kit/ui/appearance.html" . }}
+      <a href="#" class="k-footer__top">{{ T "backToTop" }}{{ partial "skins/modern/icon" (dict "name" "arrow-up" "class" "k-icon") }}</a>
+    </div>
+  </div>
+</footer>
+{{ partial "skins/kit/script.html" . }}
+{{ if .Site.Params.enableCustomHTML }}{{ partial "custom/below-footer" . }}{{ end }}

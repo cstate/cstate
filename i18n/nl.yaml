@@ -347,3 +347,24 @@
 
 - id: upstreamNotPosted
   translation: "De leverancier heeft nog niets gemeld."
+
+- id: overview
+  translation: "Overzicht"
+
+- id: appearance
+  translation: "Weergave"
+
+- id: appearanceSystem
+  translation: "Systeem"
+
+- id: appearanceLight
+  translation: "Licht"
+
+- id: appearanceDark
+  translation: "Donker"
+
+- id: openIncidents
+  translation: "Open incidenten"
+
+- id: servicesWorking
+  translation: "Werkende diensten"

@@ -8,17 +8,15 @@
 {{ $isDown := where $active "Params.severity" "=" "down" }}
 
   <body class="issues single issue-severity-{{ .Params.severity | default "notice" | urlize }} {{ partial "body-class" . }}">
-{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+{{ if ne (partial "skins/kind.html" .) "classic" }}{{ partial "skin-partial" (dict "page" . "name" "page-header") }}{{ end }}
 <main id="main">
     <div class="contain">
       <a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
     </div>
 
     <div class="contain">
-      {{ $skin := .Site.Params.skin | default "modern" | urlize }}
-      {{ $skinIssue := printf "partials/skins/%s/issues/issue.html" $skin }}
-      {{ if templates.Exists $skinIssue }}
-        {{ partial (printf "skins/%s/issues/issue.html" $skin) . }}
+      {{ with partial "skins/find.html" (dict "page" . "name" "issues/issue") }}
+        {{ partial . $ }}
       {{ else }}
         {{ .Render "issue" }}
       {{ end }}

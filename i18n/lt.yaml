@@ -462,3 +462,24 @@
 
 - id: upstreamNotPosted
   translation: "Jie dar nieko nepaskelbė."
+
+- id: overview
+  translation: "Apžvalga"
+
+- id: appearance
+  translation: "Išvaizda"
+
+- id: appearanceSystem
+  translation: "Pagal sistemą"
+
+- id: appearanceLight
+  translation: "Šviesi"
+
+- id: appearanceDark
+  translation: "Tamsi"
+
+- id: openIncidents
+  translation: "Neišspręsti incidentai"
+
+- id: servicesWorking
+  translation: "Veikiančios paslaugos"

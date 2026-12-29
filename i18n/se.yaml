@@ -347,3 +347,24 @@
 
 - id: upstreamNotPosted
   translation: "Leverantören har inte meddelat något än."
+
+- id: overview
+  translation: "Översikt"
+
+- id: appearance
+  translation: "Utseende"
+
+- id: appearanceSystem
+  translation: "System"
+
+- id: appearanceLight
+  translation: "Ljust"
+
+- id: appearanceDark
+  translation: "Mörkt"
+
+- id: openIncidents
+  translation: "Öppna incidenter"
+
+- id: servicesWorking
+  translation: "Tjänster i drift"

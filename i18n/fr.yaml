@@ -350,3 +350,24 @@
 
 - id: upstreamNotPosted
   translation: "Le fournisseur n’a encore rien annoncé."
+
+- id: overview
+  translation: "Vue d’ensemble"
+
+- id: appearance
+  translation: "Apparence"
+
+- id: appearanceSystem
+  translation: "Système"
+
+- id: appearanceLight
+  translation: "Clair"
+
+- id: appearanceDark
+  translation: "Sombre"
+
+- id: openIncidents
+  translation: "Incidents ouverts"
+
+- id: servicesWorking
+  translation: "Services en marche"

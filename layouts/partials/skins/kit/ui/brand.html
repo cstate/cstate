@@ -1,0 +1,4 @@
+{{- /* The logo or the name of the site, as a link to the home page. */ -}}
+<a href="{{ .Site.BaseURL }}" class="k-brand">
+  {{- if .Site.Params.useLogo -}}<img src="{{ relURL .Site.Params.logo }}" alt="{{ .Site.Title }}"{{ if .Site.Params.logoOneColor }} class="logo-one-color"{{ end }}>{{- else -}}{{ .Site.Title }}{{- end -}}
+</a>

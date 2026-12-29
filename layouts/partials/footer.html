@@ -1,7 +1,5 @@
-{{- $skin := .Site.Params.skin | default "modern" | urlize -}}
-{{- $skinFooter := printf "partials/skins/%s/footer.html" $skin -}}
-{{- if templates.Exists $skinFooter -}}
-  {{ partial (printf "skins/%s/footer.html" $skin) . }}
+{{- with partial "skins/find.html" (dict "page" . "name" "footer") -}}
+  {{ partial . $ }}
 {{- else -}}
 {{ if .Site.Params.enableCustomHTML }}
   {{ partial "custom/above-footer" . }}
@@ -16,14 +14,13 @@
     <p>{{ .Site.Params.description | markdownify }}</p>
 
     <!-- Please keep this one around to help cState grow <3 -->
-    <small class="footer__copyright faded">{{ T "poweredBy" }} <a href="https://cstate.app/"><b>cState</b></a></small>
+    <a class="classic-powered" href="https://cstate.app/">{{ T "poweredBy" }} {{ partial "cstate-logo.html" . }}</a>
 
     {{ if not .Site.Params.disableIncidentHistory }}
       <hr>
 
       <p class="hinted">
         <small>
-          ⚡
           {{ T "subscribe" }} —
           {{ with $.Site.Home.OutputFormats.Get "rss" }}
             <a href="{{ .Permalink }}" class="no-underline">{{ T "rss" }} {{ T "toAllUpdates" }}</a>

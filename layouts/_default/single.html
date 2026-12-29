@@ -1,6 +1,6 @@
 {{ partial "meta" . }}
   <body class="default single {{ partial "body-class" . }}">
-{{ if eq (.Site.Params.skin | default "modern" | urlize) "modern" }}{{ partial "skins/modern/page-header.html" . }}{{ end }}
+{{ if ne (partial "skins/kind.html" .) "classic" }}{{ partial "skin-partial" (dict "page" . "name" "page-header") }}{{ end }}
 <main id="main">
     <div class="contain">
       <a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
@@ -8,13 +8,7 @@
       <div class="padding"></div>
 
       {{ if partial "records/is-section.html" .Section }}
-        {{ $skin := .Site.Params.skin | default "modern" | urlize }}
-        {{ $skinRecordArticle := printf "partials/skins/%s/records/article.html" $skin }}
-        {{ if templates.Exists $skinRecordArticle }}
-          {{ partial (printf "skins/%s/records/article.html" $skin) . }}
-        {{ else }}
-          {{ partial "records/article.html" . }}
-        {{ end }}
+        {{ partial "skin-partial" (dict "page" . "name" "records/article") }}
       {{ else }}
         {{ .Content }}
       {{ end }}

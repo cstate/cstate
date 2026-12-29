@@ -44,12 +44,13 @@ try {
       '--baseURL', 'https://status.example/status/', '--destination', output, '--cleanDestinationDir'], { stdio: 'pipe' });
     return fs.readFileSync(path.join(output, 'index.html'), 'utf8');
   }
-  for (const skin of ['classic', 'modern']) {
+  const skins = [...fs.readFileSync(path.join(root, 'data/skins.yml'), 'utf8').matchAll(/^- id: (\S+)/gm)].map(match => match[1]);
+  for (const skin of skins) {
     overlay.params.skin = skin;
     const home = build();
     const severities = [...home.matchAll(/data-announcement-severity="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(severities, ['down', 'disrupted', 'notice', 'informational'], `${skin} must order and deduplicate announcements`);
-    assert.equal(home.split('Support hours updated →').length - 1, 1, `${skin} must not duplicate an unresolved informational post`);
+    assert.equal([...home.matchAll(/Support hours updated(?:\s|&nbsp;)*(?:<span[^>]*>)?\s*→/g)].length, 1, `${skin} must not duplicate an unresolved informational post`);
     assert.match(home, /application\/atom\+xml/);
   }
   const generated = JSON.parse(fs.readFileSync(path.join(output, `issues/${draft.filename.slice(0, -3)}/index.json`)));

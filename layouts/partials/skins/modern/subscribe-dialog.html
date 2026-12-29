@@ -1,0 +1,184 @@
+<div id="modal-overlay" class="modern-modal-overlay" hidden></div>
+<div class="subscribe-modal modern-subscribe-modal" id="modern-subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="modern-subscribe-modal-title" aria-describedby="modern-subscribe-modal-content" tabindex="-1" hidden>
+  <button type="button" class="subscribe-modal__close modern-subscribe-modal__close" aria-label="{{ T "close" }}">×</button>
+  <h2 class="subscribe-modal__title" id="modern-subscribe-modal-title"></h2>
+  <div class="subscribe-modal__content" id="modern-subscribe-modal-content"></div>
+  <div class="subscribe-modal__actions"></div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const subscribeButton = document.querySelector('.modern-subscribe .subscribe-button');
+    const subscribeDropdown = document.querySelector('.modern-subscribe .subscribe-dropdown');
+    const subscribeWrapper = document.querySelector('.modern-subscribe');
+    const subscribeModal = document.querySelector('.subscribe-modal');
+    const modalCloseBtn = document.querySelector('.subscribe-modal__close');
+    const modalTitle = document.querySelector('.subscribe-modal__title');
+    const modalContent = document.querySelector('.subscribe-modal__content');
+    const modalActions = document.querySelector('.subscribe-modal__actions');
+    const modalOverlay = document.getElementById('modal-overlay');
+
+    if (!subscribeButton || !subscribeDropdown || !subscribeWrapper || !subscribeModal || !modalOverlay || !modalCloseBtn) return;
+
+    // The status stack is intentionally isolated; portal the dialog so it can cover the full page.
+    document.body.appendChild(modalOverlay);
+    document.body.appendChild(subscribeModal);
+
+    function subscribeItems() {
+      return Array.prototype.slice.call(subscribeDropdown.querySelectorAll('a[href], button:not([disabled])'));
+    }
+
+    function setSubscribeOpen(isOpen, options) {
+      subscribeDropdown.hidden = !isOpen;
+      subscribeButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+      if (isOpen && options && options.focusItem) {
+        const items = subscribeItems();
+        const item = options.focusLast ? items[items.length - 1] : items[0];
+        if (item) window.requestAnimationFrame(function () { item.focus(); });
+      }
+
+      if (!isOpen && options && options.restoreFocus) {
+        subscribeButton.focus();
+      }
+    }
+
+    function showModal() {
+      modalOverlay.hidden = false;
+      subscribeModal.hidden = false;
+      document.body.classList.add('modal-open');
+      window.requestAnimationFrame(function () { modalCloseBtn.focus(); });
+    }
+
+    function hideModal(options) {
+      modalOverlay.hidden = true;
+      subscribeModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (!options || options.restoreFocus !== false) subscribeButton.focus();
+    }
+
+    function setModal(title, content, action) {
+      modalTitle.textContent = title;
+      modalContent.innerHTML = content;
+      modalActions.innerHTML = action || '';
+      showModal();
+    }
+
+    subscribeButton.addEventListener('click', function () {
+      setSubscribeOpen(subscribeDropdown.hidden);
+    });
+
+    subscribeDropdown.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href]');
+      if (link) {
+        setSubscribeOpen(false);
+        return;
+      }
+
+      const item = event.target.closest('button[data-option]');
+      if (!item) return;
+      setSubscribeOpen(false);
+
+      switch (item.getAttribute('data-option')) {
+        case 'subscriptions':
+          setModal('{{ T "subscribe" }}', '', '');
+          modalContent.append(document.getElementById('cstate-subscription-template').content.cloneNode(true));
+          break;
+        case 'api':
+          var apiUrl = new URL({{ "index.json" | relURL }}, window.location.href).href;
+          setModal('{{ T "API" }}', '<p>{{ T "APIdescription" }}</p><p><code class="modern-api-url"></code></p>', '<button type="button" class="btn btn--primary" data-copy-api>{{ T "copy" }}</button> <a href="https://github.com/cstate/cstate/wiki/API" target="_blank" rel="noopener noreferrer" class="btn">{{ T "readDocumentation" }}<span class="sr-only"> ({{ T "opensInNewTab" }})</span></a><p>{{ T "APIdisclaimer" }}</p>');
+          modalContent.querySelector('.modern-api-url').textContent = apiUrl;
+          modalActions.querySelector('[data-copy-api]').addEventListener('click', function (event) {
+            var button = event.currentTarget;
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(apiUrl).then(function () { button.textContent = '{{ T "copied" }}'; });
+          });
+          break;
+        default:
+          setModal(item.textContent.trim(), '<p>{{ T "subscribeDescription" }}</p>', '<button type="button" class="btn btn--primary">{{ T "copy" }}</button><p class="small-text">{{ T "embedDisclaimer" }}</p>');
+      }
+    });
+
+    subscribeWrapper.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !subscribeDropdown.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        setSubscribeOpen(false, { restoreFocus: true });
+        return;
+      }
+
+      if (event.target === subscribeButton && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        event.preventDefault();
+        setSubscribeOpen(true, {
+          focusItem: true,
+          focusLast: event.key === 'ArrowUp'
+        });
+        return;
+      }
+
+      if (!subscribeDropdown.contains(event.target) || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      const items = subscribeItems();
+      const currentIndex = items.indexOf(document.activeElement);
+      if (currentIndex === -1 || !items.length) return;
+      event.preventDefault();
+      let nextIndex = currentIndex;
+      if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % items.length;
+      if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + items.length) % items.length;
+      if (event.key === 'Home') nextIndex = 0;
+      if (event.key === 'End') nextIndex = items.length - 1;
+      items[nextIndex].focus();
+    });
+
+    subscribeWrapper.addEventListener('focusout', function (event) {
+      if (!subscribeWrapper.contains(event.relatedTarget)) {
+        setSubscribeOpen(false);
+      }
+    });
+
+    modalCloseBtn.addEventListener('click', function () { hideModal(); });
+    modalOverlay.addEventListener('click', function () { hideModal(); });
+
+    document.addEventListener('pointerdown', function (event) {
+      if (!subscribeWrapper.contains(event.target)) {
+        setSubscribeOpen(false);
+      }
+    }, true);
+
+    document.addEventListener('keydown', function (event) {
+      if (subscribeModal.hidden) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        hideModal();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = [];
+      function collect(root) {
+        Array.prototype.forEach.call(root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'), function (element) {
+          if (element.getClientRects().length) focusable.push(element);
+        });
+        Array.prototype.forEach.call(root.querySelectorAll('*'), function (element) { if (element.shadowRoot) collect(element.shadowRoot); });
+      }
+      collect(subscribeModal);
+      if (!focusable.length) {
+        event.preventDefault();
+        subscribeModal.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      let active = document.activeElement;
+      while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  });
+</script>

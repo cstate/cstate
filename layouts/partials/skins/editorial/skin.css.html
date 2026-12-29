@@ -1,0 +1,114 @@
+{{- partial "skins/kit/font.html" (dict "family" "Literata" "weight" "200 900" "files" (dict "cyrillic" "literata-cyrillic-opsz-normal" "latin-ext" "literata-latin-ext-opsz-normal" "latin" "literata-latin-opsz-normal")) -}}
+{{- partial "skins/kit/font.html" (dict "family" "Literata" "weight" "200 900" "style" "italic" "files" (dict "cyrillic" "literata-cyrillic-opsz-italic" "latin-ext" "literata-latin-ext-opsz-italic" "latin" "literata-latin-opsz-italic")) }}
+/* Editorial: a printed ledger. Rules and type do the work. No icons, no boxes, dates in the margin. */
+:root {
+  --k-font: "Literata", Georgia, serif;
+  --k-bg: light-dark(#f7f1e5, #1c1613);
+  --k-surface: light-dark(#fcf8ef, #261e1a);
+  --k-hover: light-dark(#ece2d0, #332822);
+  --k-ink: light-dark(#261c18, #f1e7d8);
+  --k-muted: light-dark(#6a594f, #b8a797);
+  --k-line: light-dark(#c9bba7, #4a3c34);
+  --k-accent: light-dark(#5b232b, #e2a1a6);
+  --k-on-accent: light-dark(#fcf8ef, #1c1613);
+  --k-ok: light-dark(#2d684c, #86c5a2);
+  --k-disrupted: light-dark(#9a5412, #e6ad6a);
+  --k-down: light-dark(#a02f37, #f08f8f);
+  --k-notice: light-dark(#3f5273, #a9bbdc);
+  --k-unknown: light-dark(#ddd0bb, #41352e);
+  --k-title: italic 500 clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem)/1.15 var(--k-display);
+  --k-radius: 0px;
+  --k-control: 2px;
+  --k-pad: 20px;
+  --k-bar: 26px;
+  --k-bar-gap: 1px;
+  --k-bar-radius: 0;
+  --k-width: 860px;
+}
+body.kit { font-optical-sizing: auto; font-variant-numeric: oldstyle-nums; }
+.ed-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px 0; color: var(--k-muted); font-size: .9375rem; }
+.subscribe-button { min-height: 40px; background: none; color: var(--k-accent); padding-inline: 0; font-weight: 500; font-style: italic; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; transition: text-underline-offset .2s var(--k-out), color .16s; }
+.k-brand { display: block; padding-block: 10px 22px; font-size: clamp(2rem, 1rem + 4.4vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; text-align: center; }
+.k-brand img { margin-inline: auto; height: 64px; }
+.k-nav { justify-content: center; gap: 8px; margin: 0; padding-block: 3px; border-block: 1px solid var(--k-ink); position: relative; }
+.k-nav::after { content: ""; position: absolute; inset: auto 0 -5px; height: 2px; background: var(--k-ink); }
+.k-nav a { position: relative; padding-inline: 14px; font-weight: 400; }
+.k-nav a::before { content: ""; position: absolute; inset: auto 14px 7px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .28s var(--k-out); }
+.k-nav a[aria-current] { font-style: italic; }
+.k-nav a[aria-current]::before { transform: none; }
+body:not(.status-homepage) .k-brand { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.125rem); padding-block: 0 14px; }
+
+.k-hero { text-align: center; }
+.k-hero .k-mark { display: none; }
+.k-hero__title { max-width: 17ch; margin-inline: auto; font-size: clamp(2.5rem, 1.2rem + 5.6vw, 5.25rem); font-weight: 400; font-style: italic; line-height: 1.02; letter-spacing: -.035em; }
+.k-hero:not([data-status="ok"]) .k-hero__title { max-width: 24ch; font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem); color: var(--state); }
+.k-updated { margin-top: 22px; text-align: center; }
+
+.components { border-top: 1px solid var(--k-ink); }
+.component { transition: opacity .2s; }
+.component:last-child { border-bottom-color: var(--k-ink); }
+.component-title-row { font-size: 1.3125rem; font-weight: 500; letter-spacing: -.01em; }
+.component-status { font-style: italic; font-size: 1.0625rem; font-weight: 400; }
+.component-status::before { display: none; }
+.component:not([data-status="ok"]) .component-status { font-weight: 600; }
+.tag { min-height: 0; padding: 0; background: none; color: var(--k-muted); font-weight: 400; font-size: .9375rem; }
+a.tag { text-decoration: underline; text-decoration-color: var(--k-line); }
+.announcement-item__meta { gap: 6px 14px; }
+.component-records { gap: 4px 14px; }
+.component-record-tag__icon, .record-card__icon, .modern-incident__mark { display: none; }
+.announcement-severity { color: var(--state); font-style: italic; font-weight: 600; }
+.announcement-box { border: 0; border-block: 1px solid var(--state); background: none; }
+.announcement-box .announcement-item { padding-inline: 0; }
+.announcement-item__title { font-weight: 500; font-size: 1.625rem; letter-spacing: -.015em; }
+.announcement-box + .announcement-box { margin-top: -15px; }
+.record-announcement-box { gap: 0; border-block: 1px solid var(--k-ink); }
+.record-announcement-box .announcement-item { padding: 20px 0; border: 0; background: none; }
+.record-announcement-box .announcement-item + .announcement-item { border-top: 1px solid var(--k-line); }
+.record-announcement-box .announcement-item__title { font-size: 1.375rem; }
+
+.segmented { padding: 0; background: none; gap: 4px; }
+.segmented::before { top: auto; bottom: 3px; height: 1px; border-radius: 0; background: var(--k-ink); }
+.segmented button { padding-inline: 8px; font-weight: 400; font-size: .9375rem; }
+.segmented button[aria-pressed="true"] { font-style: italic; }
+.modern-history-filter__summary, .modern-history-time { border-color: transparent; border-bottom-color: var(--k-line); border-radius: 0; background-color: transparent; padding-inline-start: 4px; font-weight: 400; font-size: .9375rem; }
+
+/* Dates stand in the margin, the way a ledger has them. */
+.modern-incident-list { border-top: 1px solid var(--k-ink); }
+.issue { grid-template-columns: minmax(0, 1fr); padding-block: 18px; align-items: baseline; }
+.modern-incident__title, .record-card__title { font-size: 1.1875rem; font-weight: 500; letter-spacing: -.005em; }
+.modern-incident__status, .modern-incident__badge { font-size: 1rem; font-style: italic; font-weight: 400; }
+.issue .date { font-style: italic; font-size: 1rem; white-space: normal; }
+@media (min-width: 640px) {
+  .issue { grid-template-columns: 148px minmax(0, 1fr); column-gap: 24px; }
+  .issue .date { grid-area: 1 / 1; }
+  .modern-incident__content, .record-card__main { grid-area: 1 / 2; }
+}
+.modern-empty-history, .modern-history-empty { border: 0; border-block: 1px solid var(--k-line); font-style: italic; }
+.kit .planned-work, .kit .incident-facts, .modern-issue-detail__calendar { border: 0; border-block: 1px solid var(--k-line); background: none; padding-inline: 0; }
+main h1, .modern-issue-detail__title, .modern-record-detail__title { font-weight: 500; letter-spacing: -.03em; }
+main > header .contain.center { text-align: center; }
+main > header .archive__head { margin-inline: auto; font-style: italic; font-size: 1.125rem; }
+.modern-issue-detail__status { font-style: italic; font-size: 1.125rem; }
+.modern-issue-detail svg, .modern-record-detail svg, .modern-component-page__status svg { display: none; }
+.markdown { font-size: 1.125rem; line-height: 1.7; }
+.markdown > p:first-child::first-letter { float: left; margin: .06em .09em 0 0; font-size: 3.35em; font-weight: 500; line-height: .8; color: var(--k-accent); }
+.modern-issue-detail__calendar-button, .btn, .modern-notfound__home { font-weight: 500; }
+.k-footer { border: 0; background: light-dark(#2d201b, #120d0b); color: #f1e7d8; color-scheme: dark; }
+.k-footer h2 { font-style: italic; font-weight: 400; font-family: var(--k-display); }
+.k-footer__title { font-size: 1.375rem; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
+  .subscribe-button:hover { text-underline-offset: .42em; }
+  .k-nav a:hover::before { transform: none; }
+  /* The row you read stays. The others step back. */
+  .components:hover .component:not(:hover), .modern-incident-list:hover .issue:not(:hover) { opacity: .42; }
+  .histogram:hover .histogram-bar:not(:hover)::before { opacity: 1; }
+  .histogram-bar:hover::before { transform: scaleY(1.5); }
+  a.tag:not(.announcement-severity):hover { background: none; color: var(--k-ink); text-decoration-color: currentColor; }
+}
+.component:focus-within, .issue:focus-visible { opacity: 1 !important; }
+.issue:active { background: var(--k-hover); }
+@media (max-width: 720px) {
+  .k-masthead .subscribe-wrapper { margin: 0; }
+  .k-nav { margin: 0; justify-content: space-evenly; overflow: visible; flex-wrap: wrap; }
+  .component-title-row { font-size: 1.1875rem; }
+}

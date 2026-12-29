@@ -64,7 +64,7 @@
             {{ end }}
           {{ end }}
         {{ end }}
-        <a href="https://cstate.app/"><svg class="modern-cstate-glyph" viewBox="0 50 170 186" aria-hidden="true"><ellipse cx="95" cy="143" rx="35" ry="39" fill="#F36B32"/><path fill="currentColor" d="M93.312 231.212C45.036 231.212 6.48 191.684 6.48 142.76C6.48 93.836 44.064 54.632 95.58 54.308C126.36 53.984 151.308 65.972 165.564 85.736L131.868 113.276C124.092 101.612 111.132 94.16 96.228 94.16C68.364 94.16 50.22 116.516 50.22 142.76C50.22 169.004 69.336 191.36 97.2 191.36C114.048 191.36 125.064 182.936 133.812 171.272L165.564 198.812C149.688 219.224 126.36 231.212 93.312 231.212Z"/></svg>{{ T "poweredBy" }} cState</a>
+        <a href="https://cstate.app/" class="modern-powered">{{ T "poweredBy" }} {{ partial "cstate-logo.html" . }}</a>
         <a href="#">{{ partial "skins/modern/icon" (dict "name" "arrow-up" "class" "modern-link-icon") }}{{ T "backToTop" }}</a>
       </nav>
     </div>

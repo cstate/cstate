@@ -1,0 +1,8 @@
+{{- $skin := .Site.Params.skin | urlize -}}
+{{- if not .Site.Params.disableDarkMode }}
+<script>try{var a=localStorage.getItem('cstate-appearance'),r=document.documentElement;if(a==='system')delete r.dataset.appearance;else if(a==='light'||a==='dark')r.dataset.appearance=a}catch(e){}</script>
+{{- end }}
+<style>
+{{ partial "skins/kit/core.css.html" . | safeCSS }}
+{{ partial (printf "skins/%s/skin.css.html" $skin) . | safeCSS }}
+</style>
