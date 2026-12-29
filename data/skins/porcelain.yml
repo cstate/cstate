@@ -1,0 +1,6 @@
+name: Porcelain
+summary: White, blue and calm. Each service on its own plate.
+author: cState
+license: MIT
+order: 6
+swatch: ['#2563eb', '#ffffff', '#12202d']

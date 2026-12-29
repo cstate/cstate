@@ -40,9 +40,9 @@
   translation: Operațional
 
 # "Last checked" + "just now"
-# "Ultima actualizare acum"
+# "Ultima actualizare"
 - id: lastChecked
-  translation: Ultima actualizare acum
+  translation: Ultima actualizare
 #- id: justNow
 #  translation: acum
 #- id: someTimeAgo
@@ -50,7 +50,7 @@
 
 # Example usage: `5` + `years`
 # Final result: 'Last checked 5 years ago'
-# Final result (RO): 'Ultima actualizare acum 5 ani'
+# Final result (RO): 'Ultima actualizare 5 ani'
 # Number goes before string
 # Use short variants until months
 - id: yearsAgo
@@ -162,9 +162,6 @@
   translation: " săptămâni"
 - id: yearAgo
   translation: " ani"
-
-- id: pageGenerated
-  translation: "Pagină generată:"
 
 - id: noUpdateSince
   translation: "Ultima noutate:"

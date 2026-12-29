@@ -228,9 +228,6 @@
 - id: open
   translation: "Open"
 
-- id: pageGenerated
-  translation: "Pagina gemaakt:"
-
 - id: noUpdateSince
   translation: "Laatste bericht:"
 

@@ -188,12 +188,25 @@ params:
   # BOOLEAN; `true`, `false`
   enableUptimeHistogram: true
 
-  # Show uptime percentage beside each component status.
+  # Show uptime and lost time. `modern` and `classic` keep them in the hint next to the name.
   # Set to `true` to hide it.
   #
   # Default: `false`
   # BOOLEAN; `true`, `false`
   hideComponentUptimePercent: false
+
+  # How many days the uptime history shows.
+  #
+  # Default: `60`
+  # NUMBER; `30`, `60`, `90`, `365`
+  historyDays: 60
+
+  # Can visitors change that number of days?
+  # Set to `true` to hide the choice.
+  #
+  # Default: `false`
+  # BOOLEAN; `true`, `false`
+  hideHistorySpan: false
 
   # How much of a disruption counts as time lost, in percent.
   # 100 counts a disruption like an outage.

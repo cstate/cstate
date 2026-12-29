@@ -1,0 +1,12 @@
+{{- /* How many days the history shows. It reads as a plain label. The chevron comes on hover and on focus. */ -}}
+{{- $days := partial "history/span.html" . -}}
+{{- if .Site.Params.hideHistorySpan -}}
+<p class="k-span">{{ T "spanDays" (dict "Count" $days) }}</p>
+{{- else -}}
+<div class="k-span k-menu" data-menu data-history-span>
+  <button type="button" class="k-menu__button" aria-haspopup="menu" aria-expanded="false" aria-label="{{ T "historySpan" }}: {{ T "spanDays" (dict "Count" $days) }}" data-label="{{ T "historySpan" }}: "><span data-menu-value>{{ T "spanDays" (dict "Count" $days) }}</span>{{ partial "skins/modern/icon" (dict "name" "chevron-down" "class" "k-icon") }}</button>
+  <ul class="k-menu__list" role="menu" aria-label="{{ T "historySpan" }}" hidden>
+    {{ range slice 30 60 90 365 }}<li role="none"><button type="button" role="menuitemradio" value="{{ . }}" aria-checked="{{ eq . $days }}" tabindex="-1">{{ T "spanDays" (dict "Count" .) }}{{ partial "skins/modern/icon" (dict "name" "check" "class" "k-icon") }}</button></li>{{ end }}
+  </ul>
+</div>
+{{- end -}}

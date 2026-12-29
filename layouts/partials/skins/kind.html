@@ -1,8 +1,13 @@
 {{- /* How a skin is made. "classic": the look of v6 and before. "modern": the default look of v7.
      "kit": every skin with a skin.css.html file. It uses the shared parts in skins/kit/ and can replace any of them.
-     To add a skin to your own site, make layouts/partials/skins/<name>/skin.css.html and set params.skin. */ -}}
+     To add a skin to your own site, make layouts/partials/skins/<name>/skin.css.html and set params.skin. A skin of somebody
+     else has the same files in its own folder in themes/. See skin-starter/. */ -}}
 {{- $skin := .Site.Params.skin | default "modern" | urlize -}}
 {{- $kind := "classic" -}}
 {{- if eq $skin "modern" -}}{{- $kind = "modern" -}}
-{{- else if templates.Exists (printf "partials/skins/%s/skin.css.html" $skin) -}}{{- $kind = "kit" -}}{{- end -}}
+{{- else if templates.Exists (printf "partials/skins/%s/skin.css.html" $skin) -}}{{- $kind = "kit" -}}
+{{- else if ne $skin "classic" -}}
+  {{- $names := slice -}}{{- range $id, $about := .Site.Data.skins -}}{{- $names = $names | append $id -}}{{- end -}}
+  {{- warnf "There is no skin %q, so the page looks like classic. Skins in this site: %s." $skin (delimit $names ", ") -}}
+{{- end -}}
 {{- return $kind -}}

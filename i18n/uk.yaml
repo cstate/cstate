@@ -227,9 +227,6 @@
 - id: open
   translation: "Відкрити"
 
-- id: pageGenerated
-  translation: "Сторінку створено:"
-
 - id: noUpdateSince
   translation: "Остання новина:"
 

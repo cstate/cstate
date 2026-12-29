@@ -231,9 +231,6 @@
 - id: open
   translation: "Buksan"
 
-- id: pageGenerated
-  translation: "Ginawa ang pahina:"
-
 - id: noUpdateSince
   translation: "Huling balita:"
 

@@ -12,7 +12,7 @@ try{
  fs.writeFileSync(path.join(source,'data/monitorbot/upstreams.json'),JSON.stringify({schemaVersion:1,components:[{...base,id:'api',name:'Generated overwritten',status:'ok'}]}));
  for(const skin of ['modern','classic'])for(const enabled of [false,true]){
   const config=path.join(temp,`${skin}-${enabled}.yml`),output=path.join(temp,`${skin}-${enabled}`);fs.writeFileSync(config,`params:\n  skin: ${skin}\n  upstreamComponents: ${enabled}\n`);
-  execFileSync('hugo',['--source',source,'--config',path.join(source,'config.yml')+','+config,'--themesDir',path.dirname(root.replace(/\/$/,'')),'--theme','cstate','--baseURL','https://status.example.test/subdir/','--destination',output],{stdio:'pipe'});
+  execFileSync('hugo',['--source',source,'--config',path.join(source,'config.yml')+','+config,'--themesDir',path.dirname(root.replace(/\/$/,'')),'--theme',path.basename(root),'--baseURL','https://status.example.test/subdir/','--destination',output],{stdio:'pipe'});
   const json=JSON.parse(fs.readFileSync(path.join(output,'index.json'))),html=fs.readFileSync(path.join(output,'index.html'),'utf8');assert.equal(json.summaryStatus,'ok');assert.doesNotMatch(JSON.stringify(json),/must-not-export|privateToken/);
   assert.equal(json.upstreams.components.length,enabled?2:0);assert.equal(html.includes('id="upstream-services-title"'),enabled);
   if(enabled){assert.equal(json.upstreams.components.find(c=>c.id==='api').status,'down');assert.equal(json.upstreams.components.find(c=>c.id==='stale').status,'unknown');assert.doesNotMatch(html,/Generated overwritten|Private snapshot/);assert.match(html,/status.provider.example.test/);assert.match(html,/>Down</);assert.match(html,/>Unknown</);assert.doesNotMatch(html,/<script[^>]*src="https:\/\/status.provider/);}

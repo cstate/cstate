@@ -1,0 +1,6 @@
+name: Modern
+summary: The default. One calm column, ink on warm paper.
+author: cState
+license: MIT
+order: 1
+swatch: ['#141515', '#fffdf9', '#15803d']

@@ -11,7 +11,7 @@
 {{ if ne (partial "skins/kind.html" .) "classic" }}{{ partial "skin-partial" (dict "page" . "name" "page-header") }}{{ end }}
 <main id="main">
     <div class="contain">
-      <a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+      {{ partial "page-back.html" . }}
     </div>
 
     <div class="contain">

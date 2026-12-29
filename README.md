@@ -84,7 +84,7 @@ You can support the creator of this project by starring, sharing, using cState a
 
 Fast.
 
-* Fast to load. Even on Internet Explorer 8. Incredible browser support. Minimal JS. No CSS dependencies either.
+* Fast to load. Minimal JS. No CSS dependencies either. The `classic` skin is written for old browsers too, back to Internet Explorer 9.
 * Fast to create incidents and operational records. Use Markdown, the command line, or a CMS-style admin workflow.
 * Stays fast. Hugo & Golang can build a site with thousands of entries in seconds.
 

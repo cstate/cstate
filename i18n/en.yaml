@@ -426,8 +426,6 @@
 - id: upstreamUnknown
   translation: Unknown
 
-- id: pageGenerated
-  translation: "Page generated"
 - id: metricNoFreshValue
   translation: "No fresh value"
 

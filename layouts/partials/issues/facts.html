@@ -22,5 +22,14 @@
   </dl>
 </div>
 <style>.incident-facts{margin:20px 0}.incident-facts__state{margin:0 0 12px}.incident-facts dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:0}.incident-facts__wide{grid-column:1/-1}.incident-facts dt{font-size:13px;opacity:.72}.incident-facts dd{margin:2px 0 0}.incident-facts dd p{margin:0}</style>
-<script>(function(){document.querySelectorAll('.incident-next').forEach(function(time){var late=time.parentNode.querySelector('.incident-late'),look=function(){if(new Date(time.dateTime)<new Date())late.hidden=false};look();setInterval(look,30000)})})();</script>
+<script>
+(function () {
+  var times = document.querySelectorAll('.incident-next');
+  function look() {
+    for (var i = 0; i < times.length; i++) if (Date.parse(times[i].getAttribute('datetime')) < new Date().getTime()) times[i].parentNode.querySelector('.incident-late').removeAttribute('hidden');
+  }
+  look();
+  setInterval(look, 30000);
+})();
+</script>
 {{- end -}}

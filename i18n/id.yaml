@@ -232,9 +232,6 @@
 - id: open
   translation: "Buka"
 
-- id: pageGenerated
-  translation: "Halaman dibuat:"
-
 - id: noUpdateSince
   translation: "Kabar terakhir:"
 

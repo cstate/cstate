@@ -1,5 +1,5 @@
 {{ if where .Site.RegularPages "Params.recordKind" "maintenance" }}
-{{ with .Site.Home.OutputFormats.Get "calendar" }}<li><a href="{{ "maintenance.ics" | relURL }}">{{ T "maintenanceCalendar" }}</a></li>{{ end }}
+{{ with .Site.Home.OutputFormats.Get "calendar" }}<li><a href="{{ "maintenance.ics" | relURL }}">{{ if eq (partial "skins/kind.html" $) "classic" }}{{ partial "skins/modern/icon" (dict "name" "calendar" "class" "subscribe-dropdown__icon subscribe-dropdown__icon--line") -}}{{ end }}{{- T "maintenanceCalendar" }}</a></li>{{ end }}
 {{ end }}
 {{ with .Site.Params.subscriptions.backend }}
 <li data-option="subscriptions"><button type="button" data-option="subscriptions">{{ T "getStatusUpdates" }}</button></li>

@@ -1,30 +1,31 @@
 <main id="main" class="k-home">
-  {{ partial "skin-partial" (dict "page" . "name" "hero") }}
-  {{ partial "skins/modern/subscribe-dialog.html" . }}
-  <div class="k-wrap k-alerts">
-    {{ partial "index/noscript" . }}
-    {{ partial "skin-partial" (dict "page" . "name" "index/announcements") }}
-    {{ partial "maintenance/planned.html" . }}
-    {{ partial "index/autorefresh" . }}
-  </div>
-  <div class="k-wrap k-columns">
-    <section class="k-services" aria-labelledby="services-title">
-      <h2 class="k-title" id="services-title">{{ T "services" }}</h2>
+  <div class="k-now">
+    {{ partial "skin-partial" (dict "page" . "name" "hero") }}
+    {{ partial "skins/modern/subscribe-dialog.html" . }}
+    <div class="k-wrap k-alerts">
+      {{ partial "index/noscript" . }}
+      {{ partial "skin-partial" (dict "page" . "name" "index/announcements") }}
+      {{ partial "maintenance/planned.html" . }}
+      {{ partial "index/autorefresh" . }}
+    </div>
+    <section class="k-wrap k-services" aria-labelledby="services-title">
+      <h2 class="sr-only" id="services-title">{{ T "services" }}</h2>
       {{ partial "skin-partial" (dict "page" . "name" "index/components") }}
       {{ partial "upstreams/list.html" . }}
       {{ partial "metrics/list.html" . }}
       {{ if .Site.Params.enableCustomHTML }}{{ partial "custom/homepage-summary" . }}{{ end }}
     </section>
-    <div class="k-history" id="incidents">
-      {{ partial "skin-partial" (dict "page" . "name" "index/records") }}
-      {{ if not .Site.Params.disableIncidentHistory }}
-        {{ partial "skin-partial" (dict "page" . "name" "index/tabs") }}
+  </div>
+  {{ if not .Site.Params.disableIncidentHistory }}
+    <section class="k-history" id="incidents" aria-labelledby="incident-history-title">
+      <div class="k-wrap">
+        <h2 class="k-title" id="incident-history-title">{{ T "history" }}</h2>
         {{ if eq (.Site.Params.homepageHistoryMode | default "combined" | urlize) "separate" }}
           {{ partial "skin-partial" (dict "page" . "name" "index/incidents") }}
         {{ else }}
           {{ partial "skin-partial" (dict "page" . "name" "index/history") }}
         {{ end }}
-      {{ end }}
-    </div>
-  </div>
+      </div>
+    </section>
+  {{ end }}
 </main>

@@ -1,5 +1,0 @@
-{{- /* A row of choices where one is on. Input: label, class, attr, and options (value, text, icon, on).
-     The script in skins/kit/script.html moves the marker behind the pressed button. */ -}}
-<div class="segmented {{ .class }} hide-without-js" role="group" aria-label="{{ .label }}"{{ with .attr }} {{ . | safeHTMLAttr }}{{ end }}>
-  {{- range .options }}<button type="button" value="{{ .value }}" aria-pressed="{{ .on | default false }}"{{ if .icon }} aria-label="{{ .text }}" title="{{ .text }}"{{ end }}>{{ if .icon }}{{ partial "skins/modern/icon" (dict "name" .icon "class" "k-icon") }}{{ else }}{{ .text }}{{ end }}</button>{{ end -}}
-</div>

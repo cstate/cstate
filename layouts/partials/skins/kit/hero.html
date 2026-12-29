@@ -1,8 +1,9 @@
-{{- /* What works now, in one sentence. A skin can replace this part to say it in its own way. */ -}}
+{{- /* What works now, in one sentence. A skin can add a picture behind it with art.html. */ -}}
 {{ $headline := partial "index/headline.html" . }}
 <section class="k-hero" data-status="{{ $headline.severity }}" aria-label="{{ $headline.text }}">
+  {{ with partial "skins/find.html" (dict "page" . "name" "art") }}<div class="k-art" aria-hidden="true">{{ partial . $ }}</div>{{ end }}
   <div class="k-wrap k-hero__inner">
-    {{ partial "skins/kit/ui/mark.html" $headline.severity }}
+    {{ partial "skins/kit/ui/orb.html" . }}
     <h1 class="k-hero__title">{{ $headline.text }}</h1>
     {{ partial "skins/kit/ui/updated.html" . }}
   </div>

@@ -1,0 +1,61 @@
+{{- /* The services, as in v6. The numbers of v7 are in the hint behind (?), and the choice of days is one small list under the services. */ -}}
+{{ $incidents := where .Site.RegularPages "Params.section" "issue" }}
+{{ $active := where (where $incidents "Params.resolved" "=" false) "Params.informational" "!=" true }}
+{{ $words := dict "ok" (T "thisIsOk") "notice" (T "thisIsNotice") "disrupted" (T "thisIsDisrupted") "down" (T "thisIsDown") }}
+{{ $ranks := dict "ok" 0 "notice" 1 "disrupted" 2 "down" 3 }}
+{{ $showNumbers := not .Site.Params.hideComponentUptimePercent }}
+{{ $metadata := partial "components/metadata.html" . }}
+{{ $charts := 0 }}
+<div class="categories">
+  {{ range $metadata.categories }}
+  {{ $systems := where $metadata.systems "category" "=" .name }}
+  {{ $worst := "ok" }}
+  {{ range $systems }}{{ $status := partial "components/status.html" (dict "active" $active "name" .name) }}{{ if gt (index $ranks $status) (index $ranks $worst) }}{{ $worst = $status }}{{ end }}{{ end }}
+  <div class="category {{ if .closed }}category--closed{{ else }}category--open{{ end }}{{ if not .untitled }} category--titled{{ end }}" id="{{ .name | urlize }}">
+    {{ if .untitled }}
+    <div class="padding"></div>
+    {{ else }}
+    <div class="bold padding category__head" data-status="{{ $worst }}">
+      <button type="button" class="category__toggle" aria-expanded="{{ if .closed }}false{{ else }}true{{ end }}" aria-controls="category-{{ .name | urlize }}-components" onclick="toggleCategoryHead(this)">
+        <span class="hide-without-js">
+          <span class="category__closed-marker"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+          <span class="category__open-marker"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+        </span>
+        <b>{{ .name }}</b>
+        {{ with .description }}<span class="tooltip tooltip--small">&nbsp; <span class="faded">(?)</span><span class="tooltip__text">{{ . | markdownify }}</span></span>{{ end }}
+        <span class="category-status">{{ index $words $worst }}</span>
+      </button>
+    </div>
+    {{ end }}
+    <div class="components" id="category-{{ .name | urlize }}-components">
+      {{ range $system := $systems }}
+      {{ $id := .name | urlize }}
+      {{ $status := partial "components/status.html" (dict "active" $active "name" .name) }}
+      {{ $page := $.Site.GetPage (printf "affected/%s" $id) }}
+      {{ $hasChart := and $.Site.Params.enableUptimeHistogram (ne .histogram false) $page }}
+      {{ if $hasChart }}{{ $charts = add $charts 1 }}{{ end }}
+      {{ $requests := partial "index/requests.html" (dict "page" $ "name" .name) }}
+      {{ $hasNumbers := and $hasChart $showNumbers }}
+      <div class="component" id="system-{{ $id }}" data-status="{{ $status }}" data-has-history="{{ if where $.Site.RegularPages "Params.affected" "intersect" (slice .name) }}true{{ else }}false{{ end }}">
+        {{ if $page }}<a href="{{ $page.RelPermalink }}" class="no-underline component-name">{{ .displayName | default .name }}</a>{{ else }}<span class="component-name">{{ .displayName | default .name }}</span>{{ end }}
+        {{ if or .description $requests $hasNumbers }}
+        <span class="tooltip tooltip--small{{ if not (or .description $requests) }} hidden{{ end }}" tabindex="0">&nbsp; <span class="faded">(?)</span><span class="tooltip__text">{{ .description | markdownify }}{{ if $hasNumbers }}<span class="component-uptime"></span>{{ end }}{{ $requests }}</span></span>
+        {{ end }}
+        {{ with .link }}<span class="span-icon"><a href="{{ . }}" class="external-link-style" aria-label="{{ $system.displayName | default $system.name }} external link">{{ partial "skins/modern/icon" (dict "name" "external-link" "class" "feather") }}</a></span>{{ end }}
+        <span class="component-status">{{ index $words $status }}</span>
+        {{ if $hasChart }}<div class="histogram-container"><div id="histogram-{{ $id }}" class="histogram">{{ T "loading" }} {{ .name }} {{ T "chart" }}</div></div>{{ end }}
+        {{ with .partial }}<div>{{ partial . (dict "system" $system "incidents" $incidents) }}</div>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+  {{ end }}
+</div>
+{{ if and $charts (not .Site.Params.hideHistorySpan) }}
+{{ $days := partial "history/span.html" . }}
+<div class="history-span hide-without-js">
+  <select id="history-span" aria-label="{{ T "historySpan" }}">
+    {{ range slice 30 60 90 365 }}<option value="{{ . }}"{{ if eq . $days }} selected{{ end }}>{{ T "spanDays" (dict "Count" .) }}</option>{{ end }}
+  </select>
+</div>
+{{ end }}

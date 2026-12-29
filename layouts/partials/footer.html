@@ -21,20 +21,13 @@
 
       <p class="hinted">
         <small>
-          {{ T "subscribe" }} —
-          {{ with $.Site.Home.OutputFormats.Get "rss" }}
-            <a href="{{ .Permalink }}" class="no-underline">{{ T "rss" }} {{ T "toAllUpdates" }}</a>
-          {{ end }}
-          {{ with $.Site.Home.OutputFormats.Get "atom" }}
-            / <a href="{{ .Permalink }}" class="no-underline">{{ T "atom" }} {{ T "toAllUpdates" }}</a>
-          {{ end }}
-          {{ if not .IsHome }}
-          {{ with .OutputFormats.Get "rss" }}
-            {{ T "or" }} <a href="{{ .Permalink }}" class="no-underline">{{ T "rss" }} {{ T "onlyThisFeed" }} ({{ $.Title }})</a>
-          {{ end }}
-          {{ with .OutputFormats.Get "atom" }}
-            / <a href="{{ .Permalink }}" class="no-underline">{{ T "atom" }} {{ T "onlyThisFeed" }} ({{ $.Title }})</a>
-          {{ end }}
+          {{ T "subscribe" }} — {{ T "toAllUpdates" }}
+          {{ with $.Site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
+          {{ with $.Site.Home.OutputFormats.Get "atom" }}/ <a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
+          {{ if and (not .IsHome) (.OutputFormats.Get "rss") }}
+          {{ T "or" }} {{ T "onlyThisFeed" }}
+          {{ with .OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">{{ T "rss" }}</a>{{ end }}
+          {{ with .OutputFormats.Get "atom" }}/ <a href="{{ .Permalink }}">{{ T "atom" }}</a>{{ end }}
           {{ end }}
         </small>
       </p>

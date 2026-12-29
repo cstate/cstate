@@ -74,8 +74,17 @@ body.skin-modern .histogram{grid-column:1/-1;grid-row:1;display:flex!important;a
 body.skin-modern .histogram-container::before,body.skin-modern .histogram-container::after{margin-top:8px;font-size:13px;line-height:18px;color:var(--muted)}
 body.skin-modern .histogram-container::before{content:attr(data-from);grid-column:1;grid-row:2}
 body.skin-modern .histogram-container::after{content:"{{ T "histogramToday" }}";grid-column:2;grid-row:2;text-align:right}
-body.skin-modern .component-uptime{grid-column:1/-1;grid-row:4;margin-top:4px;align-self:end;justify-self:center;font-size:13px!important;line-height:18px;color:var(--muted)!important;font-variant-numeric:tabular-nums}
-body.skin-modern .component-uptime::after{content:" {{ T "histogramUptime" }}"}
+/* Uptime and lost time wait behind the small (i) next to the name */
+body.skin-modern .component-hint{position:relative;display:inline-flex;align-items:center;margin-left:2px}
+body.skin-modern .component-hint:has(.component-uptime[hidden]){display:none}
+body.skin-modern .component-hint__button{position:relative;display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:color var(--hover) ease}
+body.skin-modern .component-hint__button::after{content:"";position:absolute;inset:-8px}
+body.skin-modern .component-hint__button:hover,body.skin-modern .component-hint__button:focus-visible{color:var(--ink)}
+body.skin-modern .component-hint__icon{width:16px;height:16px}
+body.skin-modern .component-uptime{position:absolute;z-index:20;bottom:calc(100% + 8px);left:0;width:max-content;max-width:min(280px,calc(100vw - 80px));padding:10px 12px;border-radius:10px;background:var(--float);color:#fff!important;font-size:13px!important;font-weight:500!important;line-height:1.5;text-align:left;font-variant-numeric:tabular-nums;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity var(--press) ease,transform var(--press) var(--ease-out),visibility 0s var(--press)}
+body.skin-modern .component-uptime::after{content:"";position:absolute;top:100%;left:0;right:0;height:10px}
+body.skin-modern .component-hint:hover .component-uptime,body.skin-modern .component-hint:focus-within .component-uptime{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+body.skin-modern .component-uptime__value{font-weight:700}
 body.skin-modern .histogram-bar{position:relative;z-index:auto!important;flex:1 1 0;min-width:0;height:auto!important;margin:0!important;border:0!important;border-radius:3px!important;transition:opacity var(--hover) ease,transform var(--hover) var(--ease-out)}
 body.skin-modern .histogram-bar::after{content:"";position:absolute;inset:-6px -2px}
 body.skin-modern .histogram-tooltip{position:absolute!important;z-index:15;bottom:calc(100% + 10px)!important;top:auto!important;left:50%!important;right:auto!important;display:grid!important;gap:2px;width:max-content;max-width:240px;margin:0!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;background:var(--float)!important;color:#fff!important;font-size:13px!important;line-height:1.4!important;text-align:left!important;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity var(--press) ease,transform var(--press) var(--ease-out),visibility 0s var(--press)}
@@ -413,13 +422,12 @@ body.skin-modern .modern-incident .history-icon-tooltip__title::after{content:" 
 body.skin-modern .modern-incident .history-icon-tooltip__detail::before{content:none}
 body.skin-modern .modern-incident .history-icon-tooltip>:first-child::before{content:"{{ T "recordType_incident" }} · ";color:var(--muted);font-weight:400}
 body.skin-modern .component[data-status=disrupted] .component-status::before{background:var(--warn-mark)}
-body.skin-modern .component-uptime::after{content:none}
 body.skin-modern .histogram{align-items:flex-end}
 body.skin-modern .histogram-bar{height:100%!important;transform-origin:bottom}
 body.skin-modern .histogram-bar{background:linear-gradient(to top,var(--bar-down) var(--down,0%),var(--warn-mark) var(--down,0%) var(--part,0%),var(--bar-ok) var(--part,0%))!important}
 body.skin-modern .histogram-bar[data-severity=unknown]{background:var(--line)!important}
 body.skin-modern .histogram-tooltip__status--unknown .histogram-tooltip__dot{background:#9a9e97}
-body.skin-modern .component-uptime__lost{display:block;text-align:center}
+body.skin-modern .component-uptime__lost{display:block;white-space:pre-line;color:#c9ccc6;font-size:13px}
 body.skin-modern .component-requests{grid-column:1/-1;margin-top:8px;color:var(--muted)}
 .js body.skin-modern .history-span{display:flex;justify-content:flex-end;margin:20px 0 12px}
 body.skin-modern .planned-work{background:var(--surface);color:var(--ink)}
@@ -458,3 +466,5 @@ body.skin-modern:not(:has(.histogram)) .history-span{display:none!important}
   body.skin-modern .modern-modal-overlay{background:rgba(0,0,0,.66)!important}
 }
 {{ end }}
+@media (max-width:640px){body.skin-modern .component-main{position:relative}body.skin-modern .component-hint{position:static}}
+@media (prefers-reduced-motion:reduce){body.skin-modern .component-uptime{transform:none}}

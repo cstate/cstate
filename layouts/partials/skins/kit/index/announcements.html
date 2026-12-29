@@ -1,0 +1,11 @@
+{{- /* Open incidents: what it is, and the first words about it. The title opens the rest. */ -}}
+{{ range partial "issues/pinned.html" . }}
+  {{ $severity := cond (.Params.informational | default false) "informational" (.Params.severity | default "notice") }}
+  <article class="announcement-box announcement-box--{{ $severity | urlize }}" data-announcement-severity="{{ $severity }}">
+    <p class="announcement-severity">{{ if .Params.informational }}{{ T "informational" }}{{ else if eq .Params.severity "down" }}{{ T "thisIsDown" }}{{ else if eq .Params.severity "disrupted" }}{{ T "thisIsDisrupted" }}{{ else }}{{ T "thisIsNotice" }}{{ end }}{{ with .Params.affected }} · {{ delimit . ", " }}{{ end }}</p>
+    <h2 class="announcement-item__title"><a href="{{ .RelPermalink }}">{{ .Title }}&nbsp;<span aria-hidden="true">→</span></a></h2>
+    {{ with index (findRE `(?s)<p>.*?</p>` .Content 1) 0 }}<p class="announcement-item__body">{{ . | plainify | htmlUnescape | truncate 160 "…" }}</p>{{ end }}
+    {{ with partial "issues/doubt.html" . }}<p class="announcement-item__stale">{{ . }}</p>{{ end }}
+    {{ with partial "issues/stale.html" . }}<p class="announcement-item__stale">{{ . }}</p>{{ end }}
+  </article>
+{{ end }}

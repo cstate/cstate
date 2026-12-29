@@ -1,15 +1,22 @@
-{{- $eventTitle := .Title | default (T "event") | plainify -}}
-{{- $eventDescription := .Content | default "" | plainify -}}
+{{- /* No line feeds in the text: `hugo --minify` writes a text with one as a template literal, which old browsers cannot read. */ -}}
+{{- $eventTitle := replace (.Title | default (T "event") | plainify) "\n" "\r" -}}
+{{- $eventDescription := replace (.Content | default "" | plainify) "\n" "\r" -}}
 <script>
   (function () {
-    const eventTitle = {{ $eventTitle | jsonify | safeJS }};
-    const eventDescription = {{ $eventDescription | jsonify | safeJS }};
-    const eventStart = {{ (.Params.scheduledStart | default .Date) | jsonify | safeJS }};
-    const endDateRaw = {{ (partial "api/timestamp.html" (.Params.scheduledEnd | default .Params.resolvedWhen)) | jsonify | safeJS }};
-    const eventLocation = {{ .Site.BaseURL | jsonify | safeJS }};
-    const reminderText = {{ T "reminder" | jsonify | safeJS }};
-    const button = document.getElementById("addToCalendarBtn");
+    var eventTitle = {{ $eventTitle | jsonify | safeJS }};
+    var eventDescription = {{ $eventDescription | jsonify | safeJS }};
+    var eventStart = {{ (.Params.scheduledStart | default .Date) | jsonify | safeJS }};
+    var endDateRaw = {{ (partial "api/timestamp.html" (.Params.scheduledEnd | default .Params.resolvedWhen)) | jsonify | safeJS }};
+    var eventLocation = {{ .Site.BaseURL | jsonify | safeJS }};
+    var reminderText = {{ T "reminder" | jsonify | safeJS }};
+    var button = document.getElementById("addToCalendarBtn");
     if (!button) return;
+    // A browser that cannot save a file gets no button, and no line above it.
+    if (!window.Blob) {
+      button.style.display = "none";
+      if (button.previousElementSibling) button.previousElementSibling.style.display = "none";
+      return;
+    }
 
     function toICSDate(value) {
       return new Date(value).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
@@ -18,48 +25,51 @@
     function escapeICSText(value) {
       return String(value || "")
         .replace(/\\/g, "\\\\")
-        .replace(/\r\n|\r|\n/g, "\\n")
+        .replace(/\r\n|\r|\n/g, String.fromCharCode(92, 110))
         .replace(/;/g, "\\;")
         .replace(/,/g, "\\,");
     }
 
     function downloadICS() {
-      let eventEnd = endDateRaw;
+      var eventEnd = endDateRaw;
       if (!eventEnd.trim()) {
-        const fallbackEnd = new Date(eventStart);
+        var fallbackEnd = new Date(eventStart);
         fallbackEnd.setHours(fallbackEnd.getHours() + 1);
         eventEnd = fallbackEnd.toISOString();
       }
 
-      const timestamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-      const icsData = [
+      var timestamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      var icsData = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//cState//EN",
         "BEGIN:VEVENT",
         {{ printf "UID:%s@cstate" (md5 .Permalink) | jsonify | safeJS }},
-        `DTSTAMP:${timestamp}`,
-        `DTSTART:${toICSDate(eventStart)}`,
-        `DTEND:${toICSDate(eventEnd)}`,
-        `SUMMARY:${escapeICSText(eventTitle)}`,
-        `LOCATION:${escapeICSText(eventLocation)}`,
-        `DESCRIPTION:${escapeICSText(eventDescription)}`,
+        "DTSTAMP:" + timestamp,
+        "DTSTART:" + toICSDate(eventStart),
+        "DTEND:" + toICSDate(eventEnd),
+        "SUMMARY:" + escapeICSText(eventTitle),
+        "LOCATION:" + escapeICSText(eventLocation),
+        "DESCRIPTION:" + escapeICSText(eventDescription),
         "BEGIN:VALARM",
         "ACTION:DISPLAY",
-        `DESCRIPTION:${escapeICSText(reminderText)}`,
+        "DESCRIPTION:" + escapeICSText(reminderText),
         "TRIGGER:-PT1H",
         "END:VALARM",
         "END:VEVENT",
         "END:VCALENDAR"
-      ].join("\r\n");
+      ].join(String.fromCharCode(13, 10));
 
-      const blobUrl = URL.createObjectURL(new Blob([icsData], { type: "text/calendar;charset=utf-8" }));
-      const link = document.createElement("a");
+      var file = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
+      var fileName = (eventTitle.replace(/[^\w\s-]/g, "").trim() || "event") + ".ics";
+      if (navigator.msSaveBlob) { navigator.msSaveBlob(file, fileName); return; }
+      var blobUrl = URL.createObjectURL(file);
+      var link = document.createElement("a");
       link.href = blobUrl;
-      link.download = (eventTitle.replace(/[^\w\s-]/g, "").trim() || "event") + ".ics";
+      link.download = fileName;
       document.body.appendChild(link);
       link.click();
-      link.remove();
+      document.body.removeChild(link);
       URL.revokeObjectURL(blobUrl);
     }
 

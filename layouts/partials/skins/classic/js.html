@@ -1,0 +1,264 @@
+{{- /* All scripts of Classic. They must run in Internet Explorer 9, and must not break in 8. So: the JavaScript of 1999 (ES3), no fetch, Promise,
+     classList, dataset, closest or arrow functions, and no reserved word as a property name. Newer things only behind a check.
+     Each catch uses its error: `hugo --minify` writes an unused one as `catch{}`, which old browsers cannot read. */ -}}
+{{- $hasHistory := and .IsHome (or .Site.Params.enableUptimeHistogram (not .Site.Params.hideComponentUptimePercent)) -}}
+{{ if $hasHistory }}{{ partial "history/numbers.html" . }}{{ end }}
+<script>
+  if (window.console && console.log) console.log('cState v7.0.0-r1 - https://github.com/cstate/cstate');
+  document.documentElement.className = 'js';
+
+  // The admin sends people back with a token.
+  if (/(access|invite|confirmation|email_change|recovery)_token/.test(location.hash)) location.pathname = '/admin';
+
+  function listen(target, name, run) {
+    if (target.addEventListener) target.addEventListener(name, run, false);
+    else target.attachEvent('on' + name, run);
+  }
+  function hasClass(element, name) { return (' ' + element.className + ' ').indexOf(' ' + name + ' ') >= 0; }
+  function setClass(element, name, on) {
+    if (hasClass(element, name) === on) return;
+    element.className = on ? element.className + ' ' + name : (' ' + element.className + ' ').replace(' ' + name + ' ', ' ').replace(/^ | $/g, '');
+  }
+  function parentWith(element, name) {
+    while (element && element.nodeType === 1 && !hasClass(element, name)) element = element.parentNode;
+    return element && element.nodeType === 1 ? element : null;
+  }
+  function textOf(element) { return (element.textContent === undefined ? element.innerText : element.textContent).replace(/^\s+|\s+$/g, ''); }
+  function setText(element, text) { if (element.textContent === undefined) element.innerText = text; else element.textContent = text; }
+  function stop(event) { if (event.preventDefault) event.preventDefault(); else event.returnValue = false; }
+  // Internet Explorer 8 cannot read a date such as 2026-12-03T16:05:00Z.
+  function readTime(text) {
+    var time = Date.parse(text), part = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)(?:\.\d+)?(?:Z|([+-])(\d\d):(\d\d))$/.exec(text || '');
+    if (time || !part) return time;
+    return Date.UTC(part[1], part[2] - 1, part[3], part[4], part[5], part[6]) - (part[7] ? (part[7] + 1) * (part[8] * 60 + part[9] * 1) * 60000 : 0);
+  }
+  function nowTime() { return new Date().getTime(); }
+
+  // Categories
+  function toggleCategoryHead(button) {
+    var category = parentWith(button, 'category'), closed = !hasClass(category, 'category--closed');
+    setClass(category, 'category--closed', closed);
+    setClass(category, 'category--open', !closed);
+    button.setAttribute('aria-expanded', String(!closed));
+  }
+
+  // Times. A new browser says them in the language of the page. An old one uses the words of v6.
+  var cstateLanguage = (function () {
+    var code = '{{ T "languageCode" }}' === 'se' ? 'sv' : '{{ T "languageCode" }}';
+    try { return Intl.getCanonicalLocales(code)[0]; } catch (error) { return error && undefined; }
+  })();
+  var relativeFormat = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat(cstateLanguage, { numeric: 'always' }) : null;
+  function relativeTime(time) {
+    var seconds = Math.floor((nowTime() - time) / 1000), amount, unit;
+    if (seconds < 60) { amount = {{ if .Site.Params.skipSeconds }}0{{ else }}seconds{{ end }}; unit = {{ if .Site.Params.skipSeconds }}'minute'{{ else }}'second'{{ end }}; }
+    else if (seconds < 3600) { amount = Math.floor(seconds / 60); unit = 'minute'; }
+    else if (seconds < 86400) { amount = Math.floor(seconds / 3600); unit = 'hour'; }
+    else if (seconds < 5184000) { amount = Math.floor(seconds / 86400); unit = 'day'; }
+    else if (seconds < 63072000) { amount = Math.floor(seconds / 2630016); unit = 'month'; }
+    else { amount = Math.floor(seconds / 31557600); unit = 'year'; }
+    if (relativeFormat && (amount || unit !== 'minute')) return relativeFormat.format(-amount, unit);
+    var words = { second: '{{ T "secondsAgo" }}', minute: ' {{ T "minsAgo" }}', hour: ' {{ T "hoursAgo" }}', day: ' {{ T "daysAgo" }}', month: ' {{ T "monthsAgo" }}', year: ' {{ T "yearsAgo" }}' };
+    return (unit === 'minute' && amount < 1 ? '<1' : amount) + words[unit] + ' {{ T "someTimeAgo" }}';
+  }
+  function localTime(time, short) {
+    if (!window.Intl || !Intl.DateTimeFormat) return new Date(time).toLocaleString();
+    var options = { month: short ? 'short' : 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    if (!short || new Date(time).getFullYear() !== new Date().getFullYear()) options.year = 'numeric';
+    return new Intl.DateTimeFormat(cstateLanguage, options).format(new Date(time));
+  }
+  function daysSince(time) {
+    var days = Math.floor((nowTime() - time) / 86400000);
+    try { return new Intl.NumberFormat(cstateLanguage, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(days); } catch (error) { return error && days + ' {{ T "daysAgo" }}'; }
+  }
+  /** A time that is missing, wrong or in the future keeps the text of the page. */
+  function updateRelativeTimes() {
+    var i, time, all = document.querySelectorAll('.relative-time');
+    for (i = 0; i < all.length; i++) {
+      time = readTime(all[i].getAttribute('data-date'));
+      if (!time || time > nowTime()) continue;
+      all[i].title = localTime(time);
+      setText(all[i], ((all[i].getAttribute('data-time-prefix') || '') + relativeTime(time)).replace(/\s+$/, ''));
+    }
+    all = document.querySelectorAll('[data-last-update]');
+    for (i = 0; i < all.length; i++) {
+      time = readTime(all[i].getAttribute('data-last-update'));
+      if (!time) continue;
+      if (nowTime() - time < 86400000) all[i].setAttribute('hidden', ''); else all[i].removeAttribute('hidden');
+      all[i].title = localTime(time);
+      setText(all[i], '{{ T "noUpdateFor" }} ' + daysSince(time));
+    }
+  }
+  (function () {
+    var all = document.querySelectorAll('time[data-local]');
+    for (var i = 0; i < all.length; i++) {
+      var time = readTime(all[i].getAttribute('datetime')), short = all[i].getAttribute('data-local') === 'short';
+      if (!time) continue;
+      all[i].title = textOf(all[i]).replace(/^\(|\)$/g, '');
+      setText(all[i], short ? '(' + localTime(time, true) + ')' : localTime(time));
+    }
+    updateRelativeTimes();
+    // A page can stay open for days.
+    setInterval(updateRelativeTimes, 5000);
+  })();
+</script>
+{{ if .IsHome }}
+<script>
+  // Subscribe
+  (function () {
+    var button = document.getElementById('subscribe-button'), menu = document.getElementById('subscribe-dropdown');
+    var dialog = document.getElementById('subscribe-modal'), close = document.getElementById('subscribe-modal-close'), overlay = document.getElementById('modal-overlay');
+    if (!button || !menu || !dialog) return;
+    function showMenu(on) { setClass(menu, 'hidden', !on); button.setAttribute('aria-expanded', String(on)); }
+    function isOpen(element) { return !hasClass(element, 'hidden'); }
+    function showDialog(name) {
+      var panels = dialog.getElementsByTagName('div'), form = document.getElementById('cstate-subscription-template');
+      for (var i = 0; i < panels.length; i++) {
+        var panel = panels[i].getAttribute('data-panel');
+        if (!panel) continue;
+        setClass(panels[i], 'hidden', panel !== name);
+        if (panel === 'subscriptions' && panel === name && form && !panels[i].firstChild) panels[i].appendChild(form.content.cloneNode(true));
+      }
+      setClass(overlay, 'hidden', false); setClass(dialog, 'hidden', false); close.focus();
+    }
+    function hideDialog() { setClass(overlay, 'hidden', true); setClass(dialog, 'hidden', true); button.focus(); }
+
+    listen(button, 'click', function () { showMenu(!isOpen(menu)); });
+    listen(button, 'keydown', function (event) {
+      if (event.keyCode !== 40) return;
+      stop(event); showMenu(true);
+      var first = menu.querySelector('a, button'); if (first) first.focus();
+    });
+    var options = menu.querySelectorAll('button[data-option]');
+    for (var i = 0; i < options.length; i++) (function (option) {
+      var name = option.getAttribute('data-option');
+      // The form for updates by mail needs a newer browser.
+      if (name === 'subscriptions' && !window.customElements) { setClass(option, 'hidden', true); return; }
+      listen(option, 'click', function () { showMenu(false); showDialog(name); });
+    })(options[i]);
+    listen(close, 'click', hideDialog);
+    listen(overlay, 'click', hideDialog);
+    listen(document, 'keydown', function (event) {
+      if (event.keyCode !== 27) return;
+      if (isOpen(dialog)) hideDialog(); else if (isOpen(menu)) { showMenu(false); button.focus(); }
+    });
+    listen(document, 'click', function (event) {
+      if (isOpen(menu) && !parentWith(event.target || event.srcElement, 'subscribe-wrapper')) showMenu(false);
+    });
+  })();
+</script>
+{{ end }}
+{{ if $hasHistory }}
+<script>
+  // The charts of the services, and the numbers in the hint beside each name
+  (function () {
+    var picker = document.getElementById('history-span'), days = {{ partial "history/span.html" . }}, loaded = [], i;
+    var colors = { ok: themeOkColor, disrupted: themeDisruptedColor, down: themeDownColor, unknown: '#c9ccc6' };
+
+    function dayText(time) { var day = new Date(time), month = day.getMonth() + 1, date = day.getDate(); return day.getFullYear() + '-' + (month < 10 ? '0' : '') + month + '-' + (date < 10 ? '0' : '') + date; }
+    function make(tag, name, text) { var made = document.createElement(tag); made.className = name; if (text) setText(made, text); return made; }
+    function total(parts, kind) { var sum = 0; for (var i = 0; i < parts.length; i++) if (!kind || parts[i][2] === kind) sum += parts[i][1] - parts[i][0]; return sum; }
+
+    function makeBar(from, to, incidents, since, path, place) {
+      var known = to > since, start = Math.max(from, Math.min(since, to)), end = new Date(to), parts = known ? outageParts(incidents, new Date(start), end) : [], mine = [];
+      for (var i = 0; parts.length && i < incidents.length; i++) if (outageParts([incidents[i]], new Date(start), end).length) mine.push(incidents[i]);
+      var down = total(parts, 'down'), disrupted = total(parts, 'disrupted'), state = !known ? 'unknown' : down ? 'down' : disrupted ? 'disrupted' : 'ok';
+      var bar = make('a', 'histogram-bar'), fill = make('span', 'histogram-bar__fill'), bottom = 0;
+      bar.href = mine.length === 1 && mine[0].permalink ? mine[0].permalink : path; bar.tabIndex = -1;
+      fill.style.backgroundColor = colors[known ? 'ok' : 'unknown'];
+      // A short outage still shows: a mark is never lower than 8 % of the bar.
+      function mark(kind, time) {
+        if (!time) return;
+        var part = make('span', 'histogram-bar__part'), height = Math.min(100 - bottom, Math.max(8, time / Math.max(1, to - from) * 100));
+        part.style.backgroundColor = colors[kind]; part.style.bottom = bottom + '%'; part.style.height = height + '%';
+        fill.appendChild(part); bottom += height;
+      }
+      mark('down', down); mark('disrupted', disrupted);
+      var title = dayText(from) + (to - from > 1.5 * DAY ? ' – ' + dayText(to - 1) : ''), lost = total(parts);
+      var state_ = historyText[state] + (lost ? ', ' + formatLost(lost) : ''), detail = mine.length ? mine[0].title + (mine.length > 1 ? ' +' + (mine.length - 1) : '') : '';
+      var text = title + ' — ' + state_ + (detail ? ': ' + detail : '');
+      bar.setAttribute('aria-label', text);
+      bar.appendChild(fill); bar.appendChild(make('span', 'histogram-tooltip' + (place < 0.35 ? ' histogram-tooltip--start' : place > 0.65 ? ' histogram-tooltip--end' : ''), text));
+      return bar;
+    }
+
+    function draw(component, incidents) {
+      var name = component.id.replace('system-', ''), chart = document.getElementById('histogram-' + name), box = component.querySelector('.component-uptime');
+      var now = new Date(), since = readTime(historySince[name]) || now.getTime(), first = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days + 1), i;
+      if (chart) {
+        setText(chart, '');
+        // A year has one bar for each week.
+        var step = days > 100 ? 7 : 1, count = Math.ceil(days / step);
+        setClass(chart, 'histogram--long', count > 60);
+        for (i = 0; i < count; i++) {
+          var from = new Date(first.getFullYear(), first.getMonth(), first.getDate() + i * step), to = new Date(first.getFullYear(), first.getMonth(), first.getDate() + Math.min(days, (i + 1) * step));
+          var bar = makeBar(from.getTime(), Math.min(to.getTime(), now.getTime()), incidents, since, historyBase + name + '/', i / count);
+          bar.style.width = Math.floor(10000 / count) / 100 + '%';
+          chart.appendChild(bar);
+        }
+        chart.lastChild.tabIndex = 0; chart.setAttribute('role', 'group'); chart.setAttribute('aria-label', textOf(component.querySelector('.component-name')) + ': ' + historyText.group);
+      }
+      if (box) {
+        var start = new Date(Math.min(now, Math.max(first, since))), parts = outageParts(incidents, start, now), lost = total(parts), work = inWorkingHours(parts), counted = 0, checks = 0;
+        for (i = 0; i < incidents.length; i++) if (outageParts([incidents[i]], start, now).length) { counted++; if (incidents[i].seenAt) checks++; }
+        var lines = [formatUptimePercentage(calculateAvailabilityPercentage(incidents, start, now, disruptedShare)) + ' ' + historyText.uptime];
+        if (lost) {
+          lines.push(historyText.lost + ': ' + formatLost(lost), historyText.incidents + ': ' + counted);
+          if (work) lines.push(historyText.work + ': ' + formatLost(work));
+          if (checks) lines.push(historyText.checks + ': ' + checks + ', ' + historyText.people + ': ' + (counted - checks));
+        }
+        setText(box, '');
+        for (i = 0; i < lines.length; i++) box.appendChild(make('span', 'component-uptime__line', lines[i]));
+        box.title = historyText.hint + ' ' + historyText.rule;
+        setClass(parentWith(box, 'tooltip'), 'hidden', false);
+      }
+    }
+
+    function load(component) {
+      var name = component.id.replace('system-', ''), chart = document.getElementById('histogram-' + name);
+      if (!chart && !component.querySelector('.component-uptime')) return;
+      function show(incidents) { loaded.push([component, incidents]); draw(component, incidents); }
+      if (component.getAttribute('data-has-history') !== 'true') { show([]); return; }
+      var request = new XMLHttpRequest();
+      request.open('GET', historyBase + name + '/index.json', true);
+      request.onreadystatechange = function () {
+        if (request.readyState !== 4) return;
+        // A component without posts has no file.
+        if (request.status === 404) { show([]); return; }
+        try {
+          if (request.status !== 200) throw new Error('HTTP ' + request.status);
+          var pages = JSON.parse(request.responseText).pages || [], incidents = [];
+          for (var i = 0; i < pages.length; i++) {
+            var page = pages[i];
+            if (page.is !== 'issue' || page.informational) continue;
+            incidents.push({ title: page.title, permalink: page.permalink, createdAt: readTime(page.impactStart || page.createdAt), resolved: page.resolved, resolvedAt: readTime(page.resolvedAt), seenAt: page.seenAt, severity: (page.componentSeverity || page.severity || '').toLowerCase() });
+          }
+          show(incidents);
+        } catch (error) {
+          if (window.console && console.error) console.error('The history of ' + name + ' did not load: ' + error.message);
+          if (chart) setText(chart, historyText.unknown);
+        }
+      };
+      request.send(null);
+    }
+
+    if (picker) {
+      try { var kept = Number(localStorage.getItem('cstate-history')); if (kept === 30 || kept === 60 || kept === 90 || kept === 365) days = kept; } catch (error) { kept = error; } // The browser keeps nothing.
+      picker.value = String(days);
+      listen(picker, 'change', function () {
+        days = Number(picker.value);
+        try { localStorage.setItem('cstate-history', String(days)); } catch (error) { kept = error; } // It counts for this visit.
+        for (var i = 0; i < loaded.length; i++) draw(loaded[i][0], loaded[i][1]);
+      });
+    }
+    // One bar of a chart is in the tab order. The arrow keys, Home and End go to the others.
+    listen(document, 'keydown', function (event) {
+      var bar = parentWith(event.target || event.srcElement, 'histogram-bar'); if (!bar) return;
+      var next = { 35: bar.parentNode.lastChild, 36: bar.parentNode.firstChild, 37: bar.previousSibling, 39: bar.nextSibling }[event.keyCode];
+      if (!next) return;
+      stop(event); bar.tabIndex = -1; next.tabIndex = 0; next.focus();
+    });
+    var components = document.querySelectorAll('.component');
+    for (i = 0; i < components.length; i++) load(components[i]);
+  })();
+</script>
+{{ end }}

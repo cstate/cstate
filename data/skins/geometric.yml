@@ -1,0 +1,6 @@
+name: Geometric
+summary: A blue header, square cells and a few thick rules.
+author: cState
+license: MIT
+order: 4
+swatch: ['#2352ff', '#ffffff', '#111111']

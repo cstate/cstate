@@ -231,9 +231,6 @@
 - id: open
   translation: "Отвори"
 
-- id: pageGenerated
-  translation: "Страницата е создадена:"
-
 - id: noUpdateSince
   translation: "Последна вест:"
 

@@ -1,0 +1,75 @@
+{{- /* The data of the history charts and the sums with it. Every skin uses this part. It is plain old JavaScript, because Classic also runs in old browsers. */ -}}
+{{- $site := .Site -}}
+{{- $disrupted := 50 -}}{{- if ne .Site.Params.disruptedCountsFor nil -}}{{- $disrupted = .Site.Params.disruptedCountsFor -}}{{- end -}}
+{{- /* Before this day the page did not exist, so nobody knows how things were. */ -}}
+{{- $first := now -}}
+{{- range last 1 (where .Site.RegularPages "Params.section" "issue").ByDate.Reverse -}}{{- if .Date.Before $first -}}{{- $first = .Date -}}{{- end -}}{{- end -}}
+{{- with .Site.Params.historySince -}}{{- $first = time.AsTime . -}}{{- end -}}
+{{- $since := dict -}}
+{{- range (partial "components/metadata.html" .).systems -}}{{- $start := $first -}}{{- with .since -}}{{- $start = time.AsTime . -}}{{- end -}}{{- $since = merge $since (dict (.name | urlize) ($start.Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
+{{- $words := dict "ok" (T "thisIsOk") "disrupted" (T "thisIsDisrupted") "down" (T "thisIsDown") "unknown" (T "notMeasured") "none" (T "noIncidentsRecorded") "uptime" (T "histogramUptime") "hint" (T "histogramUptimeHint") "group" (T "histogramGroupLabel")
+	"rule" (T "ruleDisrupted" (dict "Share" $disrupted)) "lost" (T "timeLost") "incidents" (T "incidents") "work" (T "inWorkingHours") "checks" (T "foundByChecks") "people" (T "postedByPeople") -}}
+<script>
+	var historyText = {{ $words }}, historySince = {{ $since }}, disruptedShare = {{ $disrupted }} / 100;
+	var showComponentUptimePercent = {{ if .Site.Params.hideComponentUptimePercent }}false{{ else }}true{{ end }};
+	var historyBase = {{ "affected/" | relURL }}, DAY = 864e5;
+
+	function formatUptimePercentage(value) {
+		// Always rounded down. Only a component without downtime gets 100 %.
+		if (value === 100) return '100%';
+		var scale = value >= 99 ? 100 : 10;
+		return String(Math.floor(value * scale) / scale) + '%';
+	}
+
+	// availability-calculation:start
+	// Parts of time with a problem, without overlap. The worst problem of a moment counts.
+	function outageParts(incidents, windowStart, windowEnd) {
+		var startMs = windowStart.getTime(), endMs = windowEnd.getTime(), outages = [], edges = [], parts = [], i, j;
+		incidents = incidents || [];
+		for (i = 0; i < incidents.length; i++) {
+			var incident = incidents[i], severity = String(incident.severity || '').toLowerCase();
+			if (incident.informational || severity !== 'down' && severity !== 'disrupted') continue;
+			var from = Math.max(startMs, new Date(incident.createdAt).getTime());
+			var to = Math.min(endMs, incident.resolved ? new Date(incident.resolvedAt).getTime() : endMs);
+			if (isFinite(from) && isFinite(to) && to > from) { outages.push([from, to, severity]); edges.push(from, to); }
+		}
+		edges.sort(function (a, b) { return a - b; });
+		for (i = 0; i + 1 < edges.length; i++) {
+			var a = edges[i], b = edges[i + 1], worst = '';
+			if (a === b) continue;
+			for (j = 0; j < outages.length; j++) if (outages[j][0] <= a && outages[j][1] >= b && worst !== 'down') worst = outages[j][2];
+			if (worst) parts.push([a, b, worst]);
+		}
+		return parts;
+	}
+	function calculateAvailabilityPercentage(incidents, windowStart, windowEnd, share) {
+		var windowDuration = windowEnd.getTime() - windowStart.getTime(), downtime = 0;
+		if (!(windowDuration > 0)) return 100;
+		if (share === undefined) share = 0.5;
+		var parts = outageParts(incidents, windowStart, windowEnd);
+		for (var i = 0; i < parts.length; i++) downtime += (parts[i][1] - parts[i][0]) * (parts[i][2] === 'down' ? 1 : share);
+		return Math.max(0, Math.min(100, ((windowDuration - downtime) / windowDuration) * 100));
+	}
+	// availability-calculation:end
+
+	function formatLost(ms) {
+		var minutes = Math.round(ms / 60000), days = Math.floor(minutes / 1440), hours = Math.floor(minutes % 1440 / 60), words = [];
+		if (days) words.push(days + ' d');
+		if (hours) words.push(hours + ' h');
+		if (minutes % 60 && !days) words.push(minutes % 60 + ' min');
+		return words.join(' ') || '< 1 min';
+	}
+	// Monday to Friday, 9 to 17, on the clock of the visitor.
+	function inWorkingHours(parts) {
+		var sum = 0;
+		for (var i = 0; i < parts.length; i++) {
+			var day = new Date(parts[i][0]); day.setHours(0, 0, 0, 0);
+			for (; day.getTime() < parts[i][1]; day.setDate(day.getDate() + 1)) {
+				if (day.getDay() === 0 || day.getDay() === 6) continue;
+				var from = new Date(day.getTime()).setHours(9), to = new Date(day.getTime()).setHours(17);
+				sum += Math.max(0, Math.min(parts[i][1], to) - Math.max(parts[i][0], from));
+			}
+		}
+		return sum;
+	}
+</script>

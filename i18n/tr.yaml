@@ -230,9 +230,6 @@
 - id: open
   translation: "Aç"
 
-- id: pageGenerated
-  translation: "Sayfa oluşturuldu:"
-
 - id: noUpdateSince
   translation: "Son haber:"
 

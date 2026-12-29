@@ -1,0 +1,6 @@
+name: Classic
+summary: The look of cState v6 and before.
+author: cState
+license: MIT
+order: 8
+swatch: ['#bb3e16', '#ffffff', '#237449']

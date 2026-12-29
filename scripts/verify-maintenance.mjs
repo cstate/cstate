@@ -12,7 +12,7 @@ try{
  fs.writeFileSync(path.join(source,'content/issues/window.md'),'---\n'+JSON.stringify({title,id:'maintenance-test',date:'2026-01-01T00:00:00Z',section:'issue',recordKind:'maintenance',informational:true,resolved:true,severity:'notice',scheduledStart:'2026-03-29T03:00:00+03:00',scheduledEnd:'2026-03-29T05:00:00+03:00'})+'\n---\n\nPublic maintenance only.');
  for(const skin of ['classic','modern']){
   const config=path.join(temp,skin+'.yml'),output=path.join(temp,skin);fs.writeFileSync(config,`params:\n  skin: ${skin}\n`);
-  execFileSync('hugo',['--source',source,'--config',path.join(source,'config.yml')+','+config,'--themesDir',path.dirname(root.replace(/\/$/,'')),'--theme','cstate','--baseURL','https://status.example.test/subdir/','--destination',output],{stdio:'pipe'});
+  execFileSync('hugo',['--source',source,'--config',path.join(source,'config.yml')+','+config,'--themesDir',path.dirname(root.replace(/\/$/,'')),'--theme',path.basename(root),'--baseURL','https://status.example.test/subdir/','--destination',output],{stdio:'pipe'});
   const ics=fs.readFileSync(path.join(output,'maintenance.ics'),'utf8');assert.match(ics,/BEGIN:VCALENDAR\r\n/);assert.match(ics,/DTSTART:20260329T000000Z/);assert.match(ics,/DTEND:20260329T020000Z/);
   for(const line of ics.split('\r\n'))assert.ok(Buffer.byteLength(line)<=75,'RFC5545 content line exceeds 75 octets');
   const unfolded=ics.replaceAll('\r\n ','');assert.ok(unfolded.includes('API\\; storage\\, maintenance '+ 'Ž'.repeat(65)+'\\nSecond line'));

@@ -189,7 +189,7 @@ assert.equal(
 
 assert.doesNotMatch(indexHtml, /fonts\.googleapis\.com|fonts\.gstatic\.com/, 'default pages must not request Google Fonts');
 
-const componentsTemplate = fs.readFileSync('layouts/partials/index/components.html', 'utf-8') + fs.readFileSync('layouts/partials/index/history-script.html', 'utf-8');
+const componentsTemplate = fs.readFileSync('layouts/partials/index/components.html', 'utf-8') + fs.readFileSync('layouts/partials/history/numbers.html', 'utf-8');
 const availabilitySource = componentsTemplate.match(
   /\/\/ availability-calculation:start\n([\s\S]*?)\n\s*\/\/ availability-calculation:end/
 )?.[1];
@@ -220,7 +220,7 @@ const calendarHtml = fs.readFileSync(
   path.join(buildDir, 'issues', '2024-02-24-maintenance-window', 'index.html'),
   'utf-8'
 );
-assert.doesNotMatch(calendarHtml, /const eventDescription = "\\"/, 'calendar descriptions must not be JSON encoded twice');
+assert.doesNotMatch(calendarHtml, /(?:const|var) eventDescription = "\\"/, 'calendar descriptions must not be JSON encoded twice');
 assert.match(calendarHtml, /function escapeICSText/, 'calendar fields must be escaped for ICS text values');
 
 assert.doesNotMatch(

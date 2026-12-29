@@ -1,0 +1,14 @@
+{{- /* The latest incidents and records. Pinned records come first. Open incidents are already at the top of the page. */ -}}
+{{ $incidents := complement (partial "issues/pinned.html" .) (where .Site.RegularPages "Params.section" "issue") }}
+{{ $records := where .Site.RegularPages "Section" "in" (partial "records/sections.html" .) }}
+{{ $all := sort (union $incidents $records) "Date" "desc" }}
+{{ $pinned := where $records "Params.pin" "=" true }}
+{{ $limit := .Site.Params.incidentPostsPerPage | default 10 }}
+{{ if not $all }}
+  <div class="modern-empty-history"><p>{{ T "calmBeforeTheStorm" }}</p></div>
+{{ else }}
+  <div class="modern-incident-list">
+    {{ range first $limit (union $pinned $all) }}{{ if eq .Params.section "issue" }}{{ .Render "small" }}{{ else }}{{ partial "records/card.html" . }}{{ end }}{{ end }}
+  </div>
+  {{ if gt (len $all) $limit }}<p class="modern-history-more"><a href="{{ "issues/" | relURL }}" class="next-link"><span>{{ T "incidentHistory" }}</span><span aria-hidden="true">&rarr;</span></a></p>{{ end }}
+{{ end }}

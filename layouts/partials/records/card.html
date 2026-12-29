@@ -1,3 +1,6 @@
+{{- with partial "skins/find.html" (dict "page" . "name" "records/card") -}}
+{{ partial . $ }}
+{{- else -}}
 {{- $record := partial "records/normalize.html" . -}}
 <a href="{{ .Permalink }}" class="issue record record-card record--{{ $record.type }} no-underline" data-history-item data-history-kind="record" data-history-type="{{ $record.type }}" data-history-date="{{ .Date.Format "2006-01-02" }}">
   {{- $icon := "file-text" -}}
@@ -32,3 +35,4 @@
     {{ partial "time/text.html" (dict "site" .Site "date" .Date) }}
   </time>
 </a>
+{{- end -}}

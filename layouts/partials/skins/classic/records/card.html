@@ -1,0 +1,7 @@
+{{- /* A record in the history looks like an incident of v6: the date, the title and one line. */ -}}
+{{- $record := partial "records/normalize.html" . -}}
+<a href="{{ .Permalink }}" class="issue record record--{{ $record.type }} no-underline">
+  <small class="date float-right {{ cond .Site.Params.useRelativeTime "relative-time" "" }}" title="{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}" data-date="{{ partial "time/iso.html" .Date }}">{{ partial "time/text.html" (dict "site" .Site "date" .Date) }}</small>
+  <h3>{{ .Title }}</h3>
+  <div class="faded">{{ $record.label }}{{ with $record.affected }} – {{ delimit . ", " }}{{ end }}</div>
+</a>

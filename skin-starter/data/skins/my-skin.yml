@@ -1,0 +1,10 @@
+# The skin's own card. cstate.app shows these lines in its list of skins.
+name: My skin
+# One sentence of 80 characters or fewer: what a person sees.
+summary: Cool grey paper, dark green ink and soft corners.
+author: Your name
+license: MIT
+# Three colours of the page, for the small swatch in the list. The first and the last stand on white, so take strong ones.
+swatch: ['#17382c', '#f3f6f4', '#1c7a45']
+# light or dark, if the skin must start that way. Without this line, the page follows the visitor's system.
+# appearance: dark

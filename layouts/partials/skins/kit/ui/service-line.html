@@ -1,7 +1,0 @@
-{{- /* The services on one line, each with its state. The pulse travels only while everything works. */ -}}
-{{- $services := partial "skins/kit/ui/services.html" . -}}
-{{- $calm := true }}{{ range $services }}{{ if ne .status "ok" }}{{ $calm = false }}{{ end }}{{ end -}}
-<ol class="k-line{{ if $calm }} k-line--calm{{ end }}" style="--count:{{ len $services }}">
-  {{ range $i, $one := $services }}<li style="--i:{{ $i }}" data-status="{{ $one.status }}"><a href="{{ $one.href }}"><span class="k-line__node" aria-hidden="true"></span><span class="k-line__name">{{ $one.name }}</span> <span class="k-line__state">{{ $one.text }}</span></a></li>
-  {{ end }}
-</ol>

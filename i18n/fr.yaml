@@ -41,7 +41,7 @@
 
 # "Last checked" + "just now"
 - id: lastChecked
-  translation: Dernière vérification il y a # instead of someTimeAgo
+  translation: Dernière mise à jour
 - id: justNow
   translation: quelques secondes
 #- id: someTimeAgo
@@ -230,9 +230,6 @@
   translation: "Copier dans le presse-papiers"
 - id: open
   translation: "Ouvrir"
-
-- id: pageGenerated
-  translation: "Page générée :"
 
 - id: noUpdateSince
   translation: "Dernière nouvelle :"

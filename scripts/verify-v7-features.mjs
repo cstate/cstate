@@ -44,7 +44,7 @@ try {
       '--baseURL', 'https://status.example/status/', '--destination', output, '--cleanDestinationDir'], { stdio: 'pipe' });
     return fs.readFileSync(path.join(output, 'index.html'), 'utf8');
   }
-  const skins = [...fs.readFileSync(path.join(root, 'data/skins.yml'), 'utf8').matchAll(/^- id: (\S+)/gm)].map(match => match[1]);
+  const skins = fs.readdirSync(path.join(root, 'data/skins')).map(file => file.replace(/\.yml$/, ''));
   for (const skin of skins) {
     overlay.params.skin = skin;
     const home = build();

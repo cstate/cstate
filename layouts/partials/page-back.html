@@ -1,0 +1,2 @@
+{{- /* The way back to the status page. The kit skins say it in one word. */ -}}
+<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span> {{ if eq (partial "skins/kind.html" .) "kit" }}{{ T "overview" }}{{ else }}{{ T "goBack" }} <em>{{ .Site.Title }}</em>{{ end }}</a>

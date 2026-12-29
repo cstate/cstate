@@ -1,0 +1,6 @@
+name: Signal
+summary: An orange field that sends out rings while everything works.
+author: cState
+license: MIT
+order: 2
+swatch: ['#f36b32', '#fffdf9', '#141515']

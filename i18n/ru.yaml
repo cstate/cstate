@@ -233,9 +233,6 @@
 - id: open
   translation: "Открыть"
 
-- id: pageGenerated
-  translation: "Страница создана:"
-
 - id: noUpdateSince
   translation: "Последняя новость:"
 

@@ -226,9 +226,6 @@
 - id: open
   translation: "Abrir"
 
-- id: pageGenerated
-  translation: "Página generada:"
-
 - id: noUpdateSince
   translation: "Última noticia:"
 

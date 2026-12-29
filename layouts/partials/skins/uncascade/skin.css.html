@@ -1,103 +1,44 @@
 {{- partial "skins/kit/font.html" (dict "family" "Public Sans" "weight" "100 900" "files" (dict "latin-ext" "public-sans-latin-ext-wght-normal" "latin" "public-sans-latin-wght-normal")) }}
-/* Uncascade: a dark hall with one light wall. Large thin type, hairlines, a wide table. The history always takes the other scheme. */
+/* Uncascade: a black hall with one light wall. Square corners, thin rules, and the history always takes the other scheme. */
 :root {
   --flip: light;
   --k-font: "Public Sans", system-ui, sans-serif;
-  --k-bg: light-dark(#f4f3ef, #0e0e0e);
-  --k-surface: light-dark(#fbfaf8, #1a1a1a);
-  --k-hover: light-dark(#e7e5de, #1f1f1f);
-  --k-ink: light-dark(#111, #f4f3ef);
-  --k-muted: light-dark(#5c5a54, #a3a19b);
-  --k-line: light-dark(#cfccc3, #333230);
-  --k-accent: light-dark(#111, #f4f3ef);
-  --k-on-accent: light-dark(#f4f3ef, #0e0e0e);
-  --k-focus: #ff4a14;
-  --k-ok: light-dark(#3b3a36, #d5d3cc);
-  --k-disrupted: light-dark(#b04300, #ff9a3d);
-  --k-down: light-dark(#cf2400, #ff4a14);
-  --k-notice: light-dark(#5c5a54, #a3a19b);
-  --k-unknown: light-dark(#dbd8cf, #2b2a28);
-  --k-title: 300 clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem)/1.1 var(--k-display);
+  --k-bg: light-dark(#f4f3ef, #0f0f0f);
+  --k-surface: light-dark(#fbfaf8, #1c1c1c);
+  --k-hover: light-dark(#e9e7e0, #1c1c1c);
+  --k-ink: light-dark(#0a0a0a, #f7f7f5);
+  --k-muted: light-dark(#5e5d59, #a3a29e);
+  --k-line: light-dark(#d5d3cb, #2b2b2a);
+  --k-ok: light-dark(#2f9e63, #63cf93);
+  --k-disrupted: light-dark(#b04a00, #ffab57);
+  --k-down: light-dark(#cc2b2b, #ff6f69);
+  --k-notice: light-dark(#5e5d59, #c9c8c3);
+  --k-unknown: light-dark(#dbd9d1, #2b2b2a);
+  --k-title: 400 clamp(1.75rem, 1.5rem + 1.1vw, 2.375rem)/1.15 var(--k-display);
   --k-radius: 0px;
   --k-control: 0px;
-  --k-pad: 22px;
-  --k-bar: 38px;
-  --k-bar-gap: 3px;
+  --k-pad: 28px;
+  --k-bar: 12px;
   --k-bar-radius: 0;
-  --k-width: 1240px;
+  --k-width: 1120px;
 }
 :root[data-appearance="light"] { --flip: dark; }
 @media (prefers-color-scheme: light) { :root:not([data-appearance]) { --flip: dark; } }
 .k-masthead { border-bottom: 1px solid var(--k-line); }
-.k-brand { font-weight: 500; }
-.k-nav a { position: relative; font-weight: 400; }
-.k-nav a::after { content: ""; position: absolute; inset: auto 12px 6px; height: 1px; background: #ff4a14; transform: scaleX(0); transform-origin: right; transition: transform .32s var(--k-out); }
-.k-nav a[aria-current]::after { transform: none; }
-.subscribe-button { position: relative; overflow: hidden; isolation: isolate; font-weight: 500; border-radius: 0; }
-.subscribe-button::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #ff4a14; clip-path: inset(100% 0 0 0); transition: clip-path .28s var(--k-out); }
-
-.k-hero { padding-block: clamp(56px, 10vw, 136px) clamp(40px, 6vw, 80px); }
-.k-hero .k-mark { display: none; }
-.k-hero__title { max-width: 15ch; font-size: clamp(2.75rem, 1.4rem + 6vw, 6rem); font-weight: 200; line-height: 1; letter-spacing: -.04em; }
-.k-hero:not([data-status="ok"]) .k-hero__title { max-width: 20ch; font-size: clamp(2.25rem, 1.4rem + 4vw, 4.5rem); }
-.k-updated { margin-top: 28px; }
-
-.k-columns { max-width: none; padding: 0; gap: 0; }
-.k-services, .k-history { padding-inline: max(var(--k-gutter), calc((100% - var(--k-width)) / 2)); }
-.k-services { padding-bottom: clamp(56px, 8vw, 112px); }
-.k-history { padding-block: clamp(48px, 7vw, 96px); color-scheme: var(--flip); background: var(--k-bg); color: var(--k-ink); }
-.components { border-top: 1px solid var(--k-ink); }
-.component { transition: background-color .2s; }
-.component-title-row { font-size: 1.1875rem; font-weight: 400; }
-.component:not([data-status="ok"]) .component-title-row { font-weight: 600; }
-.component-status { font-weight: 400; }
-.component:not([data-status="ok"]) .component-status { font-weight: 600; }
-@media (min-width: 960px) {
-  /* One row for each service: name, days, numbers, state. */
-  .component--with-histogram { grid-template: "name bars uptime status" "tags bars uptime status" / minmax(180px, 1.1fr) minmax(0, 3.2fr) minmax(130px, .9fr) 124px; column-gap: 32px; align-items: center; }
-  .component--with-histogram .histogram { margin-top: 0; }
-  .component-uptime { justify-self: start; margin: 0; color: var(--k-ink); text-align: start; font-size: .9375rem; }
-  .component-uptime__lost { display: block; color: var(--k-muted); font-size: .8125rem; }
-  .component-uptime__lost::before { content: none; }
-  .histogram-container::after { display: none; }
-  .component-status { justify-self: end; }
+.k-brand img { height: 25px; }
+@media (max-width: 520px) { .k-brand img { height: 20px; } }
+.subscribe-button { font-weight: 500; }
+.k-hero__title { font-size: clamp(2rem, 1.5rem + 2.2vw, 3.125rem); font-weight: 400; letter-spacing: -.035em; }
+.component-title-row, .modern-incident__title, .record-card__title { font-weight: 500; }
+.k-services .components { border-top: 1px solid var(--k-line); }
+.k-history { color-scheme: var(--flip); background: var(--k-bg); color: var(--k-ink); }
+.modern-incident-list { border-top: 1px solid var(--k-line); }
+.issue { padding-block: 26px; }
+.modern-incident__title, .record-card__title { font-size: 1.25rem; font-weight: 400; letter-spacing: -.015em; }
+main h1, .modern-issue-detail__title, .modern-record-detail__title { font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The days fall into place from above, one after the other. */
+  .histogram[data-rise] .histogram-bar::before { animation-name: unc-fall; animation-duration: .6s; animation-delay: calc(var(--i, 0) * 22ms); }
+  @keyframes unc-fall { from { opacity: 0; transform: translateY(-22px); } }
 }
-.histogram-bar::before { transition: transform .24s var(--k-out), background-color .1s; }
-.announcement-box { border-width: 1px 0; border-color: var(--state); background: none; }
-.announcement-box .announcement-item { padding-inline: 0; }
-.announcement-box + .announcement-box { margin-top: -15px; }
-.announcement-item__title { font-weight: 300; font-size: clamp(1.375rem, 1.2rem + 1vw, 1.875rem); letter-spacing: -.02em; }
-.announcement-severity { color: light-dark(#fff, #0e0e0e); }
-.tag { border-radius: 0; background: none; box-shadow: inset 0 0 0 1px var(--k-line); font-weight: 400; }
-.announcement-severity { box-shadow: none; background: var(--state); font-weight: 600; }
-.record-announcement-box .announcement-item { padding: 20px 0; border-width: 1px 0; background: none; }
-.record-announcement-box .announcement-item__title { font-size: 1.375rem; }
-.segmented { padding: 0; background: none; border: 1px solid var(--k-line); }
-.segmented::before { top: 0; bottom: 0; background: var(--k-ink); }
-.segmented button { font-weight: 400; }
-.segmented button[aria-pressed="true"] { color: var(--k-bg); }
-.modern-history-filter__summary, .modern-history-time { background-color: transparent; font-weight: 400; }
-.modern-history-filter__menu { box-shadow: 0 0 0 1px var(--k-ink); }
-.modern-history-filter__option input, .modern-history-filter__option input::after { border-radius: 0; }
-.modern-incident-list { border-top: 1px solid var(--k-ink); }
-.issue { padding-block: 20px; }
-.issue::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--k-ink); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--k-out); }
-.modern-incident__title, .record-card__title { font-size: 1.125rem; font-weight: 400; text-decoration: none; transition: transform .28s var(--k-out); }
-.modern-incident__mark, .record-card__icon { width: 26px; height: 26px; border-radius: 0; background: none; }
-.record-card .tag { box-shadow: none; }
-.modern-empty-history, .modern-history-empty { border-style: solid; border-width: 1px 0; }
-body:not(.status-homepage) main { --k-width: 880px; }
-main h1, .modern-issue-detail__title, .modern-record-detail__title { font-weight: 300; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem); letter-spacing: -.035em; }
-.kit .planned-work, .kit .incident-facts, .modern-issue-detail__calendar { background: none; border-width: 1px 0; padding-inline: 0; }
-.k-footer h2, .k-footer__title { font-weight: 500; }
-@media (hover: hover) and (pointer: fine) {
-  .subscribe-button:hover::before { clip-path: inset(0); }
-  .subscribe-button:hover { color: #0e0e0e; }
-  .k-nav a:hover::after { transform: none; transform-origin: left; }
-  .component:hover { background: linear-gradient(90deg, transparent, var(--k-hover) 4% 96%, transparent); }
-  .issue:hover::after { transform: none; }
-  .issue:hover :is(.modern-incident__title, .record-card__title) { transform: translateX(8px); }
-  .histogram:hover .histogram-bar:not(:hover)::before { opacity: 1; }
-  .histogram-bar:hover::before { background: #ff4a14; transform: scaleY(1.24); }
-}
-.issue:active { background: var(--k-hover); }
+@media (hover: hover) and (pointer: fine) { .subscribe-button:hover { background: light-dark(#333, #d9d8d3); } }

@@ -6,7 +6,7 @@
 <main id="main">
 	<header>
 		<div class="contain">
-			<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+			{{ partial "page-back.html" . }}
 			<div class="padding"></div>
 			<div class="padding"></div>
 
@@ -37,87 +37,45 @@
 	<!-- No incident listing here. Just a static page. -->
 
 	<script>
-		// Bring in your cState color config
-		const colorOk = "{{ .Site.Params.ok }}";
-		const colorDown = "{{ .Site.Params.down }}";
-		const colorDisrupted = "{{ .Site.Params.disrupted }}";
-		const colorMaintenance = "{{ .Site.Params.notice }}";
+		// The address of a component without posts has no page. This page then shows the component. Plain old JavaScript, for old browsers too.
+		(function () {
+			var states = {
+				ok: ["{{ .Site.Params.ok }}", "◆ {{ T "thisIsOk" }}"],
+				notice: ["{{ .Site.Params.notice }}", "◆ {{ T "thisIsNotice" }}"],
+				disrupted: ["{{ .Site.Params.disrupted }}", "▲ {{ T "thisIsDisrupted" }}"],
+				down: ["{{ .Site.Params.down }}", "■ {{ T "thisIsDown" }}"]
+			};
+			var path = location.pathname.split("/"), slug = path[path.length - 2];
 
-		// Bring in text translations
-		const txtOk = "{{ T "thisIsOk" }}";
-		const txtDown = "{{ T "thisIsDown" }}";
-		const txtDisrupted = "{{ T "thisIsDisrupted" }}";
-		const txtMaintenance = "{{ T "thisIsNotice" }}";
+			function slugify(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
+			function write(id, text) { var element = document.getElementById(id); if (element.textContent === undefined) element.innerText = text; else element.textContent = text; }
+			function showNotFound() {
+				write("component-title", "404 - {{ T "notFound" }}");
+				write("component-description", "{{ T "notFoundText" }}");
+			}
+			function showSystem(system) {
+				var state = states[system.status] || states.ok, marker = document.createElement("strong");
+				write("component-title", system.name);
+				if (system.description) write("component-description", system.description);
+				marker.id = "status-text";
+				marker.style.color = state[0];
+				document.getElementById("status-marker").appendChild(marker);
+				write("status-text", state[1]);
+			}
 
-		// Symbols or icons
-		const symOk = "◆";
-		const symDown = "■";
-		const symDisrupted = "▲";
-		const symMaintenance = "◆";
-
-		// Helper to slugify system names (to compare with path)
-		function slugify(name) {
-			return name.toLowerCase()
-				.replace(/[^a-z0-9]+/g, '-')
-				.replace(/^-+|-+$/g, '');
-		}
-
-		// Derive the system slug from the URL path.
-		// e.g. /affected/backup-gateway/ => systemSlug = "backup-gateway"
-		const pathParts = window.location.pathname.split('/');
-		let systemSlug = pathParts[pathParts.length - 2];
-		// If your route is /affected/backup-gateway without a trailing slash,
-		// adjust the index logic or ensure trailing slash is forced.
-
-		// Provide fallback 404 UI
-		function show404() {
-			document.getElementById("component-title").textContent = "404 - {{ T "notFound" }}";
-			document.getElementById("component-description").textContent =
-				"{{ T "notFoundText" }}";
-			document.getElementById("status-marker").innerHTML = "";
-		}
-
-		// Fetch index.json and compare
-		fetch("/index.json", { cache: "no-cache" })
-			.then(resp => {
-				if (!resp.ok) throw new Error(resp.statusText);
-				return resp.json();
-			})
-			.then(data => {
-				// Attempt to find a system whose slug matches systemSlug
-				const found = data.systems.find(sys => slugify(sys.name) === systemSlug);
-				if (!found) {
-					show404();
-					return;
-				}
-
-				// Found a system: Update the page
-				document.getElementById("component-title").textContent = found.name;
-				if (found.description) {
-					document.getElementById("component-description").textContent = found.description;
-				}
-
-				// Now set status
-				const marker = document.getElementById("status-marker");
-				switch (found.status) {
-					case "down":
-						marker.innerHTML = `<strong style="color: ${colorDown}">${symDown} ${txtDown}</strong>`;
-						break;
-					case "disrupted":
-						marker.innerHTML = `<strong style="color: ${colorDisrupted}">${symDisrupted} ${txtDisrupted}</strong>`;
-						break;
-					case "notice":
-						marker.innerHTML = `<strong style="color: ${colorMaintenance}">${symMaintenance} ${txtMaintenance}</strong>`;
-						break;
-					default:
-						marker.innerHTML = `<strong style="color: ${colorOk}">${symOk} ${txtOk}</strong>`;
-						break;
-				}
-			})
-			.catch(err => {
-				// If fetching or parsing fails, revert to 404 UI
-				show404();
-			});
+			var request = new XMLHttpRequest();
+			request.open("GET", {{ "index.json" | relURL }}, true);
+			request.onreadystatechange = function () {
+				if (request.readyState !== 4) return;
+				var found = null;
+				try {
+					var systems = JSON.parse(request.responseText).systems;
+					for (var i = 0; i < systems.length; i++) if (slugify(systems[i].name) === slug) found = systems[i];
+				} catch (error) { found = error && null; } // No list of components: the page was not found.
+				if (found) showSystem(found); else showNotFound();
+			};
+			request.send(null);
+		})();
 	</script>
 
 </main>

@@ -1,73 +1,6 @@
 {{- /* The history charts of the components, and the numbers beside them. Everything comes from the posts of this page, and it says so. */ -}}
-{{- $site := .Site -}}
-{{- $disrupted := 50 -}}{{- if ne .Site.Params.disruptedCountsFor nil -}}{{- $disrupted = .Site.Params.disruptedCountsFor -}}{{- end -}}
-{{- /* Before this day the page did not exist, so nobody knows how things were. */ -}}
-{{- $first := now -}}
-{{- range last 1 (where .Site.RegularPages "Params.section" "issue").ByDate.Reverse -}}{{- if .Date.Before $first -}}{{- $first = .Date -}}{{- end -}}{{- end -}}
-{{- with .Site.Params.historySince -}}{{- $first = time.AsTime . -}}{{- end -}}
-{{- $since := dict -}}
-{{- range (partial "components/metadata.html" .).systems -}}{{- $start := $first -}}{{- with .since -}}{{- $start = time.AsTime . -}}{{- end -}}{{- $since = merge $since (dict (.name | urlize) ($start.Format "2006-01-02T15:04:05Z07:00")) -}}{{- end -}}
-{{- $words := dict "ok" (T "thisIsOk") "disrupted" (T "thisIsDisrupted") "down" (T "thisIsDown") "unknown" (T "notMeasured") "none" (T "noIncidentsRecorded") "uptime" (T "histogramUptime") "hint" (T "histogramUptimeHint") "group" (T "histogramGroupLabel")
-	"rule" (T "ruleDisrupted" (dict "Share" $disrupted)) "lost" (T "timeLost") "incidents" (T "incidents") "work" (T "inWorkingHours") "checks" (T "foundByChecks") "people" (T "postedByPeople") -}}
+{{ partial "history/numbers.html" . }}
 <script>
-	var historyText = {{ $words }}, historySince = {{ $since }}, disruptedShare = {{ $disrupted }} / 100;
-	var showComponentUptimePercent = {{ if .Site.Params.hideComponentUptimePercent }}false{{ else }}true{{ end }};
-	var historyBase = {{ "affected/" | relURL }}, DAY = 864e5;
-
-	function formatUptimePercentage(value) {
-		// Always rounded down. Only a component without downtime gets 100 %.
-		if (value === 100) return '100%';
-		var scale = value >= 99 ? 100 : 10;
-		return String(Math.floor(value * scale) / scale) + '%';
-	}
-
-	// availability-calculation:start
-	// Parts of time with a problem, without overlap. The worst problem of a moment counts.
-	function outageParts(incidents, windowStart, windowEnd) {
-		var startMs = windowStart.getTime(), endMs = windowEnd.getTime(), outages = [], edges = [];
-		(incidents || []).forEach(function (incident) {
-			var severity = String(incident.severity || '').toLowerCase();
-			if (incident.informational || severity !== 'down' && severity !== 'disrupted') return;
-			var from = Math.max(startMs, new Date(incident.createdAt).getTime());
-			var to = Math.min(endMs, incident.resolved ? new Date(incident.resolvedAt).getTime() : endMs);
-			if (Number.isFinite(from) && Number.isFinite(to) && to > from) { outages.push([from, to, severity]); edges.push(from, to); }
-		});
-		edges.sort(function (a, b) { return a - b; });
-		var parts = [];
-		for (var i = 0; i + 1 < edges.length; i++) {
-			var a = edges[i], b = edges[i + 1];
-			if (a === b) continue;
-			var now = outages.filter(function (o) { return o[0] <= a && o[1] >= b; });
-			if (now.length) parts.push([a, b, now.some(function (o) { return o[2] === 'down'; }) ? 'down' : 'disrupted']);
-		}
-		return parts;
-	}
-	function calculateAvailabilityPercentage(incidents, windowStart, windowEnd, share) {
-		var windowDuration = windowEnd.getTime() - windowStart.getTime();
-		if (!(windowDuration > 0)) return 100;
-		if (share === undefined) share = 0.5;
-		var downtime = outageParts(incidents, windowStart, windowEnd).reduce(function (sum, part) { return sum + (part[1] - part[0]) * (part[2] === 'down' ? 1 : share); }, 0);
-		return Math.max(0, Math.min(100, ((windowDuration - downtime) / windowDuration) * 100));
-	}
-	// availability-calculation:end
-
-	function formatLost(ms) {
-		var minutes = Math.round(ms / 60000), days = Math.floor(minutes / 1440), hours = Math.floor(minutes % 1440 / 60);
-		return [days && days + ' d', hours && hours + ' h', minutes % 60 && !days && minutes % 60 + ' min'].filter(Boolean).join(' ') || '< 1 min';
-	}
-	// Monday to Friday, 9 to 17, on the clock of the visitor.
-	function inWorkingHours(parts) {
-		var sum = 0;
-		parts.forEach(function (part) {
-			var day = new Date(part[0]); day.setHours(0, 0, 0, 0);
-			for (; day.getTime() < part[1]; day.setDate(day.getDate() + 1)) {
-				if (day.getDay() === 0 || day.getDay() === 6) continue;
-				var from = new Date(day).setHours(9), to = new Date(day).setHours(17);
-				sum += Math.max(0, Math.min(part[1], to) - Math.max(part[0], from));
-			}
-		});
-		return sum;
-	}
 	function dayText(date, withYear) { return date.toLocaleDateString(document.documentElement.lang || undefined, withYear ? { month: 'short', day: 'numeric', year: 'numeric' } : { month: 'short', day: 'numeric' }); }
 	function element(tag, name, text) { var made = document.createElement(tag); if (name) made.className = name; if (text) made.textContent = text; return made; }
 
@@ -95,8 +28,8 @@
 		var counted = incidents.filter(function (i) { return outageParts([i], windowStart, now).length; }), checks = counted.filter(function (i) { return i.seenAt; }).length;
 		if (chart) {
 			chart.textContent = '';
-			// A year has one bar for each week.
-			var step = days > 100 ? 7 : 1;
+			// A year has one bar for each week. The kit skins show thirty bars, so a bar can stand for two or three days.
+			var step = days > 100 ? 7 : chart.closest('.kit') ? days / 30 : 1;
 			for (var i = 0; i < days; i += step) {
 				var from = new Date(first); from.setDate(from.getDate() + i); var to = new Date(first); to.setDate(to.getDate() + Math.min(days, i + step));
 				chart.append(historyBar(from.getTime(), Math.min(to.getTime(), now.getTime()), incidents, since, historyBase + name + '/'));
@@ -105,14 +38,14 @@
 			chart.parentNode.setAttribute('data-from', dayText(first, days > 300));
 		}
 		if (uptime && showComponentUptimePercent) {
-			var value = formatUptimePercentage(calculateAvailabilityPercentage(incidents, windowStart, now, disruptedShare)) + ' ' + historyText.uptime;
+			var value = element('span', 'component-uptime__value', formatUptimePercentage(calculateAvailabilityPercentage(incidents, windowStart, now, disruptedShare))); value.append(element('span', 'component-uptime__word', ' ' + historyText.uptime));
 			var more = lost ? [historyText.lost + ': ' + formatLost(lost), historyText.incidents + ': ' + counted.length, work ? historyText.work + ': ' + formatLost(work) : '', checks ? historyText.checks + ': ' + checks + ', ' + historyText.people + ': ' + (counted.length - checks) : ''].filter(Boolean) : [];
-			uptime.textContent = ''; uptime.append(element('span', 'component-uptime__value', value)); if (more.length) uptime.append(element('span', 'component-uptime__lost', more.join(' · ')));
+			uptime.textContent = ''; uptime.append(value); if (more.length) uptime.append(element('span', 'component-uptime__lost', more.join('\n')));
 			uptime.title = historyText.hint + ' ' + historyText.rule; uptime.hidden = false;
 		}
 	}
 	document.addEventListener('keydown', function (event) {
-		var bar = event.target.closest('.histogram-bar'); if (!bar) return;
+		var bar = event.target.closest('.histogram-bar'); if (event.key === 'Escape' && event.target.closest('.component-hint')) event.target.blur(); if (!bar) return;
 		if (event.key === 'Escape') { bar.setAttribute('data-dismissed', ''); return; }
 		var bars = Array.from(bar.parentNode.querySelectorAll('.histogram-bar')), index = bars.indexOf(bar), next = { ArrowRight: Math.min(bars.length - 1, index + 1), ArrowLeft: Math.max(0, index - 1), Home: 0, End: bars.length - 1 }[event.key];
 		if (next === undefined) return;
@@ -120,11 +53,11 @@
 	});
 	document.addEventListener('focusout', function (event) { var bar = event.target.closest && event.target.closest('.histogram-bar'); if (bar) bar.removeAttribute('data-dismissed'); });
 	(function () {
-		var spans = [30, 60, 90, 365], days = 60, loaded = [], picker = document.querySelector('.history-span');
-		try { var kept = Number(localStorage.getItem('cstate-history')); if (spans.indexOf(kept) >= 0) days = kept; } catch (error) { /* The browser keeps nothing. */ }
-		function mark() { if (picker) picker.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed', String(Number(button.value) === days)); }); }
+		var spans = [30, 60, 90, 365], days = {{ partial "history/span.html" . }}, loaded = [], picker = document.querySelector('[data-history-span]');
+		if (picker) try { var kept = Number(localStorage.getItem('cstate-history')); if (spans.indexOf(kept) >= 0) days = kept; } catch (error) { /* The browser keeps nothing. */ }
+		function mark() { if (picker) picker.querySelectorAll('button[value]').forEach(function (button) { button.setAttribute(button.getAttribute('role') ? 'aria-checked' : 'aria-pressed', String(Number(button.value) === days)); }); }
 		if (picker) picker.addEventListener('click', function (event) {
-			var button = event.target.closest('button'); if (!button) return;
+			var button = event.target.closest('button[value]'); if (!button) return;
 			days = Number(button.value); try { localStorage.setItem('cstate-history', String(days)); } catch (error) { /* It counts for this visit. */ }
 			mark(); loaded.forEach(function (one) { renderHistory(one[0], one[1], days); });
 		});

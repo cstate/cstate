@@ -13,5 +13,23 @@
   {{ end }}
 </section>
 <style>.planned-work{margin:16px 0;padding:18px 24px;border-radius:12px;background:#f1f1ec;color:#141515}.planned-work h2{margin:0 0 8px;font-size:15px;font-weight:600}.planned-work p{margin:0;padding:8px 0}.planned-work a{color:inherit}.planned-work small{opacity:.72}{{ if not .Site.Params.disableDarkMode }}@media(prefers-color-scheme:dark){.planned-work{background:#242625;color:#f1f1ec}}{{ end }}</style>
-<script>(function(){function look(){document.querySelectorAll('[data-planned]').forEach(function(item){var now=Date.now(),from=Date.parse(item.dataset.start),to=Date.parse(item.dataset.end);item.hidden=now>to;item.querySelector('.planned-work__now').hidden=!(now>=from&&now<=to)});var box=document.querySelector('.planned-work');box.hidden=!box.querySelector('[data-planned]:not([hidden])')}look();setInterval(look,30000)})();</script>
+<script>
+(function () {
+  // Plain old JavaScript: the Classic skin also runs in old browsers.
+  var box = document.getElementById('planned-work-title').parentNode, items = box.getElementsByTagName('p');
+  function show(element, on) { if (on) element.removeAttribute('hidden'); else element.setAttribute('hidden', ''); }
+  function look() {
+    var now = new Date().getTime(), left = 0;
+    for (var i = 0; i < items.length; i++) {
+      var from = Date.parse(items[i].getAttribute('data-start')), to = Date.parse(items[i].getAttribute('data-end'));
+      if (!(now > to)) left++;
+      show(items[i], !(now > to));
+      if (from && to) show(items[i].querySelector('.planned-work__now'), now >= from && now <= to);
+    }
+    show(box, left > 0);
+  }
+  look();
+  setInterval(look, 30000);
+})();
+</script>
 {{ end }}

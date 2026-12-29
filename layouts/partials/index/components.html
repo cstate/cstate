@@ -11,10 +11,15 @@
 {{ $hideComponentUptimePercent := .Site.Params.hideComponentUptimePercent | default false }}
 {{ $showComponentUptimePercent := not $hideComponentUptimePercent }}
 
+{{ $kit := eq (partial "skins/kind.html" .) "kit" }}
 {{ if $uptimeHistogramEnabled }}
-<div class="history-span segmented hide-without-js" role="group" aria-label="{{ T "historySpan" }}">
-	{{ range slice 30 60 90 365 }}<button type="button" value="{{ . }}" aria-pressed="{{ eq . 60 }}">{{ T "spanDays" (dict "Count" .) }}</button>{{ end }}
+{{ if $kit }}{{ partial "skins/kit/ui/span-menu.html" . }}
+{{ else if not .Site.Params.hideHistorySpan }}
+{{ $days := partial "history/span.html" . }}
+<div class="history-span segmented hide-without-js" role="group" aria-label="{{ T "historySpan" }}" data-history-span>
+	{{ range slice 30 60 90 365 }}<button type="button" value="{{ . }}" aria-pressed="{{ eq . $days }}">{{ T "spanDays" (dict "Count" .) }}</button>{{ end }}
 </div>
+{{ end }}
 {{ end }}
 <!-- The main categories layout -->
 <div class="categories">
@@ -102,7 +107,7 @@
 					data-has-history="{{ if $componentPages }}true{{ else }}false{{ end }}">
 				<div class="component-main">
 					<span class="component-title-row">
-						{{ if and (eq $skin "modern") $system.description }}
+						{{ if and (eq $skin "modern") $system.description (not $kit) }}
 							<span class="component-title-tooltip">
 								{{ if $componentPage }}<a href="{{ $componentPage.RelPermalink }}" class="no-underline component-name">{{ else }}<span class="component-name">{{ end }}
 									{{ default $system.name $system.displayName }}
@@ -114,6 +119,8 @@
 								{{ default $system.name $system.displayName }}
 							{{ if $componentPage }}</a>{{ else }}</span>{{ end }}
 						{{ end }}
+
+						{{ if $kit }}{{ with $system.description }}<span class="component-description">{{ . | markdownify }}</span>{{ end }}{{ end }}
 
 						{{ if ne $skin "modern" }}
 							{{ with $system.description }}
@@ -138,6 +145,16 @@
 								{{ end }}
 							</a>
 						{{ end }}
+
+						{{ if and (eq $skin "modern") (not $kit) $hasHistogram $showComponentUptimePercent }}
+							{{ $hint := printf "uptime-%s" (.name | urlize) }}
+							<span class="component-hint">
+								<button type="button" class="component-hint__button" aria-label="{{ default $system.name $system.displayName }}: {{ T "histogramUptime" }}" aria-describedby="{{ $hint }}">
+									{{ partial "skins/modern/icon" (dict "name" "info" "class" "component-hint__icon") }}
+								</button>
+								<span class="component-uptime" id="{{ $hint }}" role="tooltip" hidden></span>
+							</span>
+						{{ end }}
 					</span>
 					{{ if and (eq $skin "modern") (not $hasHistogram) }}
 					<span class="component-status component-status--inline">
@@ -157,7 +174,7 @@
 				</div>
 
 				{{ if eq $skin "modern" }}
-					{{ if or $activeComponentRecords (ne $componentExperiments.status "none") }}
+					{{ if and (not $kit) (or $activeComponentRecords (ne $componentExperiments.status "none")) }}
 					<div class="component-records">
 						{{ if ne $componentExperiments.status "none" }}
 							<a href="{{ $componentExperiments.href }}" class="tag component-record-tag component-record-tag--experiment no-underline" title="{{ $componentExperiments.label }}" aria-label="{{ $componentExperiments.label }}">
@@ -174,7 +191,7 @@
 
 					{{ if $hasHistogram }}
 					<div class="component-health">
-						{{ if $showComponentUptimePercent }}
+						{{ if and $kit $showComponentUptimePercent }}
 						<span class="component-uptime" hidden></span>
 						{{ end }}
 						<span class="component-status">

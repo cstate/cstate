@@ -9,7 +9,7 @@ const { chromium, webkit } = createRequire(import.meta.url)(process.env.CSTATE_P
 const root = process.cwd(), temp = fs.mkdtempSync(path.join(os.tmpdir(), 'cstate-timestamps-'));
 const site = path.join(temp, 'site'), output = path.join(temp, 'public');
 const format = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/;
-const source = fs.readFileSync('layouts/partials/index/history-script.html', 'utf8').match(/\/\/ availability-calculation:start\n([\s\S]*?)\n\s*\/\/ availability-calculation:end/)[1];
+const source = fs.readFileSync('layouts/partials/history/numbers.html', 'utf8').match(/\/\/ availability-calculation:start\n([\s\S]*?)\n\s*\/\/ availability-calculation:end/)[1];
 const files = directory => fs.readdirSync(directory, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? files(path.join(directory, entry.name)) : [path.join(directory, entry.name)]);
 function checkDates(value) {
   if (Array.isArray(value)) value.forEach(checkDates);
@@ -41,7 +41,7 @@ try {
     assert.equal(information.resolvedAt, '2026-01-04T11:00:00+02:00');
     assert.equal(JSON.parse(fs.readFileSync(path.join(output, 'issues/open/index.json'), 'utf8')).resolvedAt, '');
     const calendar = fs.readFileSync(path.join(output, 'issues/maintenance/index.html'), 'utf8');
-    assert.equal(calendar.match(/const endDateRaw = ([^;]+);/)?.[1], '"2026-01-05T11:00:00Z"');
+    assert.equal(calendar.match(/(?:const|var) endDateRaw = ([^;]+);/)?.[1], '"2026-01-05T11:00:00Z"');
     const incidents = JSON.parse(fs.readFileSync(path.join(output, 'affected/api/index.json'), 'utf8')).pages.filter(page => page.is === 'issue');
     for (const [engine, browserType] of Object.entries({ chromium, webkit })) {
       const browser = await browserType.launch({ headless: true });

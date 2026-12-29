@@ -23,6 +23,10 @@ The code you write should be:
 + spaced out instead of being in all one big pile,
 + readable to humans. If it is not immediately obvious, add some comments.
 
+## I want to share a skin
+
+[Read the guide](https://cstate.app/docs/skins/#share-it). Your skin stays in your own repository. Add one entry to `community-skins.json` and open a pull request to the `v7` branch, with a picture of the page (1280 x 800).
+
 ## I want to translate
 
 [Read this](https://github.com/cstate/cstate/wiki/Translations#add-your-translations).

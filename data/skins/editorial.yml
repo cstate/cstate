@@ -1,0 +1,6 @@
+name: Editorial
+summary: Warm paper, one serif and burgundy ink.
+author: cState
+license: MIT
+order: 5
+swatch: ['#5b232b', '#f8f2e8', '#261c18']

@@ -42,7 +42,7 @@
 
 # "Last checked" + "just now"
 - id: lastChecked
-  translation: Paskutinį kartą atnaujinta prieš
+  translation: Paskutinį kartą atnaujinta
 - id: justNow
   translation: <5s
 - id: someTimeAgo
@@ -342,9 +342,6 @@
   translation: "Tyrimo pastaba"
 - id: recordType_research-note_plural
   translation: "Tyrimų pastabos"
-
-- id: pageGenerated
-  translation: "Puslapis sukurtas:"
 
 - id: noUpdateSince
   translation: "Paskutinė žinia:"

@@ -1,0 +1,4 @@
+{{- /* The number of days in the history of each service: params.historyDays, or 60. */ -}}
+{{- $days := int (.Site.Params.historyDays | default 60) -}}
+{{- if not (in (slice 30 60 90 365) $days) -}}{{- errorf "params.historyDays must be 30, 60, 90 or 365, not %d." $days -}}{{- end -}}
+{{- return $days -}}

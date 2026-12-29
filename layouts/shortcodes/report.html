@@ -1,3 +1,4 @@
 <cstate-status-tool theme="{{ if .Site.Params.disableDarkMode }}light{{ else }}system{{ end }}" base="{{ .Site.BaseURL }}"{{ with .Get "repository" }} repository="{{ . }}"{{ end }}{{ with .Get "provider" }} provider="{{ . }}"{{ end }}{{ with .Get "branch" }} branch="{{ . }}"{{ end }}{{ with .Get "labels" }} labels="{{ . }}"{{ end }}></cstate-status-tool>
 <script type="module" src="{{ "cstate-status-tool.mjs" | relURL }}?v=2"></script>
+<script nomodule>document.write("<p>This form needs a newer browser. You can also create an incident Markdown file in your repository.</p>")</script>
 <noscript>Enable JavaScript to prepare an update, or create an incident Markdown file in your repository.</noscript>

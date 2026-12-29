@@ -47,6 +47,8 @@
     {{- $kind := partial "skins/kind.html" . -}}
     {{ if eq $kind "kit" }}
     {{ partial "skins/kit/head.html" . }}
+    {{ else if eq $kind "classic" }}
+    {{ partial "skins/classic/head.html" . }}
     {{ else }}
     <style>
     html, body {
@@ -4332,7 +4334,6 @@
     .skin-modern .announcement-box[data-announcement-severity] .announcement-item { border-left-color: var(--announcement-color); }
     .announcement-severity { color: var(--announcement-color); font-weight: 700; }
     {{ if eq $skin "modern" }}{{ partial "skins/modern/look.css.html" . | safeCSS }}{{ end }}
-    {{ if eq $kind "classic" }}{{ partial "skins/classic/look.css.html" . | safeCSS }}{{ end }}
     </style>
     {{ end }}
     {{ if .Site.Params.enableCustomHTML }}

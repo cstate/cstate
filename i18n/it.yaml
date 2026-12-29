@@ -232,9 +232,6 @@
 - id: open
   translation: "Apri"
 
-- id: pageGenerated
-  translation: "Pagina generata:"
-
 - id: noUpdateSince
   translation: "Ultima notizia:"
 

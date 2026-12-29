@@ -1,14 +1,10 @@
-{{- /* The top of every page: the name of the site, where you are, and Subscribe. */ -}}
-{{- $records := where .Site.RegularPages "Section" "in" (partial "records/sections.html" .) -}}
-{{- $section := .Section -}}
+{{- /* The top of every page: the logo, one link to the history, and Subscribe. */ -}}
 <a href="#main" class="skip-link">{{ T "skipToContent" }}</a>
 <header class="k-masthead">
   <div class="k-wrap k-masthead__inner">
     {{ partial "skins/kit/ui/brand.html" . }}
     <nav class="k-nav" aria-label="{{ .Site.Title }}">
-      <a href="{{ .Site.BaseURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ T "overview" }}</a>
-      {{ if not .Site.Params.disableIncidentHistory }}<a href="{{ "issues/" | relURL }}"{{ if eq $section "issues" }} aria-current="{{ cond .IsPage "true" "page" }}"{{ end }}>{{ T "incidents" }}</a>{{ end }}
-      {{ if $records }}<a href="{{ "records/" | relURL }}"{{ if or (eq $section "records") (partial "records/is-section.html" $section) }} aria-current="{{ cond (eq $section "records") "page" "true" }}"{{ end }}>{{ T "records" }}</a>{{ end }}
+      {{ if not .Site.Params.disableIncidentHistory }}<a href="{{ "issues/" | relURL }}"{{ if eq .Section "issues" }} aria-current="{{ cond .IsPage "true" "page" }}"{{ end }}>{{ T "history" }}</a>{{ end }}
       {{ range .Site.Params.customTabs }}<a href="{{ .link }}">{{ .name }}</a>{{ end }}
     </nav>
     {{ partial "skins/modern/subscribe.html" . }}

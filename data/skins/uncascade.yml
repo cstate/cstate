@@ -1,0 +1,7 @@
+name: Uncascade
+summary: Black and sharp, with one light wall for the history.
+author: cState
+license: MIT
+order: 7
+appearance: dark
+swatch: ['#0f0f0f', '#f7f7f5', '#0f0f0f']

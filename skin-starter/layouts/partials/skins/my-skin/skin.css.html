@@ -1,0 +1,39 @@
+/* My skin. Every colour has two values: light-dark(<light page>, <dark page>).
+   Delete a line to get the value of the kit back. */
+:root {
+  /* Page */
+  --k-bg: light-dark(#f3f6f4, #101613);
+  --k-surface: light-dark(#ffffff, #1a221e);
+  --k-ink: light-dark(#17382c, #e6f0eb);
+  --k-muted: light-dark(#51655c, #9db0a7);
+  --k-line: light-dark(#d8e0dc, #2b3831);
+
+  /* Buttons and links. --k-on-accent is the text on a button. */
+  --k-accent: light-dark(#17382c, #a8dcc4);
+  --k-on-accent: light-dark(#ffffff, #101613);
+
+  /* States of a service */
+  --k-ok: light-dark(#1c7a45, #5fcf8f);
+  --k-disrupted: light-dark(#a35200, #f5a54a);
+  --k-down: light-dark(#c02a2a, #ff7b72);
+  --k-notice: light-dark(#2457c5, #8ab4ff);
+
+  /* Type */
+  --k-font: system-ui, sans-serif;
+  --k-display: var(--k-font);
+
+  /* Shape and space */
+  --k-width: 1000px;
+  --k-radius: 16px;
+  --k-control: 10px;
+  --k-gap: clamp(72px, 9vw, 128px);
+
+  /* The bars of the history chart: thickness, gap and corners */
+  --k-bar: 14px;
+  --k-bar-gap: 3px;
+  --k-bar-radius: 4px;
+}
+
+/* Add only the rules that differ from the kit. They always win over the kit, without !important. */
+.components { padding: 8px 24px; border-radius: var(--k-radius); background: var(--k-surface); }
+.component:last-child { border-bottom: 0; }

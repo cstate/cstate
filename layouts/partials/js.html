@@ -1,3 +1,6 @@
+{{ with partial "skins/find.html" (dict "page" . "name" "js") }}
+{{ partial . $ }}
+{{ else }}
 <script type="text/javascript">
   /**
    * Dev toolset
@@ -111,7 +114,7 @@
   // A page can stay open for days.
   setInterval(updateRelativeTimes, 5000);
 </script>
-
+{{ end }}
 
 {{ with .Site.Params.googleAnalytics }}{{ if ne . "UA-00000000-1" }}
   <!-- Global site tag (gtag.js) - Google Analytics -->

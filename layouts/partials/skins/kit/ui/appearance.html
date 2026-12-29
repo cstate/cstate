@@ -1,7 +1,4 @@
+{{- /* One button for light and dark. The script shows the scheme that the page has now. */ -}}
 {{- if not .Site.Params.disableDarkMode -}}
-{{- $now := partial "skins/appearance.html" . -}}
-{{- partial "skins/kit/ui/segmented.html" (dict "label" (T "appearance") "class" "k-appearance" "attr" "data-appearance-switch" "options" (slice
-  (dict "value" "system" "text" (T "appearanceSystem") "icon" "contrast" "on" (not $now))
-  (dict "value" "light" "text" (T "appearanceLight") "icon" "sun" "on" (eq $now "light"))
-  (dict "value" "dark" "text" (T "appearanceDark") "icon" "moon" "on" (eq $now "dark")))) -}}
+<button type="button" class="k-appearance hide-without-js" data-appearance-switch aria-label="{{ T "appearance" }}" title="{{ T "appearance" }}">{{ partial "skins/modern/icon" (dict "name" "sun" "class" "k-icon k-appearance__sun") }}{{ partial "skins/modern/icon" (dict "name" "moon" "class" "k-icon k-appearance__moon") }}</button>
 {{- end -}}

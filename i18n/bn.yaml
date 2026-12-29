@@ -230,9 +230,6 @@
 - id: open
   translation: "খুলুন"
 
-- id: pageGenerated
-  translation: "পেজ তৈরি:"
-
 - id: noUpdateSince
   translation: "সর্বশেষ খবর:"
 

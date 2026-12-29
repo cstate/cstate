@@ -132,17 +132,17 @@ CSTATE_ADMIN_TEST_MODULES="$admin_tools" node scripts/verify-admin-records.mjs
 
 ## Skins
 
-Set `params.skin`. The list is in `data/skins.yml`.
+Set `params.skin`. Each skin has a file in `data/skins/`.
 
 | `skin` | Look | Demo |
 |---|---|---|
 | `modern` | The default. One calm column, ink on warm paper. | [Open](https://cstate.app/demos/v7/) |
-| `signal` | A flat orange poster with every service on one line. | [Open](https://cstate.app/demos/signal/) |
-| `aspirational` | A dashboard of tiles with live counts, side by side. | [Open](https://cstate.app/demos/aspirational/) |
-| `geometric` | Strict modules, thick rules and primary colours. | [Open](https://cstate.app/demos/geometric/) |
-| `editorial` | A printed ledger. Serif type, dates in the margin, no icons. | [Open](https://cstate.app/demos/editorial/) |
-| `porcelain` | White glaze and cobalt. Soft cards with quiet depth. | [Open](https://cstate.app/demos/porcelain/) |
-| `uncascade` | Dark and sharp. Large type, thin rules, a wide table. | [Open](https://cstate.app/demos/uncascade/) |
+| `signal` | An orange field that sends out rings while everything works. | [Open](https://cstate.app/demos/signal/) |
+| `aspirational` | A bright sheet in an orange frame. The sun is up when all is well. | [Open](https://cstate.app/demos/aspirational/) |
+| `geometric` | A blue header, square cells and a few thick rules. | [Open](https://cstate.app/demos/geometric/) |
+| `editorial` | Warm paper, one serif and burgundy ink. | [Open](https://cstate.app/demos/editorial/) |
+| `porcelain` | White, blue and calm. Each service on its own plate. | [Open](https://cstate.app/demos/porcelain/) |
+| `uncascade` | Black and sharp, with one light wall for the history. | [Open](https://cstate.app/demos/uncascade/) |
 | `classic` | The look of cState v6 and before. | [Open](https://cstate.app/demos/classic/) |
 
 The other skins have their own state colours. They do not read `ok`, `disrupted`, `down` and `notice` from the configuration. Badges still do.
@@ -161,6 +161,10 @@ To change a colour or a font, set `enableCustomHTML: true` and put CSS variables
 ```
 
 `light-dark()` takes the light value first. The variables are `--k-bg`, `--k-surface`, `--k-ink`, `--k-muted`, `--k-line`, `--k-accent`, `--k-ok`, `--k-disrupted`, `--k-down`, `--k-notice`, `--k-font`, `--k-display`, `--k-width` and `--k-radius`. `modern` and `classic` do not use them.
+
+### Old browsers
+
+`classic` has no motion and uses old CSS and JavaScript only. It is written for Internet Explorer 9 and newer. Three things need a newer browser: page updates without a reload, the form for updates by email, and the form to report an incident. The other skins need a current browser.
 
 ### Light, dark or the choice of the visitor
 
@@ -184,12 +188,24 @@ params:
 
 `modern` and `classic` have their own templates. Every other skin sits on the kit in `layouts/partials/skins/kit/`: shared parts (masthead, tabs, segmented controls, service rows, history, footer) and base CSS in the layer `kit`. The CSS of a skin is outside a layer, so it always wins over the kit.
 
-To make your own skin, no edit in the theme is necessary:
+To make your own skin, no edit in the theme is necessary. The full guide is on https://cstate.app/docs/skins/. In short:
 
-1. Create `layouts/partials/skins/<name>/skin.css.html` in your site. This file makes `<name>` a kit skin.
-2. Set the `--k-*` variables in it, then add only the rules that differ.
-3. To replace a part, add a file with the same path as in the kit, such as `skins/<name>/hero.html`. `layouts/partials/skins/find.html` looks in your folder first, then in the kit, then in `modern`.
-4. Set `params.skin: <name>`.
+```bash
+node themes/cstate/scripts/skin.mjs new tidewater "Ada Reed"          # makes themes/cstate-skin-tidewater/ from skin-starter/
+node themes/cstate/scripts/skin.mjs check themes/cstate-skin-tidewater # files, contrast and a test build
+```
+
+```yml
+theme: [cstate-skin-tidewater, cstate]
+params:
+  skin: tidewater
+```
+
+- `layouts/partials/skins/<id>/skin.css.html` makes `<id>` a kit skin. It can also be in your own site, without a repository.
+- A file with the same path as in the kit replaces that part, such as `skins/<id>/hero.html`. `layouts/partials/skins/find.html` looks in the skin first, then in the kit, then in `modern`.
+- `data/skins/<id>.yml` is the card of the skin: `name`, `summary`, `author`, `license`, `swatch` and, when necessary, `appearance`.
+- `community-skins.json` is the list of skins by other people for cstate.app. Each entry has `id`, `name`, `summary`, `author`, `swatch`, `repo` and `demo`.
+- With an unknown name in `params.skin`, the page looks like `classic` and Hugo prints a warning with the names it knows.
 
 Fonts are in `assets/skins/fonts/` under the SIL Open Font License. A build copies only the files that its skin uses.
 

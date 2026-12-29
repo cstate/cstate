@@ -1,56 +1,83 @@
 <script>
   (function () {
-    // The marker behind the pressed button of every segmented control.
-    document.querySelectorAll('.segmented').forEach(function (group) {
-      function place() {
-        var on = group.querySelector('[aria-pressed="true"]');
-        group.toggleAttribute('data-none', !on);
-        if (!on || !on.offsetWidth) return;
-        group.style.setProperty('--at', on.offsetLeft + 'px');
-        group.style.setProperty('--size', on.offsetWidth + 'px');
+    var root = document.documentElement, still = window.matchMedia('(prefers-reduced-motion: reduce)'), night = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // One button for light and dark. The choice of the system needs no memory.
+    function scheme() { return root.dataset.appearance || (night.matches ? 'dark' : 'light'); }
+    function show() { root.dataset.scheme = scheme(); }
+    show(); night.addEventListener('change', show);
+    var appearance = document.querySelector('[data-appearance-switch]');
+    if (appearance) appearance.addEventListener('click', function () {
+      function change() {
+        root.dataset.appearance = scheme() === 'dark' ? 'light' : 'dark'; show();
+        try { localStorage.setItem('cstate-appearance', root.dataset.appearance); } catch (error) { /* It counts for this page. */ }
       }
-      new MutationObserver(place).observe(group, { subtree: true, attributeFilter: ['aria-pressed'] });
-      if (window.ResizeObserver) new ResizeObserver(place).observe(group);
-      place();
-      // The first position is not a movement.
-      requestAnimationFrame(function () { requestAnimationFrame(function () { group.setAttribute('data-ready', ''); }); });
-      // Arrow keys go from choice to choice.
-      group.addEventListener('keydown', function (event) {
-        var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]; if (!step) return;
-        var buttons = Array.from(group.querySelectorAll('button')), next = buttons[buttons.indexOf(document.activeElement) + step];
-        if (next) { event.preventDefault(); next.focus(); }
+      if (!document.startViewTransition || still.matches) return change();
+      // The new colours grow out of the button.
+      var box = appearance.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+      document.startViewTransition(change).ready.then(function () {
+        root.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 520, easing: 'cubic-bezier(.77, 0, .175, 1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(function () { /* The colours change without the movement. */ });
+    });
+
+    // A menu with one choice: arrow keys, Home, End and Escape, as in a native menu.
+    document.querySelectorAll('[data-menu]').forEach(function (menu) {
+      var button = menu.querySelector('[aria-haspopup]'), list = menu.querySelector('[role="menu"]'), value = menu.querySelector('[data-menu-value]'), items = Array.from(list.querySelectorAll('[role="menuitemradio"]'));
+      function open(yes, focus) {
+        list.hidden = !yes; button.setAttribute('aria-expanded', String(yes));
+        if (yes) (focus || items.find(function (item) { return item.getAttribute('aria-checked') === 'true'; }) || items[0]).focus(); else if (focus) button.focus();
+      }
+      function name() {
+        var on = items.find(function (item) { return item.getAttribute('aria-checked') === 'true'; });
+        if (on) { value.textContent = on.textContent.trim(); button.setAttribute('aria-label', button.dataset.label + value.textContent); }
+      }
+      button.addEventListener('click', function () { open(list.hidden); });
+      button.addEventListener('keydown', function (event) { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); open(true); } });
+      list.addEventListener('click', function (event) { if (event.target.closest('button')) open(false, true); });
+      list.addEventListener('keydown', function (event) {
+        var at = items.indexOf(document.activeElement), next = { ArrowDown: (at + 1) % items.length, ArrowUp: (at - 1 + items.length) % items.length, Home: 0, End: items.length - 1 }[event.key];
+        if (event.key === 'Escape') { event.preventDefault(); open(false, true); }
+        if (next !== undefined) { event.preventDefault(); items[next].focus(); }
+      });
+      menu.addEventListener('focusout', function (event) { if (!menu.contains(event.relatedTarget)) open(false); });
+      document.addEventListener('pointerdown', function (event) { if (!menu.contains(event.target)) open(false); });
+      new MutationObserver(name).observe(list, { subtree: true, attributeFilter: ['aria-checked'] }); name();
+    });
+
+    // The bars rise when they come into view, and lift under the pointer like keys.
+    var seen = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.dataset.rise = 'go'; seen.unobserve(entry.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.histogram').forEach(function (chart) {
+      function bars() { return Array.from(chart.querySelectorAll('.histogram-bar')); }
+      new MutationObserver(function () {
+        bars().forEach(function (bar, index) { bar.style.setProperty('--i', index); });
+        if (seen && !chart.dataset.rise) { chart.dataset.rise = 'wait'; seen.observe(chart); }
+      }).observe(chart, { childList: true });
+      if (still.matches) return;
+      chart.addEventListener('pointermove', function (event) {
+        if (event.pointerType !== 'mouse') return;
+        var left = chart.getBoundingClientRect().left, wide = chart.offsetWidth, all = bars(), step = wide / all.length;
+        all.forEach(function (bar, index) { bar.style.setProperty('--near', Math.pow(Math.max(0, 1 - Math.abs((index + .5) * step - event.clientX + left) / (step * 3.5)), 2).toFixed(3)); });
+      });
+      chart.addEventListener('pointerleave', function () { bars().forEach(function (bar) { bar.style.removeProperty('--near'); }); });
+    });
+
+    // One highlight glides from row to row.
+    new Set(Array.from(document.querySelectorAll('.issue')).map(function (row) { return row.parentNode; })).forEach(function (list) {
+      var glide = document.createElement('i'); glide.className = 'k-glide'; glide.setAttribute('aria-hidden', 'true'); list.prepend(glide);
+      list.addEventListener('pointerover', function (event) {
+        var row = event.pointerType === 'mouse' && event.target.closest('.issue'); if (!row) return;
+        glide.toggleAttribute('data-moves', glide.hasAttribute('data-on'));
+        glide.style.setProperty('--y', row.offsetTop + 'px'); glide.style.setProperty('--h', row.offsetHeight + 'px'); glide.setAttribute('data-on', '');
+      });
+      list.addEventListener('pointerleave', function () { glide.removeAttribute('data-on'); });
+      // The title of the row becomes the title of the next page.
+      list.addEventListener('click', function (event) {
+        var row = event.target.closest('.issue'), title = row && row.querySelector('.modern-incident__title, .record-card__title');
+        if (title) title.style.viewTransitionName = 'k-post';
       });
     });
-    function press(group, value) {
-      group.querySelectorAll('button').forEach(function (button) { button.setAttribute('aria-pressed', String(button.value === value)); });
-    }
-
-    // Light, dark, or like the system.
-    var appearance = document.querySelector('[data-appearance-switch]'), root = document.documentElement;
-    if (appearance) {
-      press(appearance, root.dataset.appearance || 'system');
-      appearance.addEventListener('click', function (event) {
-        var button = event.target.closest('button'); if (!button) return;
-        if (button.value === 'system') delete root.dataset.appearance; else root.dataset.appearance = button.value;
-        try { localStorage.setItem('cstate-appearance', button.value); } catch (error) { /* It counts for this page. */ }
-        press(appearance, button.value);
-      });
-    }
-
-    // The history tabs set the type filter, and the type filter sets the tabs.
-    var tabs = document.querySelector('[data-history-tabs]');
-    if (tabs) {
-      var boxes = Array.from(document.querySelectorAll('[data-history-type-filter]'));
-      var fits = function (box, value) { return value === 'all' || (box.value === 'incident') === (value === 'incident'); };
-      tabs.addEventListener('click', function (event) {
-        var button = event.target.closest('button'); if (!button) return;
-        boxes.forEach(function (box) { box.checked = fits(box, button.value); });
-        boxes[0].dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      document.addEventListener('change', function (event) {
-        if (!event.target.matches('[data-history-type-filter]')) return;
-        press(tabs, ['all', 'incident', 'record'].find(function (value) { return boxes.every(function (box) { return box.checked === fits(box, value); }); }) || '');
-      });
-    }
+    window.addEventListener('pageshow', function (event) { if (event.persisted) document.querySelectorAll('.issue [style]').forEach(function (title) { title.style.viewTransitionName = ''; }); });
   })();
 </script>

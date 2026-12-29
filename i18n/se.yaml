@@ -228,9 +228,6 @@
 - id: open
   translation: "Öppna"
 
-- id: pageGenerated
-  translation: "Sidan skapades:"
-
 - id: noUpdateSince
   translation: "Senaste nytt:"
 

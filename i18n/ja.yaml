@@ -232,9 +232,6 @@
 - id: open
   translation: "開く"
 
-- id: pageGenerated
-  translation: "ページ生成:"
-
 - id: noUpdateSince
   translation: "最終更新:"
 

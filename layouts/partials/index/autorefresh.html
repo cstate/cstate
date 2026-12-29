@@ -15,7 +15,7 @@
         if (element) element.focus({ preventScroll: true });
       });
     }
-  } catch (error) {}
+  } catch (error) { isAsking = !error; }
 
   function selector(element) {
     if (!element || element === document.body) return '';
@@ -32,15 +32,16 @@
     return document.body.classList.contains('modal-open') || document.querySelector('.subscribe-dropdown:not([hidden]):not(.hidden)') ||
       String(window.getSelection()) || element && (/^(INPUT|TEXTAREA|SELECT)$/.test(element.tagName) || element.shadowRoot || element.isContentEditable);
   }
+  function done() { isAsking = false; }
   function look() {
     if (isAsking || document.hidden || isBusy()) return;
     isAsking = true;
     fetch(location.pathname, { cache: 'no-cache' }).then(function (response) { return response.ok ? response.text() : ''; }).then(function (text) {
       var built = /<meta name="?cstate-built"? content="?(\d+)/.exec(text);
       if (!built || Number(built[1]) <= Number(own.content) || isBusy()) return;
-      try { sessionStorage.setItem(key, JSON.stringify({ path: location.pathname, y: window.scrollY, focus: selector(document.activeElement), at: Date.now() })); } catch (error) {}
+      try { sessionStorage.setItem(key, JSON.stringify({ path: location.pathname, y: window.scrollY, focus: selector(document.activeElement), at: Date.now() })); } catch (error) { isAsking = !error; }
       location.reload();
-    }).catch(function () {}).then(function () { isAsking = false; });
+    }).then(done, done);
   }
   setInterval(look, 60000);
   document.addEventListener('visibilitychange', look);

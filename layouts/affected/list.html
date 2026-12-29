@@ -32,7 +32,7 @@
 		{{ $incidents := .Pages }}
 		<header class="modern-component-page modern-component-page--{{ $status }}">
 			<div class="contain contain--more">
-				<a href="{{ .Site.BaseURL }}" class="modern-component-page__back page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+				<a href="{{ .Site.BaseURL }}" class="modern-component-page__back page-back"><span aria-hidden="true">←</span><span>{{ if eq (partial "skins/kind.html" .) "kit" }}{{ T "overview" }}{{ else }}{{ printf "%s %s" (T "goBack") .Site.Title }}{{ end }}</span></a>
 
 					<section class="modern-component-page__hero">
 						<div class="modern-component-page__status modern-component-page__status--{{ $status }}">
@@ -110,7 +110,7 @@
 	{{ else }}
 	<header>
 		<div class="contain">
-			<a href="{{ .Site.BaseURL }}" class="page-back"><span aria-hidden="true">←</span><span>{{ printf "%s %s" (T "goBack") .Site.Title }}</span></a>
+			{{ partial "page-back.html" . }}
 			<div class="padding"></div>
 			<div class="padding"></div>
 

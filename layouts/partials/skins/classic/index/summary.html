@@ -1,0 +1,28 @@
+<div class="summary status-box">
+  <div class="status-text">
+    <strong>{{ (partial "index/headline.html" .).text }}</strong>
+    <div class="summary__date clicky relative-time" onclick="location.reload()" data-date="{{ now.UTC.Format "2006-01-02T15:04:05Z" }}" data-time-prefix="{{ T "lastChecked" }} ">{{ T "lastChecked" }} {{ partial "time/text.html" (dict "site" .Site "date" now.UTC) }}</div>
+  </div>
+  <div class="subscribe-wrapper hide-without-js">
+    <button type="button" class="subscribe-button" id="subscribe-button" aria-haspopup="true" aria-expanded="false">{{ T "subscribe" }}</button>
+    <div class="subscribe-dropdown hidden" id="subscribe-dropdown">
+      <ul>
+        {{ with .Site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 512 512" class="subscribe-dropdown__icon" aria-hidden="true" focusable="false"><path d="M108.56 342.78a60.34 60.34 0 1 0 60.56 60.44 60.63 60.63 0 0 0-60.56-60.44Z"></path><path d="M48 186.67v86.55c52 0 101.94 15.39 138.67 52.11s52 86.56 52 138.67h86.66c0-151.56-125.66-277.33-277.33-277.33Z"></path><path d="M48 48v86.56c185.25 0 329.22 144.08 329.22 329.44H464C464 234.66 277.67 48 48 48Z"></path></svg>{{ T "rss" }}</a></li>{{ end }}
+        {{ with .Site.Home.OutputFormats.Get "atom" }}<li><a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" class="subscribe-dropdown__icon subscribe-dropdown__icon--line" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="9" ry="3.5"></ellipse><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"></ellipse></g><circle cx="12" cy="12" r="1.7" fill="currentColor"></circle></svg>{{ T "atom" }}</a></li>{{ end }}
+        {{ partial "subscriptions/options.html" . }}
+        <li><button type="button" data-option="api"><svg viewBox="0 0 512 512" class="subscribe-dropdown__icon" aria-hidden="true" focusable="false"><path d="M160 389a20.91 20.91 0 0 1-13.82-5.2l-128-112a21 21 0 0 1 0-31.6l128-112a21 21 0 0 1 27.66 31.61L63.89 256l109.94 96.19A21 21 0 0 1 160 389zm192 0a21 21 0 0 1-13.84-36.81L448.11 256l-109.94-96.19a21 21 0 0 1 27.66-31.61l128 112a21 21 0 0 1 0 31.6l-128 112A20.89 20.89 0 0 1 352 389zm-144 48a21 21 0 0 1-20.12-27l96-320a21 21 0 1 1 40.23 12l-96 320A21 21 0 0 1 208 437z"></path></svg>{{ T "API" }}</button></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div id="modal-overlay" class="hidden"></div>
+<div class="subscribe-modal hidden" id="subscribe-modal" role="dialog" aria-modal="true" aria-label="{{ T "subscribe" }}">
+  <button type="button" class="subscribe-modal__close" id="subscribe-modal-close" aria-label="{{ T "closeDropdown" }}">✕</button>
+  <div data-panel="api">
+    <h2 class="subscribe-modal__title">{{ T "API" }}</h2>
+    <p>{{ T "APIdescription" }}<br><code>{{ "index.json" | absURL }}</code></p>
+    <p><a href="https://github.com/cstate/cstate/wiki/API" target="_blank" rel="noopener noreferrer" class="btn btn--primary">{{ T "readDocumentation" }}</a></p>
+    <p>{{ T "APIdisclaimer" }}</p>
+  </div>
+  <div data-panel="subscriptions"></div>
+</div>
